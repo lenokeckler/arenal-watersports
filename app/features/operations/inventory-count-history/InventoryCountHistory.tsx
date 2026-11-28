@@ -3,6 +3,7 @@ import {
   unstable_rethrow,
 } from "next/navigation";
 import ListPagination from "@/app/components/list-pagination/ListPagination";
+import ScreenBack from "@/app/components/screen-back/ScreenBack";
 import { Link, Text, Title } from "@/app/components";
 import {
   ARIA_ROLE,
@@ -61,6 +62,9 @@ const InventoryCountHistory = async ({
 
   return (
     <main className={INVENTORY_COUNT_HISTORY_PAGE_CLASS}>
+      <ScreenBack
+        fallbackHref={PATHS.OPERATIONS.INVENTORY}
+      />
       <Title
         variant={TitleVariant.PRIMARY}
         text={INVENTORY_COUNT_HISTORY_COPY.HEADING}

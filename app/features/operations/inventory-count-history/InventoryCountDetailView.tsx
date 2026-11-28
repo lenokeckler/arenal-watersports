@@ -2,12 +2,13 @@ import {
   notFound,
   unstable_rethrow,
 } from "next/navigation";
-import { Link, Text, Title } from "@/app/components";
+import { Text, Title } from "@/app/components";
 import {
   ARIA_ROLE,
   PATHS,
   TitleVariant,
 } from "@/app/constants";
+import ScreenBack from "@/app/components/screen-back/ScreenBack";
 import InventoryCountContentSection from "./components/InventoryCountContentSection";
 import InventoryCountDifferenceSections from "./components/InventoryCountDifferenceSections";
 import { INVENTORY_COUNT_HISTORY_COPY } from "./constants/InventoryCountHistoryCopy.constants";
@@ -16,7 +17,6 @@ import { getInventoryCountDetail } from "./services/getInventoryCountDetail";
 import {
   INVENTORY_COUNT_HISTORY_ERROR_CLASS,
   INVENTORY_COUNT_HISTORY_HEADING_CLASS,
-  INVENTORY_COUNT_HISTORY_LINK_CLASS,
   INVENTORY_COUNT_HISTORY_NOTE_CLASS,
   INVENTORY_COUNT_HISTORY_PAGE_CLASS,
 } from "./styles/InventoryCountHistory.styles";
@@ -43,12 +43,9 @@ const InventoryCountDetailView = async ({
 
   return (
     <main className={INVENTORY_COUNT_HISTORY_PAGE_CLASS}>
-      <Link
-        href={PATHS.OPERATIONS.INVENTORY_COUNTS}
-        className={INVENTORY_COUNT_HISTORY_LINK_CLASS}
-      >
-        {INVENTORY_COUNT_HISTORY_COPY.BACK}
-      </Link>
+      <ScreenBack
+        fallbackHref={PATHS.OPERATIONS.INVENTORY_COUNTS}
+      />
       {detail ? (
         <>
           <Title
