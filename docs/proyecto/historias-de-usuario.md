@@ -622,7 +622,7 @@ con la finalidad de llegar a lo que uso todos los días sin recorrer la pantalla
 
 **Descripción:**
 
-El tablero es la pantalla de entrada y no todos entran a lo mismo: quien despacha jet skis los quiere de primero y a quien le toca la lancha le estorban. Desde el panel el trabajador escoge cuántas tarjetas van por fila y arrastra las categorías al orden que quiere. Como el tema, es una preferencia del dispositivo y no de la cuenta: quien quiere Jet Ski de primero no está decidiendo por nadie más. El orden guardado es una pista y nunca la verdad sobre qué categorías existen, así que el catálogo puede cambiar sin obligar a nadie a volver a acomodar su tablero.
+El tablero es la pantalla de entrada y no todos entran a lo mismo: quien despacha jet skis los quiere de primero y a quien le toca la lancha le estorban. Desde el panel el trabajador escoge cuántas tarjetas van por fila, y en el propio tablero arrastra las categorías al orden que quiere. Como el tema, es una preferencia del dispositivo y no de la cuenta: quien quiere Jet Ski de primero no está decidiendo por nadie más. El orden guardado es una pista y nunca la verdad sobre qué categorías existen, así que el catálogo puede cambiar sin obligar a nadie a volver a acomodar su tablero.
 
 **Criterios de aceptación:**
 
