@@ -2,7 +2,6 @@ import type { Locator, Page } from "@playwright/test";
 import {
   ARIA_ROLE,
   BOARD_LAYOUT_STORAGE_KEY,
-  KEYBOARD,
 } from "@/app/constants";
 import { SYSTEM_NAVIGATION_COPY } from "@/app/features/access/system-navigation/constants/SystemNavigationCopy.constants";
 import { BOARD_LAYOUT_COPY } from "@/app/features/board/board-layout/constants/BoardLayoutCopy.constants";
@@ -35,19 +34,6 @@ export const createBoardDeviceLayoutPage = (page: Page) => {
       name: BOARD_LAYOUT_COPY.COLUMNS_OPTION_ARIA(columns),
     });
 
-  const getHandle = (label: string): Locator =>
-    getControls().getByRole(ARIA_ROLE.BUTTON, {
-      name: BOARD_LAYOUT_COPY.MOVE_HANDLE(label),
-      exact: true,
-    });
-
-  const getOrderRows = (): Locator =>
-    getControls()
-      .getByRole(ARIA_ROLE.LIST, {
-        name: BOARD_LAYOUT_COPY.ORDER_LABEL,
-      })
-      .getByRole(ARIA_ROLE.LISTITEM);
-
   const openPanel = async (): Promise<void> => {
     await navigationPage.getMenuButton().click();
     await getControls().waitFor();
@@ -60,11 +46,6 @@ export const createBoardDeviceLayoutPage = (page: Page) => {
       })
       .click();
   };
-
-  const readPanelOrder = (): Promise<string[]> =>
-    getOrderRows()
-      .locator(E2E_BOARD_DEVICE_LAYOUT.ROW_LABEL_SELECTOR)
-      .allTextContents();
 
   const readBoardOrder = (): Promise<string[]> =>
     boardPage
@@ -120,7 +101,7 @@ export const createBoardDeviceLayoutPage = (page: Page) => {
     target: Locator
   ): Promise<void> => {
     await target.evaluate(
-      (handle, block) => handle.scrollIntoView({ block }),
+      (element, block) => element.scrollIntoView({ block }),
       E2E_BOARD_DEVICE_LAYOUT.SCROLL_BLOCK
     );
   };
@@ -188,21 +169,6 @@ export const createBoardDeviceLayoutPage = (page: Page) => {
     await session.detach();
   };
 
-  const dragHandleWithMouse = (
-    label: string,
-    targetLabel: string
-  ): Promise<void> =>
-    dragWithMouse(getHandle(label), getHandle(targetLabel));
-
-  const dragHandleWithFinger = (
-    label: string,
-    targetLabel: string
-  ): Promise<void> =>
-    dragWithFinger(
-      getHandle(label),
-      getHandle(targetLabel)
-    );
-
   const dragCardWithMouse = (
     label: string,
     targetLabel: string
@@ -222,27 +188,15 @@ export const createBoardDeviceLayoutPage = (page: Page) => {
       E2E_BOARD_DEVICE_LAYOUT.LONG_PRESS_HOLD_MS
     );
 
-  const moveWithKeyboard = async (
-    label: string
-  ): Promise<void> => {
-    await getHandle(label).focus();
-    await page.keyboard.press(KEYBOARD.ARROW_DOWN);
-  };
-
   return {
     boardPage,
     closePanel,
     dragCardWithFinger,
     dragCardWithMouse,
-    dragHandleWithFinger,
-    dragHandleWithMouse,
     getColumnsButton,
     getControls,
-    getHandle,
-    moveWithKeyboard,
     openPanel,
     readBoardOrder,
-    readPanelOrder,
     readStoredLayout,
     storeLayout,
   };

@@ -7,7 +7,6 @@ A worker who always rents the same equipment arranges the board once, on the dev
 ## In scope
 
 - Choose two or three cards per row from the side panel.
-- Reorder the categories from the side panel by dragging a handle with a finger or a mouse, or with the arrow keys.
 - Reorder the categories on the board itself: hold a card (long press with a finger, or press and move with the mouse) and drag it to its new place.
 - Keep the layout and the order on the device (`localStorage`), like the theme.
 - Read the saved order as a hint: an id the board no longer has is ignored, a category the order does not mention goes to the end.
@@ -28,13 +27,14 @@ A worker who always rents the same equipment arranges the board once, on the dev
 
 - Storage unavailable, full, corrupt or foreign: read as the default layout, write failures ignored.
 - A column count other than two or three is dropped; non-string ids of a saved order are dropped.
-- A pointer that leaves the list is clamped to the first or last row; only the primary pointer button starts a drag.
+- Only the primary pointer button starts a drag.
 - On the board a finger that moves before the long press ends is a scroll, not a drag; a tap after a drag never opens the category.
 
 ## Constraints
 
 - Redux holds the transient cards and the current preference; storage helpers live in `app/utils/board-layout`.
-- No drag-and-drop library: pointer events with pointer capture and `touch-action: none` on the handle cover finger and mouse; arrow keys cover the keyboard.
+- No drag-and-drop library: pointer events with pointer capture cover finger and mouse.
+- The side panel only chooses the cards per row. The categories are reordered on the board itself, so there is no keyboard way to reorder them.
 - Skills that apply: component-architecture, constants-standards, styles-standards, structure-standards, redux-store-architecture, unit-testing-standards.
 
 ## Acceptance criteria

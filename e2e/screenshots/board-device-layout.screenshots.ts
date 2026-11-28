@@ -42,12 +42,10 @@ test.describe("Board layout screenshots", () => {
       testInfo.project.name
     );
 
-    await layoutPage.openPanel();
-    await layoutPage.dragHandleWithMouse(
+    await layoutPage.dragCardWithMouse(
       initialOrder[E2E_BOARD_DEVICE_LAYOUT.DRAGGED_INDEX],
       initialOrder[E2E_BOARD_DEVICE_LAYOUT.TARGET_INDEX]
     );
-    await layoutPage.closePanel();
     await expect
       .poll(() => layoutPage.readBoardOrder())
       .not.toEqual(initialOrder);
