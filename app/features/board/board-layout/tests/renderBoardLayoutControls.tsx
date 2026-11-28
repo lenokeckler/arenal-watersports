@@ -26,14 +26,10 @@ export const publishBoardCards = (
   });
 };
 
-const ignorePointerCapture = (): void => undefined;
-
 export const renderBoardLayoutControls = (
   cards: BoardLayoutCard[],
   savedLayout: BoardLayoutPreference = DEFAULT_BOARD_LAYOUT
 ): ReturnType<typeof render> => {
-  HTMLElement.prototype.setPointerCapture =
-    ignorePointerCapture;
   resetBoardLayoutStore();
   publishBoardCards(cards);
   act(() => {
