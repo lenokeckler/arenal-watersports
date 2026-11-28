@@ -13,6 +13,7 @@ import { addOperationsArea } from "../support/addOperationsArea";
 import { addReservationsArea } from "../support/addReservationsArea";
 import { submitActiveWorkerSignIn } from "../support/submitActiveWorkerSignIn";
 import { E2E_OPERATIONS_AREA_LABEL } from "../constants/E2eWorkMode.constants";
+import { E2E_SIGNED_OUT_STORAGE_STATE } from "../constants/E2eRuntime.constants";
 import { createWorkModePage } from "../pages/WorkMode.page";
 
 reservationDetailTest(
@@ -52,12 +53,20 @@ reservationDetailTest(
   }
 );
 
-test("redirects an unauthenticated visitor to sign in", async ({
-  page,
-}) => {
-  await page.goto(PATHS.RESERVATIONS.DETAIL(randomUUID()));
+test.describe("signed-out visitor", () => {
+  test.use({
+    storageState: E2E_SIGNED_OUT_STORAGE_STATE,
+  });
 
-  await expect(page).toHaveURL(/\/access\/login/);
+  test("redirects an unauthenticated visitor to sign in", async ({
+    page,
+  }) => {
+    await page.goto(
+      PATHS.RESERVATIONS.DETAIL(randomUUID())
+    );
+
+    await expect(page).toHaveURL(/\/access\/login/);
+  });
 });
 
 test("redirects a signed-in worker without Reservations access", async ({
@@ -79,7 +88,7 @@ activeWorkerTest(
     await createWorkModePage(page)
       .getCard(E2E_OPERATIONS_AREA_LABEL)
       .click();
-    await expect(page).toHaveURL(PATHS.BOARD);
+    await expect(page).toHaveURL(PATHS.HOME);
 
     await page.goto(
       PATHS.RESERVATIONS.DETAIL(randomUUID())
