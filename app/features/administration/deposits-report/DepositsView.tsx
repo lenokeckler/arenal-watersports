@@ -24,7 +24,7 @@ const DepositsView = ({
   retainedDeposits,
   retainedPageCount,
 }: DepositsViewProps): React.JSX.Element => (
-  <div className={DEPOSITS_REPORT_STACK_CLASS}>
+  <main className={DEPOSITS_REPORT_STACK_CLASS}>
     <DepositsHeading />
     <nav
       aria-label={DEPOSITS_REPORT_COPY.OTHER_REPORTS_LABEL}
@@ -86,7 +86,7 @@ const DepositsView = ({
       href={PATHS.HOME}
       label={DEPOSITS_REPORT_COPY.BACK}
     />
-  </div>
+  </main>
 );
 
 export default DepositsView;
