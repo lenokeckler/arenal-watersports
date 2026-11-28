@@ -16,7 +16,10 @@ export const createInventoryCountPage = (page: Page) => ({
       name: INVENTORY_COUNT_COPY.MATCH_ALL,
     });
 
-    while (await register.isDisabled()) {
+    while (
+      !(await register.isVisible()) ||
+      (await register.isDisabled())
+    ) {
       if (!(await confirm.isVisible())) {
         await page
           .getByRole("list", {
