@@ -8,24 +8,25 @@ Sistema interno de operaciones para Arenal Water Sports. Este documento recoge l
 
 | Módulo               | Epics  | Historias | Rango                 |
 | -------------------- | ------ | --------- | --------------------- |
-| Acceso y Sesión      | 2      | 11        | US-ACC-01 a US-ACC-11 |
+| Acceso y Sesión      | 2      | 12        | US-ACC-01 a US-ACC-12 |
 | Tablero y Navegación | 6      | 12        | US-TAB-01 a US-TAB-12 |
 | Administración       | 6      | 31        | US-ADM-01 a US-ADM-31 |
 | Reservas             | 7      | 33        | US-RES-01 a US-RES-33 |
 | Operaciones          | 4      | 27        | US-OPE-01 a US-OPE-27 |
-| **Total**            | **25** | **114**   |                       |
+| **Total**            | **25** | **115**   |                       |
 
 A los requisitos no funcionales se suman 52, numerados RNF-001 a RNF-052.
 
 ### Qué cambió respecto del backlog original
 
-El documento entregado al inicio del curso traía 111 historias. Las tres que se agregaron después salieron de usar la aplicación y son requisitos que el dueño pidió al ver las pantallas, no invenciones del equipo:
+El documento entregado al inicio del curso traía 111 historias. Las cuatro que se agregaron después salieron de usar la aplicación y son requisitos que el dueño pidió al ver las pantallas, no invenciones del equipo:
 
 | Historia                                             | De dónde salió                                                                                               |
 | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | US-TAB-10 — Consulta de precios desde operaciones    | Diseño del modelo de datos, 2026-08-28. En el muelle preguntan el precio a diario y operaciones no lo tenía. |
 | US-TAB-11 — Tema claro para trabajar al sol          | Pruebas en teléfono, 2026-09-01. El tema oscuro no se lee bajo sol directo.                                  |
 | US-TAB-12 — Distribución del tablero por dispositivo | Sesión del tablero, 2026-09-07. Cada quien entra a una categoría distinta.                                   |
+| US-ACC-12 — Foto de perfil                           | Pantalla de perfil, 2026-11-28. El dueño pidió poner foto en la cuenta.                                      |
 
 Además, varias historias cambiaron de regla al construirse. Las correcciones están aplicadas dentro de cada historia y explicadas en el anexo, bajo **Decisiones tomadas durante la construcción**. La de mayor alcance es que **se reserva la categoría y no la unidad**, que corrigió US-RES-07.
 
@@ -322,6 +323,35 @@ Hay personas que unos días atienden reservas y otros días despachan en la play
 - Se puede cambiar de modo sin cerrar sesión, desde un control visible en la aplicación.
 - La aplicación recuerda el último modo usado y entra directo en ese.
 - Quien tiene una sola área entra directo a su módulo y nunca ve esta pantalla.
+
+---
+
+#### US-ACC-12 — Foto de perfil
+
+**ID:** US-ACC-12
+
+**Nombre de la historia:** Foto de perfil
+
+**Historia de usuario:**
+
+Como un trabajador de la empresa,
+necesito poner una foto en mi cuenta,
+con la finalidad de reconocerla de un vistazo.
+
+**Descripción:**
+
+Desde el perfil el trabajador toma una foto o escoge una que ya tiene, la acomoda dentro de un círculo y la guarda. Mientras no tenga foto, la cuenta muestra las iniciales de su nombre. Una foto de teléfono puede traer escondido el lugar donde se tomó, por eso el sistema no guarda el archivo tal como llega: genera uno nuevo sin esos datos. Las fotos se guardan en un almacenamiento privado.
+
+**Criterios de aceptación:**
+
+- Al tocar la foto o el botón de la cámara se abren las opciones: tomar una foto, solo en dispositivos táctiles; elegir de la galería o de un archivo; y eliminar la foto, solo cuando hay una.
+- La foto escogida se acomoda a mano dentro de un círculo: se mueve con el dedo, el mouse o las flechas del teclado, y se acerca con la barra o con dos dedos.
+- Eliminar la foto pide confirmación y devuelve las iniciales.
+- La foto se ve en el perfil y en el menú de navegación.
+- Cada trabajador cambia únicamente su propia foto, y solo mientras su cuenta está activa.
+- Solo se aceptan imágenes JPG, PNG y WebP, reconocidas por su contenido y no por su nombre.
+- El servidor genera una imagen cuadrada de 512 × 512 sin los datos ocultos del archivo, como la ubicación.
+- El almacenamiento es privado: solo un trabajador activo puede leer las fotos y nadie escribe en él directamente.
 
 ## Módulo Tablero y Navegación
 

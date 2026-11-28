@@ -9,22 +9,22 @@ Lista de items del Product Backlog del sistema de operaciones de Arenal Water Sp
 |                                  | Cantidad |
 | -------------------------------- | -------- |
 | Items de Product Backlog (epics) | 25       |
-| Tareas (historias de usuario)    | 114      |
+| Tareas (historias de usuario)    | 115      |
 | Finalizadas                      | 0        |
 | En proceso                       | 0        |
-| Por iniciar                      | 114      |
+| Por iniciar                      | 115      |
 
 | Persona                   | Usuario      | Historias |
 | ------------------------- | ------------ | --------- |
-| Magdaleno Gómez Díaz      | @lenokeckler | 19        |
+| Magdaleno Gómez Díaz      | @lenokeckler | 20        |
 | Jeison Blanco             | @jeisonbcr7  | 19        |
 | Ismael Hernández Quintero | @IsmaTEC24   | 19        |
 | Celso David Arias Alfaro  | @Tato372     | 19        |
 | Kendall Ramírez Montero   | @kendall122  | 19        |
 | Andrés Gustavo Arias      | @Tavoarias   | 19        |
-| **Total**                 |              | **114**   |
+| **Total**                 |              | **115**   |
 
-Las 114 historias están repartidas en seis bloques de 19, uno por persona, por tema: cada bloque toca pantallas distintas para que nadie trabaje sobre lo de otro. El dueño de cada historia es también su responsable en Jira.
+Las 115 historias están repartidas en seis bloques, uno por persona y por tema, de 19 historias salvo el que tiene 20: cada bloque toca pantallas distintas para que nadie trabaje sobre lo de otro. El dueño de cada historia es también su responsable en Jira.
 
 ## Módulo Acceso y Sesión
 
@@ -41,6 +41,7 @@ Las 114 historias están repartidas en seis bloques de 19, uno por persona, por 
 | EP-ACC-02 | Sesión y modo de trabajo              | US-ACC-09 — Como un trabajador que está en el campo, necesito que mi sesión siga abierta durante toda la jornada, con la finalidad de no escribir mi contraseña cada vez que despacho un equipo.                       | @lenokeckler       | Por iniciar |
 |           |                                       | US-ACC-10 — Como la empresa, necesito que la sesión se cierre sola cuando queda inactiva fuera del horario de trabajo, con la finalidad de que un teléfono olvidado en el muelle no quede abierto toda la noche.       | @lenokeckler       | Por iniciar |
 |           |                                       | US-ACC-11 — Como un trabajador con más de un área habilitada, necesito escoger el modo con el que voy a trabajar al entrar, con la finalidad de no mezclar en una misma pantalla las funciones de dos áreas distintas. | @lenokeckler       | Por iniciar |
+|           |                                       | US-ACC-12 — Como un trabajador de la empresa, necesito poner una foto en mi cuenta, con la finalidad de reconocerla de un vistazo.                                                                                     | @lenokeckler       | Por iniciar |
 
 ## Módulo Tablero y Navegación
 

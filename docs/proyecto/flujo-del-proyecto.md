@@ -141,6 +141,13 @@ Rol: todos los trabajadores. Es la puerta de entrada al sistema. Cada persona en
 - La aplicación recuerda el último modo usado y entra directo en ese.
 - Quien tiene una sola área entra directo a su módulo y nunca ve esta pantalla.
 
+**US-ACC-12 — Como trabajador pongo una foto en mi cuenta**
+
+- Se toma una foto o se escoge una de la galería o de los archivos, y se acomoda a mano dentro de un círculo.
+- Mientras no hay foto se ven las iniciales. Eliminarla pide confirmación.
+- La foto se ve en el perfil y en el menú.
+- Cada quien cambia solo la suya. El sistema la vuelve a generar sin datos ocultos, como la ubicación, y la guarda en un almacenamiento privado.
+
 ## Módulo Tablero y Navegación
 
 Rol: todos los trabajadores. Es lo que ve cualquier persona apenas entra, sin importar su rol. El contenido cambia según el rol y el modo activo, pero la forma de moverse es la misma para todos.
