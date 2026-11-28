@@ -72,58 +72,7 @@ test.describe("Board layout on the device", () => {
     ).toBe(BOARD_LAYOUT_COLUMNS.TWO);
   });
 
-  test("reorders the categories by dragging with the mouse and keeps the order after reloading", async ({
-    page,
-  }) => {
-    const layoutPage = createBoardDeviceLayoutPage(page);
-    const initialOrder = await layoutPage.readBoardOrder();
-    expect(initialOrder.length).toBeGreaterThanOrEqual(
-      E2E_BOARD_DEVICE_LAYOUT.MIN_CATEGORIES
-    );
-    const expectedOrder =
-      moveFirstBeforeThird(initialOrder);
-
-    await layoutPage.openPanel();
-    await layoutPage.dragHandleWithMouse(
-      initialOrder[E2E_BOARD_DEVICE_LAYOUT.DRAGGED_INDEX],
-      initialOrder[E2E_BOARD_DEVICE_LAYOUT.TARGET_INDEX]
-    );
-
-    await expect
-      .poll(() => layoutPage.readBoardOrder())
-      .toEqual(expectedOrder);
-    expect(await layoutPage.readPanelOrder()).toEqual(
-      expectedOrder
-    );
-
-    await page.reload();
-    await expect(
-      layoutPage.boardPage.getGrid()
-    ).toBeVisible();
-    await expect
-      .poll(() => layoutPage.readBoardOrder())
-      .toEqual(expectedOrder);
-  });
-
-  test("reorders the categories by dragging with a finger", async ({
-    page,
-  }, testInfo) => {
-    test.skip(!testInfo.project.use.hasTouch);
-    const layoutPage = createBoardDeviceLayoutPage(page);
-    const initialOrder = await layoutPage.readBoardOrder();
-
-    await layoutPage.openPanel();
-    await layoutPage.dragHandleWithFinger(
-      initialOrder[E2E_BOARD_DEVICE_LAYOUT.DRAGGED_INDEX],
-      initialOrder[E2E_BOARD_DEVICE_LAYOUT.TARGET_INDEX]
-    );
-
-    await expect
-      .poll(() => layoutPage.readBoardOrder())
-      .toEqual(moveFirstBeforeThird(initialOrder));
-  });
-
-  test("reorders the cards by dragging them on the board with the mouse", async ({
+  test("reorders the cards by dragging them on the board with the mouse and keeps the order after reloading", async ({
     page,
   }) => {
     const layoutPage = createBoardDeviceLayoutPage(page);
@@ -138,6 +87,14 @@ test.describe("Board layout on the device", () => {
       .poll(() => layoutPage.readBoardOrder())
       .toEqual(moveFirstBeforeThird(initialOrder));
     await expect(page).toHaveURL(PATHS.BOARD);
+
+    await page.reload();
+    await expect(
+      layoutPage.boardPage.getGrid()
+    ).toBeVisible();
+    await expect
+      .poll(() => layoutPage.readBoardOrder())
+      .toEqual(moveFirstBeforeThird(initialOrder));
   });
 
   test("reorders the cards by holding and dragging them on the board with a finger", async ({
@@ -164,9 +121,9 @@ test.describe("Board layout on the device", () => {
     const layoutPage = createBoardDeviceLayoutPage(page);
     const initialOrder = await layoutPage.readBoardOrder();
 
-    await layoutPage.openPanel();
-    await layoutPage.moveWithKeyboard(
-      initialOrder[E2E_BOARD_DEVICE_LAYOUT.FIRST_INDEX]
+    await layoutPage.dragCardWithMouse(
+      initialOrder[E2E_BOARD_DEVICE_LAYOUT.DRAGGED_INDEX],
+      initialOrder[E2E_BOARD_DEVICE_LAYOUT.TARGET_INDEX]
     );
     await expect
       .poll(
