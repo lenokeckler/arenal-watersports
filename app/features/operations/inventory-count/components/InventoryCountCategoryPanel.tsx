@@ -1,4 +1,6 @@
 import Button from "@/app/components/button/Button";
+import MaterialIcon from "@/app/components/icons/material-icon/MaterialIcon";
+import { MATERIAL_ICON_NAME } from "@/app/components/icons/material-icon/constants/MaterialIconName.constants";
 import { BUTTON } from "@/app/components/button/constants";
 import Text from "@/app/components/text/Text";
 import Title from "@/app/components/title/Title";
@@ -44,6 +46,9 @@ const InventoryCountCategoryPanel = ({
           className={INVENTORY_COUNT_BACK_BUTTON_CLASS}
           onClick={form.closeCategory}
         >
+          <MaterialIcon
+            name={MATERIAL_ICON_NAME.ARROW_BACK}
+          />
           {INVENTORY_COUNT_COPY.BACK}
         </Button>
         <Title

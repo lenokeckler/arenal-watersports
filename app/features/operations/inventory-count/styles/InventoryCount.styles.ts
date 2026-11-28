@@ -61,7 +61,7 @@ export const INVENTORY_COUNT_PANEL_HEADER_CLASS =
   "flex flex-col gap-2";
 
 export const INVENTORY_COUNT_BACK_BUTTON_CLASS =
-  "min-h-11 w-fit rounded-lg border border-outline px-4 text-body-md text-on-surface md:hidden";
+  "inline-flex min-h-11 w-fit items-center gap-2 rounded-lg text-button font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:hidden";
 
 export const INVENTORY_COUNT_SECTION_TITLE_CLASS =
   "text-title-lg text-on-surface";

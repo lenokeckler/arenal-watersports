@@ -1,7 +1,12 @@
 import { unstable_rethrow } from "next/navigation";
+import ScreenBack from "@/app/components/screen-back/ScreenBack";
 import Text from "@/app/components/text/Text";
 import Title from "@/app/components/title/Title";
-import { ARIA_ROLE, TitleVariant } from "@/app/constants";
+import {
+  ARIA_ROLE,
+  PATHS,
+  TitleVariant,
+} from "@/app/constants";
 import InventoryCountForm from "./components/InventoryCountForm";
 import { INVENTORY_COUNT_COPY } from "./constants/InventoryCountCopy.constants";
 import type { InventoryCountCategory } from "./models/InventoryCountCategory.type";
@@ -27,6 +32,9 @@ const InventoryCount =
 
     return (
       <main className={INVENTORY_COUNT_PAGE_CLASS}>
+        <ScreenBack
+          fallbackHref={PATHS.OPERATIONS.INVENTORY}
+        />
         <Title
           variant={TitleVariant.PRIMARY}
           text={INVENTORY_COUNT_COPY.HEADING}
