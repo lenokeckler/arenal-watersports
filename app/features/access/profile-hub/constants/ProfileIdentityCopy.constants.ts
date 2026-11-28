@@ -1,6 +1,5 @@
 export const PROFILE_IDENTITY_COPY = {
   AREAS: "Áreas",
-  AVATAR_LABEL: "Iniciales de la persona",
   MARKS: "Marcas",
   ROLE: "Rol",
   SEPARATOR: " · ",

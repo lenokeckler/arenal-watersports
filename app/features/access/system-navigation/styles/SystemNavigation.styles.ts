@@ -34,7 +34,7 @@ export const SYSTEM_NAVIGATION_MENU_IDENTITY_CLASS =
   "flex items-center gap-3";
 
 export const SYSTEM_NAVIGATION_MENU_AVATAR_CLASS =
-  "flex size-12 shrink-0 items-center justify-center rounded-full bg-primary/15 text-base font-bold text-primary";
+  "flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary/15 text-base font-bold text-primary";
 
 export const SYSTEM_NAVIGATION_MENU_IDENTITY_TEXT_CLASS =
   "flex min-w-0 flex-col";

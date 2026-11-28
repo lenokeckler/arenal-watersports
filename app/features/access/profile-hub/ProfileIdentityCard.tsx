@@ -1,4 +1,5 @@
 import Text from "@/app/components/text/Text";
+import WorkerAvatar from "@/app/components/worker-avatar/WorkerAvatar";
 import { PROFILE_IDENTITY_COPY } from "./constants/ProfileIdentityCopy.constants";
 import type { ProfileIdentityCardProps } from "./models/ProfileIdentityCardProps.interface";
 import ProfileDetailList from "./ProfileDetailList";
@@ -15,13 +16,11 @@ const ProfileIdentityCard = ({
   identity,
 }: ProfileIdentityCardProps): React.JSX.Element => (
   <div className={PROFILE_IDENTITY_CLASS}>
-    <div
-      role="img"
-      aria-label={PROFILE_IDENTITY_COPY.AVATAR_LABEL}
+    <WorkerAvatar
       className={PROFILE_AVATAR_CLASS}
-    >
-      {getProfileInitials(identity.fullName)}
-    </div>
+      initials={getProfileInitials(identity.fullName)}
+      photoUrl={identity.photoUrl}
+    />
     <Text className={PROFILE_NAME_CLASS}>
       {identity.fullName}
     </Text>
