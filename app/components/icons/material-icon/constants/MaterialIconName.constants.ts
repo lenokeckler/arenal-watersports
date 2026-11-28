@@ -34,6 +34,7 @@ export const MATERIAL_ICON_NAME = {
   PERSON: "person",
   PERSON_ADD: "person_add",
   PHOTO_CAMERA: "photo_camera",
+  PHOTO_LIBRARY: "photo_library",
   PROGRESS_ACTIVITY: "progress_activity",
   RADIO_BUTTON_UNCHECKED: "radio_button_unchecked",
   REMOVE: "remove",
