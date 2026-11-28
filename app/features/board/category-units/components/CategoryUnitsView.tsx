@@ -11,7 +11,7 @@ const CategoryUnitsView = ({
   filterControl,
   hasPhotos,
   image,
-  isPaginated,
+  hasUniqueUnits,
   units,
 }: CategoryUnitsViewProps): React.JSX.Element =>
   canDispatch ? (
@@ -22,7 +22,7 @@ const CategoryUnitsView = ({
       filterControl={filterControl}
       hasPhotos={hasPhotos}
       image={image}
-      isPaginated={isPaginated}
+      hasUniqueUnits={hasUniqueUnits}
       units={units}
     />
   ) : (
@@ -35,7 +35,7 @@ const CategoryUnitsView = ({
       <CategoryUnitsList
         categoryName={categoryName}
         image={image}
-        isPaginated={isPaginated}
+        hasUniqueUnits={hasUniqueUnits}
         units={units}
       />
     </>

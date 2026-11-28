@@ -11,3 +11,4 @@ export type {
 export type { BoardCategoryRow } from "./models/BoardCategoryRow.type";
 export type { BoardCategoryUnitRow } from "./models/BoardCategoryUnitRow.type";
 export { readBoardCategoryHasPhotos } from "./readBoardCategoryHasPhotos";
+export { readBoardCategoryHasUniqueUnits } from "./readBoardCategoryHasUniqueUnits";

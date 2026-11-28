@@ -20,8 +20,8 @@ const UNIT_PHOTO_LIST_CARD_SIZE_CLASSES: Record<
   CardGridSize,
   string
 > = {
-  pair: "sm:w-[calc((100%-0.75rem)/2)] sm:max-w-[24rem]",
-  trio: "sm:w-[calc((100%-1.5rem)/3)]",
+  featured:
+    "sm:w-[calc((100%-0.75rem)/2)] sm:max-w-[20rem]",
   standard:
     "sm:w-[calc((100%-1.5rem)/3)] lg:w-[calc((100%-2.25rem)/4)]",
 };

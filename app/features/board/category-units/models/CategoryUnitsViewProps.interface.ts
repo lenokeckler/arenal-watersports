@@ -4,7 +4,7 @@ import type { NullableRef } from "@/app/types";
 import type { CategoryUnit } from "./CategoryUnit.interface";
 
 export interface CategoryUnitsViewProps {
-  isPaginated?: boolean;
+  hasUniqueUnits?: boolean;
   afterHeader: ReactNode;
   canDispatch: boolean;
   categoryId: string;

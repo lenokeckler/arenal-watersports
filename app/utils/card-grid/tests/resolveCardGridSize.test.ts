@@ -3,17 +3,14 @@ import { CARD_GRID_SIZE } from "../constants/CardGrid.constants";
 import { resolveCardGridSize } from "../resolveCardGridSize";
 
 describe("resolveCardGridSize", () => {
-  it.each([
-    [1, CARD_GRID_SIZE.PAIR],
-    [2, CARD_GRID_SIZE.PAIR],
-    [3, CARD_GRID_SIZE.TRIO],
-    [4, CARD_GRID_SIZE.STANDARD],
-  ])("sizes %i cards as %s", (count, size) => {
-    expect(resolveCardGridSize(count, false)).toBe(size);
+  it("features the cards of a category whose units are not interchangeable", () => {
+    expect(resolveCardGridSize(true)).toBe(
+      CARD_GRID_SIZE.FEATURED
+    );
   });
 
-  it("keeps the usual size on a paginated list", () => {
-    expect(resolveCardGridSize(1, true)).toBe(
+  it("keeps the usual size for interchangeable units, however few are shown", () => {
+    expect(resolveCardGridSize(false)).toBe(
       CARD_GRID_SIZE.STANDARD
     );
   });

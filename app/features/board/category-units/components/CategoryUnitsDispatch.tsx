@@ -21,7 +21,7 @@ const CategoryUnitsDispatch = ({
   categoryName,
   filterControl,
   hasPhotos = false,
-  isPaginated,
+  hasUniqueUnits,
   image,
   units,
 }: CategoryUnitsDispatchProps): React.JSX.Element => {
@@ -60,7 +60,7 @@ const CategoryUnitsDispatch = ({
       <CategoryUnitsList
         categoryName={categoryName}
         image={image}
-        isPaginated={isPaginated}
+        hasUniqueUnits={hasUniqueUnits}
         interaction={{
           isEditing: board.isEditing,
           onOpenInfo: board.handleOpenInfo,

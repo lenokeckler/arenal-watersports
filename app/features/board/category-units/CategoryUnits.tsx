@@ -9,6 +9,7 @@ import BoardRealtime from "@/app/components/board-realtime/BoardRealtime";
 import {
   readBoardCategory,
   readBoardCategoryHasPhotos,
+  readBoardCategoryHasUniqueUnits,
 } from "@/app/services/board";
 import { resolveCategoryImageOption } from "@/app/utils/category-image/resolveCategoryImageOption";
 import { resolveBoardCategoryPath } from "@/app/utils/board-paths/resolveBoardCategoryPath";
@@ -76,6 +77,9 @@ const CategoryUnits = async ({
     ? await readBoardCategoryHasPhotos(categoryId)
     : false;
 
+  const hasUniqueUnits =
+    await readBoardCategoryHasUniqueUnits(categoryId);
+
   const filterControl = (
     <BoardUnitFilter
       basePath={basePath}
@@ -118,7 +122,7 @@ const CategoryUnits = async ({
           categoryName={categoryName}
           filterControl={filterControl}
           hasPhotos={hasPhotos}
-          isPaginated={pageCount > 1}
+          hasUniqueUnits={hasUniqueUnits}
           image={resolveCategoryImageOption(
             category.image_path,
             categoryName

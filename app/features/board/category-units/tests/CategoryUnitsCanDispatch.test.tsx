@@ -32,6 +32,9 @@ vi.mock(
 
 vi.mock("@/app/services/board", () => ({
   readBoardCategory: vi.fn(),
+  readBoardCategoryHasUniqueUnits: vi
+    .fn()
+    .mockResolvedValue(false),
   readBoardCategoryHasPhotos: vi
     .fn()
     .mockResolvedValue(true),
