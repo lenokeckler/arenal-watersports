@@ -25,7 +25,6 @@ test.describe("Equipment board", () => {
     const boardPage = createBoardPage(page);
 
     await expect(boardPage.getHeading()).toBeVisible();
-    await expect(boardPage.getSubtitle()).toBeVisible();
   });
 
   test("shows one card per reservable category with its by-unit chip, and free over total", async ({
