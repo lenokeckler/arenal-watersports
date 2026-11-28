@@ -7,45 +7,53 @@ import {
   E2E_SYSTEM_ROUTES,
 } from "../constants/E2eSessionBarPresence.constants";
 import { createSessionBarPage } from "../pages/SessionBar.page";
-import { expect, test } from "../support/activeWorkerTest";
+import {
+  expect,
+  test,
+} from "../support/sessionBarPresenceTest";
+import { addOperationsArea } from "../support/addOperationsArea";
+import { addReservationsArea } from "../support/addReservationsArea";
+import { submitActiveWorkerSignIn } from "../support/submitActiveWorkerSignIn";
+import { createWorkModePage } from "../pages/WorkMode.page";
+import { E2E_OPERATIONS_AREA_LABEL } from "../constants/E2eWorkMode.constants";
+import { PATHS } from "@/app/constants";
 import { getMainRegion } from "../support/mainRegion";
 import { STATELESS_PRE_LOGIN_SCREENS } from "../support/preLoginScreens";
-import { resolveSystemRoute } from "../support/resolveSystemRoute";
 
-test.describe("Session bar on every authenticated screen", () => {
+test.describe("Sign out on every authenticated screen", () => {
   for (const route of E2E_SYSTEM_ROUTES) {
-    test(`shows one banner with one sign-out button on ${route}`, async ({
+    test(`offers exactly one way to sign out on ${route}`, async ({
+      resolvePresenceRoute,
       signedInPage: page,
     }) => {
       const sessionBar = createSessionBarPage(page);
 
       await sessionBar.goTo(
-        await resolveSystemRoute(route)
+        await resolvePresenceRoute(route)
       );
 
       await expect(getMainRegion(page)).toBeVisible();
-      await expect(sessionBar.getBar()).toHaveCount(
-        E2E_PRESENCE_COUNT.EXACTLY_ONE
-      );
+      await expect(
+        sessionBar.getSignOutEntry()
+      ).toHaveCount(E2E_PRESENCE_COUNT.EXACTLY_ONE);
+      await sessionBar.revealSignOut();
       await expect(
         sessionBar.getAllLogoutButtons()
       ).toHaveCount(E2E_PRESENCE_COUNT.EXACTLY_ONE);
-      await expect(
-        sessionBar.getIdleButton()
-      ).toBeVisible();
     });
 
-    test(`keeps the sign-out button in the viewport at load and after scrolling on ${route}`, async ({
+    test(`keeps the way to sign out in the viewport at load and after scrolling on ${route}`, async ({
+      resolvePresenceRoute,
       signedInPage: page,
     }) => {
       const sessionBar = createSessionBarPage(page);
 
       await sessionBar.goTo(
-        await resolveSystemRoute(route)
+        await resolvePresenceRoute(route)
       );
 
       await expect(
-        sessionBar.getIdleButton()
+        sessionBar.getSignOutEntry()
       ).toBeInViewport({
         ratio: E2E_FULL_VISIBILITY_RATIO,
       });
@@ -62,12 +70,35 @@ test.describe("Session bar on every authenticated screen", () => {
       }).toPass();
 
       await expect(
-        sessionBar.getIdleButton()
+        sessionBar.getSignOutEntry()
       ).toBeInViewport({
         ratio: E2E_FULL_VISIBILITY_RATIO,
       });
     });
   }
+});
+
+test.describe("Sign out on the change-mode screen", () => {
+  test("lets a worker with several areas sign out after a mode is active", async ({
+    activeWorker,
+    page,
+  }) => {
+    const sessionBar = createSessionBarPage(page);
+    await addReservationsArea(activeWorker.id);
+    await addOperationsArea(activeWorker.id);
+    await submitActiveWorkerSignIn(page, activeWorker);
+    await expect(page).toHaveURL(PATHS.MODE);
+    await createWorkModePage(page)
+      .getCard(E2E_OPERATIONS_AREA_LABEL)
+      .click();
+    await expect(page).toHaveURL(PATHS.HOME);
+
+    await sessionBar.goTo(PATHS.MODE);
+    await expect(page).toHaveURL(PATHS.MODE);
+    await sessionBar.signOut();
+
+    await expect(page).toHaveURL(PATHS.ACCESS.LOGIN);
+  });
 });
 
 test.describe("Session bar never on a pre-login screen", () => {

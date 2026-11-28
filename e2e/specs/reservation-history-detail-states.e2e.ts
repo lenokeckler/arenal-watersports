@@ -88,7 +88,7 @@ test.describe("Reservation history detail states", () => {
 
     await expect(detailPage.getBackLink()).toBeVisible();
     await expect(
-      createSessionBarPage(page).getBar()
+      createSessionBarPage(page).getSignOutEntry()
     ).toBeVisible();
   });
 });

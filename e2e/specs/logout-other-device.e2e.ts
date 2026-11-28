@@ -40,9 +40,11 @@ test.describe("Signing out on one device leaves the other signed in", () => {
       PATHS.PROFILE.ROOT
     );
     await expect(profilePage.getHeading()).toBeVisible();
-    await expect(
-      createSessionBarPage(secondDevice.page).getBar()
-    ).toBeVisible();
+    const sessionBar = createSessionBarPage(
+      secondDevice.page
+    );
+    await sessionBar.revealSignOut();
+    await expect(sessionBar.getIdleButton()).toBeVisible();
   });
 
   test("still refreshes the session of the other device", async ({

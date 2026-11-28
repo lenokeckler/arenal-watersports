@@ -50,6 +50,12 @@ export const E2E_SYSTEM_ROUTES = [
   E2E_INVENTORY_CATEGORY_ROUTE,
 ] as const;
 
+export const E2E_SESSION_BAR_PRESENCE_COUNT = {
+  NOTES: (username: string): string =>
+    `Conteo de presencia E2E ${username}`,
+  UNIT_CODE: "JET-01",
+} as const;
+
 export const E2E_PRESENCE_COUNT = {
   EXACTLY_ONE: 1,
   NONE: 0,

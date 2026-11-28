@@ -17,6 +17,7 @@ test.describe("Sign-out screenshots", () => {
 
     await homePage.goTo();
     await expect(homePage.getHeading()).toBeVisible();
+    await sessionBar.revealSignOut();
     await expect(sessionBar.getIdleButton()).toBeVisible();
 
     await captureFullPage(
@@ -34,6 +35,7 @@ test.describe("Sign-out screenshots", () => {
 
     await profilePage.goTo();
     await expect(profilePage.getHeading()).toBeVisible();
+    await sessionBar.revealSignOut();
     await expect(sessionBar.getIdleButton()).toBeVisible();
 
     await captureFullPage(
