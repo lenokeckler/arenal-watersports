@@ -15,7 +15,7 @@ import DepositsHeading from "./DepositsHeading";
 const DepositsError = ({
   reset,
 }: DepositsErrorProps): React.JSX.Element => (
-  <div className={DEPOSITS_REPORT_STACK_CLASS}>
+  <main className={DEPOSITS_REPORT_STACK_CLASS}>
     <DepositsHeading />
     <DepositErrorNotice
       title={DEPOSITS_REPORT_COPY.ERROR_TITLE}
@@ -32,7 +32,7 @@ const DepositsError = ({
       href={PATHS.HOME}
       label={DEPOSITS_REPORT_COPY.BACK}
     />
-  </div>
+  </main>
 );
 
 export default DepositsError;
