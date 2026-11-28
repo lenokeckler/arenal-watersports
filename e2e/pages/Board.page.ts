@@ -126,10 +126,13 @@ export const createBoardPage = (page: Page) => {
       }
 
       const navigationBox = await navigation.boundingBox();
+      const viewport = page.viewportSize();
 
-      return navigationBox === null
-        ? Number.POSITIVE_INFINITY
-        : navigationBox.y;
+      return navigationBox !== null &&
+        viewport !== null &&
+        navigationBox.width >= viewport.width
+        ? navigationBox.y
+        : Number.POSITIVE_INFINITY;
     };
 
   const measureCardRows =

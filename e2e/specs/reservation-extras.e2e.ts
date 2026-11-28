@@ -1,4 +1,3 @@
-import { expect, test } from "@playwright/test";
 import { RESERVATION_TYPE_COPY } from "@/app/features/reservations/reservation-form/constants/ReservationTypeCopy.constants";
 import {
   E2E_RESERVATION_EXTRAS,
@@ -7,7 +6,8 @@ import {
 import { createReservationFormPage } from "../pages/ReservationForm.page";
 import { createReservationCategoryConflictFixture } from "../support/createReservationCategoryConflictFixture";
 import { getReservationConflictDate } from "../support/getReservationConflictDate";
-import { signInAsSeededWorker } from "../support/signInAsSeededWorker";
+import { expect, test } from "../support/activeWorkerTest";
+import { signInInReservationsMode } from "../support/signInInReservationsMode";
 
 type ReservationFormPage = ReturnType<
   typeof createReservationFormPage
@@ -66,6 +66,7 @@ const selectFeeExtraAndCheckQuote = async (
 };
 
 test("selects compatible extras, quotes and submits", async ({
+  activeWorker,
   page,
 }, testInfo) => {
   const projectName = testInfo.project.name;
@@ -75,7 +76,7 @@ test("selects compatible extras, quotes and submits", async ({
     getReservationConflictDate(projectName);
   try {
     await fixture.prepare(projectName);
-    await signInAsSeededWorker(page);
+    await signInInReservationsMode(page, activeWorker);
     const form = createReservationFormPage(page);
     await configureBoatReservation(form, reservationDate);
     await selectFeeExtraAndCheckQuote(form);

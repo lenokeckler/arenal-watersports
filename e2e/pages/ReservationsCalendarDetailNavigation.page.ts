@@ -57,6 +57,14 @@ export const createReservationsCalendarDetailNavigationPage =
           })
           .click();
       },
+      goToPreviousPeriod: async (): Promise<void> => {
+        await main
+          .getByRole(ARIA_ROLE.BUTTON, {
+            name: CALENDAR_TEXT.PREVIOUS,
+            exact: true,
+          })
+          .click();
+      },
       selectDayByDate: async (
         date: CalendarDate
       ): Promise<void> => {
