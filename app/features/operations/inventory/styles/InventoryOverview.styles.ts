@@ -21,8 +21,15 @@ export const INVENTORY_ALERT_NAME_CLASS =
 
 export const INVENTORY_ALERT_DETAIL_CLASS =
   "text-body-md text-on-surface";
-export const INVENTORY_OVERVIEW_COUNT_LINK_CLASS =
-  "inline-flex min-h-11 w-fit items-center rounded-lg border border-outline px-4 text-body-md text-on-surface";
+export const INVENTORY_OVERVIEW_COUNT_ACTIONS_CLASS =
+  "grid w-full grid-cols-2 gap-3 sm:max-w-[32rem]";
+
+const INVENTORY_OVERVIEW_COUNT_LINK_BASE_CLASS =
+  "inline-flex min-h-14 items-center justify-center gap-2 rounded-xl border px-3 py-2 text-center text-body-md font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+
+export const INVENTORY_OVERVIEW_COUNT_NEW_LINK_CLASS = `${INVENTORY_OVERVIEW_COUNT_LINK_BASE_CLASS} border-primary/60 bg-primary/15 text-primary hover:bg-primary/25`;
+
+export const INVENTORY_OVERVIEW_COUNT_HISTORY_LINK_CLASS = `${INVENTORY_OVERVIEW_COUNT_LINK_BASE_CLASS} border-outline bg-surface-container/50 text-on-surface hover:border-primary/60`;
 
 export const INVENTORY_FILTERS_CLASS =
   "flex flex-col gap-3 rounded-xl border border-outline p-3 sm:flex-row sm:items-end";
