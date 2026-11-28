@@ -1,10 +1,11 @@
 import FormSuccessNotice from "@/app/components/form-success-notice/FormSuccessNotice";
 import NoticeUrlCleaner from "@/app/components/notice-url-cleaner/NoticeUrlCleaner";
-import ScreenHeader from "@/app/components/screen-header/ScreenHeader";
+import ScreenBack from "@/app/components/screen-back/ScreenBack";
+import Title from "@/app/components/title/Title";
 import {
-  IMAGE_ALTS,
   PATHS,
   PROFILE_SCREEN_TITLE_ID,
+  TitleVariant,
 } from "@/app/constants";
 import { PROFILE_COPY } from "./constants/ProfileCopy.constants";
 import type { ProfileHubProps } from "./models/ProfileHubProps.interface";
@@ -14,6 +15,10 @@ import { readOwnProfileIdentity } from "./services/readOwnProfileIdentity";
 import { buildProfileEntries } from "./utils/buildProfileEntries";
 import { resolvePersonalEmailState } from "./utils/resolvePersonalEmailState";
 import { resolveProfileNoticeMessage } from "./utils/resolveProfileNoticeMessage";
+import {
+  PROFILE_SCREEN_CLASS,
+  PROFILE_SCREEN_TITLE_CLASS,
+} from "./styles/ProfileHub.styles";
 
 const ProfileHub = async ({
   notice,
@@ -27,11 +32,13 @@ const ProfileHub = async ({
   });
 
   return (
-    <>
-      <ScreenHeader
-        title={PROFILE_COPY.TITLE}
-        titleId={PROFILE_SCREEN_TITLE_ID}
-        logoAlt={IMAGE_ALTS.COMPANY_LOGO}
+    <div className={PROFILE_SCREEN_CLASS}>
+      <ScreenBack fallbackHref={PATHS.HOME} />
+      <Title
+        id={PROFILE_SCREEN_TITLE_ID}
+        variant={TitleVariant.PRIMARY}
+        text={PROFILE_COPY.TITLE}
+        className={PROFILE_SCREEN_TITLE_CLASS}
       />
       <FormSuccessNotice message={noticeMessage} />
       {identity && (
@@ -41,7 +48,7 @@ const ProfileHub = async ({
       {noticeMessage ? (
         <NoticeUrlCleaner cleanPath={PATHS.PROFILE.ROOT} />
       ) : null}
-    </>
+    </div>
   );
 };
 

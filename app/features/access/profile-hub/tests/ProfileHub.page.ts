@@ -1,6 +1,6 @@
 import { screen } from "@testing-library/react";
 import { MATERIAL_ICON_NAME } from "@/app/components/icons/material-icon/constants/MaterialIconName.constants";
-import { ARIA_ROLE, IMAGE_ALTS } from "@/app/constants";
+import { ARIA_ROLE } from "@/app/constants";
 import { PROFILE_COPY } from "../constants/ProfileCopy.constants";
 import { HEADING_LEVEL } from "./ProfileHub.constants";
 
@@ -21,8 +21,6 @@ export const createProfileHubPage = () => ({
   queryText: (text: string) => screen.queryByText(text),
   getLeadingIcon: () =>
     screen.getByText(MATERIAL_ICON_NAME.LOCK_RESET),
-  getLogo: () =>
-    screen.getByAltText(IMAGE_ALTS.COMPANY_LOGO),
   getTitle: () =>
     screen.getByRole(ARIA_ROLE.HEADING, {
       level: HEADING_LEVEL,
