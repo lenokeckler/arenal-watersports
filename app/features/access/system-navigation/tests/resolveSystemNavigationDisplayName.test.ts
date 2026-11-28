@@ -8,6 +8,7 @@ describe("resolveSystemNavigationDisplayName", () => {
   it("shows the full name when it says who the person is", () => {
     expect(
       resolveSystemNavigationDisplayName({
+        photoUrl: null,
         fullName: "Ana Rojas",
         role: ROLE,
         username: USERNAME,
@@ -20,6 +21,7 @@ describe("resolveSystemNavigationDisplayName", () => {
     (fullName) => {
       expect(
         resolveSystemNavigationDisplayName({
+          photoUrl: null,
           fullName,
           role: ROLE,
           username: USERNAME,

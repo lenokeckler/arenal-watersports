@@ -1,4 +1,5 @@
-import { InlineText, Text } from "@/app/components";
+import { Text } from "@/app/components";
+import WorkerAvatar from "@/app/components/worker-avatar/WorkerAvatar";
 import type { SystemNavigationMenuIdentityCardProps } from "../models/SystemNavigationMenuIdentityCardProps.interface";
 import {
   SYSTEM_NAVIGATION_MENU_AVATAR_CLASS,
@@ -18,12 +19,13 @@ const SystemNavigationMenuIdentityCard = ({
 
   return (
     <div className={SYSTEM_NAVIGATION_MENU_IDENTITY_CLASS}>
-      <InlineText
-        aria-hidden="true"
+      <WorkerAvatar
         className={SYSTEM_NAVIGATION_MENU_AVATAR_CLASS}
-      >
-        {buildSystemNavigationInitials(displayName)}
-      </InlineText>
+        initials={buildSystemNavigationInitials(
+          displayName
+        )}
+        photoUrl={identity.photoUrl}
+      />
       <div
         className={
           SYSTEM_NAVIGATION_MENU_IDENTITY_TEXT_CLASS

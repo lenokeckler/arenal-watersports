@@ -13,6 +13,7 @@ vi.mock("next/navigation", () => ({
 
 const IDENTITY = {
   fullName: "Ana Rojas",
+  photoUrl: null,
   role: "Operaciones",
   username: "anarojas",
 } as const;
