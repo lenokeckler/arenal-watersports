@@ -12,8 +12,8 @@ const UnitPhotoListContent = ({
   data,
 }: UnitPhotoListContentProps): JSX.Element => {
   const size = resolveCardGridSize(
-    data.items.length,
-    data.pageCount > 1
+    data.items.length > 0 &&
+      data.items.every((item) => item.hasUniqueUnits)
   );
 
   return (

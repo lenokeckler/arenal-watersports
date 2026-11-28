@@ -6,6 +6,7 @@ export interface PhotoUnit {
   categoryId: string;
   categoryName: string;
   code: string;
+  hasUniqueUnits: boolean;
   id: string;
   imagePath: NullableRef<string>;
   impactCount: number;

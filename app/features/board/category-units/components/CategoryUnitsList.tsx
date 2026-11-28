@@ -13,7 +13,7 @@ const CategoryUnitsList = ({
   categoryName,
   image,
   interaction,
-  isPaginated = false,
+  hasUniqueUnits = false,
   selection,
   units,
 }: CategoryUnitsListProps): React.JSX.Element => (
@@ -30,7 +30,7 @@ const CategoryUnitsList = ({
         role={ARIA_ROLE.LISTITEM}
         className={
           CATEGORY_UNITS_LIST_ITEM_CLASSES[
-            resolveCardGridSize(units.length, isPaginated)
+            resolveCardGridSize(hasUniqueUnits)
           ]
         }
       >

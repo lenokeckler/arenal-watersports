@@ -6,6 +6,7 @@ export const LIST_PHOTO_ROW: PhotoUnitRow = {
     id: "jet",
     image_path: null,
     name: "Jet Ski",
+    units_are_interchangeable: true,
   },
   code: "JS-1",
   id: "unit",
@@ -22,6 +23,7 @@ const JET_COUNT = 14;
 export const LIST_UNITS: PhotoUnit[] = [
   ...Array.from({ length: JET_COUNT }, (_, index) => ({
     basicCount: 1,
+    hasUniqueUnits: false,
     categoryId: "jet",
     categoryName: "Jet Ski",
     code: `JS-${index}`,
@@ -31,6 +33,7 @@ export const LIST_UNITS: PhotoUnit[] = [
   })),
   {
     basicCount: 0,
+    hasUniqueUnits: false,
     categoryId: "kayak",
     categoryName: "Kayak",
     code: "KD-1",

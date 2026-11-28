@@ -19,6 +19,7 @@ describe("state photo list rules", () => {
   it("counts only the basic angles and keeps the category photo", () => {
     expect(mapPhotoUnit(LIST_PHOTO_ROW)).toMatchObject({
       basicCount: 2,
+      hasUniqueUnits: false,
       imagePath: null,
     });
   });

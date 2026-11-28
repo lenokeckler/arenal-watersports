@@ -6,6 +6,7 @@ export interface PhotoUnitRow {
     id: string;
     image_path: NullableRef<string>;
     name: string;
+    units_are_interchangeable: NullableRef<boolean>;
   };
   code: string;
   id: string;

@@ -14,6 +14,8 @@ export const mapPhotoUnit = (
     categoryId: row.category.id,
     categoryName: row.category.name,
     code: row.code,
+    hasUniqueUnits:
+      row.category.units_are_interchangeable === false,
     id: row.id,
     imagePath: row.category.image_path,
     impactCount: row.impact_count,

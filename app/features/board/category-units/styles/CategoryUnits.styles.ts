@@ -19,8 +19,8 @@ export const CATEGORY_UNITS_LIST_ITEM_CLASSES: Record<
   CardGridSize,
   string
 > = {
-  pair: "flex min-w-0 md:w-[calc((100%-var(--spacing-sm))/2)] md:max-w-[24rem]",
-  trio: "flex min-w-0 md:w-[calc((100%-2*var(--spacing-sm))/3)]",
+  featured:
+    "flex min-w-0 md:w-[calc((100%-var(--spacing-sm))/2)] md:max-w-[20rem]",
   standard:
     "flex min-w-0 md:w-[calc((100%-2*var(--spacing-sm))/3)] xl:w-[calc((100%-3*var(--spacing-sm))/4)]",
 };
