@@ -14,16 +14,29 @@ it("shows the name, the username, the role, the areas and the marks of the perso
   ).toBeInTheDocument();
   expect(screen.getByText("@anarojas")).toBeInTheDocument();
   expect(screen.getByText("AM")).toBeInTheDocument();
+  expect(screen.getByText("Reservas")).toBeInTheDocument();
   expect(
-    screen.getAllByText("Reservas").length
-  ).toBeGreaterThan(0);
-  expect(
-    screen.getByText("Operaciones")
+    screen.getByText("Reservas · Operaciones")
   ).toBeInTheDocument();
   expect(screen.getByText("Guía")).toBeInTheDocument();
 });
 
-it("says there are no marks when the person has none", () => {
+it("leaves out the areas when they only repeat the role", () => {
+  render(
+    <ProfileIdentityCard
+      identity={{
+        ...PROFILE_IDENTITY,
+        areas: [PROFILE_IDENTITY.role],
+      }}
+    />
+  );
+
+  expect(
+    screen.queryByText(PROFILE_IDENTITY_COPY.AREAS)
+  ).not.toBeInTheDocument();
+});
+
+it("leaves out the marks when the person has none", () => {
   render(
     <ProfileIdentityCard
       identity={{ ...PROFILE_IDENTITY, marks: [] }}
@@ -31,6 +44,6 @@ it("says there are no marks when the person has none", () => {
   );
 
   expect(
-    screen.getByText(PROFILE_IDENTITY_COPY.NO_MARKS)
-  ).toBeInTheDocument();
+    screen.queryByText(PROFILE_IDENTITY_COPY.MARKS)
+  ).not.toBeInTheDocument();
 });

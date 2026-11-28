@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import ProfileEmailPage, {
   metadata,
-} from "@/app/(system)/profile/email/page";
+} from "@/app/(system)/profile/(forms)/email/page";
 import { PERSONAL_EMAIL_FORM_METADATA } from "../constants/PersonalEmailFormMetadata.constants";
 import { ENTRY_TEST_ID } from "./personalEmailFormView.constants";
 

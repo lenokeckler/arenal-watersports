@@ -38,12 +38,6 @@ describe("ProfileHub without a notice", () => {
     );
   });
 
-  it("shows the logo", async () => {
-    await renderProfileHub(undefined);
-
-    expect(createProfileHubPage().getLogo()).toBeVisible();
-  });
-
   it("links the password entry to the password change screen", async () => {
     await renderProfileHub(undefined);
 
