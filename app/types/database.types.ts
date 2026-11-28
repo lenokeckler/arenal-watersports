@@ -3053,6 +3053,7 @@ export type Database = {
       };
       workers: {
         Row: {
+          avatar_path: string | null;
           base_role: Database["public"]["Enums"]["work_area"];
           blocked_reason:
             | Database["public"]["Enums"]["worker_blocked_reason"]
@@ -3077,6 +3078,7 @@ export type Database = {
           username: string;
         };
         Insert: {
+          avatar_path?: string | null;
           base_role: Database["public"]["Enums"]["work_area"];
           blocked_reason?:
             | Database["public"]["Enums"]["worker_blocked_reason"]
@@ -3101,6 +3103,7 @@ export type Database = {
           username: string;
         };
         Update: {
+          avatar_path?: string | null;
           base_role?: Database["public"]["Enums"]["work_area"];
           blocked_reason?:
             | Database["public"]["Enums"]["worker_blocked_reason"]

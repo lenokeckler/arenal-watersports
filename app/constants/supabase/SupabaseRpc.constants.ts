@@ -9,6 +9,7 @@ export const SUPABASE_RPC = {
   CURRENT_SESSION_SECONDS_LEFT:
     "current_session_seconds_left",
   CURRENT_SESSION_STATE: "current_session_state",
+  IS_ACTIVE_WORKER: "is_active_worker",
   CURRENT_WORK_AREA: "current_work_area",
   DELETE_OR_DEACTIVATE_COMBO: "delete_or_deactivate_combo",
   DELETE_OR_DEACTIVATE_EXTRA: "delete_or_deactivate_extra",
