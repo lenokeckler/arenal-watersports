@@ -1,13 +1,35 @@
-import type { Locator, Page } from "@playwright/test";
+import {
+  expect,
+  type Locator,
+  type Page,
+} from "@playwright/test";
 import { ARIA_ROLE } from "@/app/constants";
+import { SYSTEM_NAVIGATION_COPY } from "@/app/features/access/system-navigation/constants/SystemNavigationCopy.constants";
 import { getMainRegion } from "../support/mainRegion";
-import { E2E_LOGOUT_COPY } from "../constants/E2eLogout.constants";
+import {
+  E2E_LOGOUT_COPY,
+  E2E_SIGN_OUT_REVEAL_RETRY_MS,
+} from "../constants/E2eLogout.constants";
 
 export const createSessionBarPage = (page: Page) => {
   const getBar = (): Locator =>
     page.getByRole(ARIA_ROLE.BANNER);
+  const getMenuButton = (): Locator =>
+    page
+      .getByRole(ARIA_ROLE.NAVIGATION, {
+        name: SYSTEM_NAVIGATION_COPY.LABEL,
+      })
+      .getByRole(ARIA_ROLE.BUTTON, {
+        name: SYSTEM_NAVIGATION_COPY.MENU,
+      });
+  const getSignOutHost = (): Locator =>
+    getBar().or(
+      page.getByRole(ARIA_ROLE.REGION, {
+        name: SYSTEM_NAVIGATION_COPY.MENU_LABEL,
+      })
+    );
   const getLogoutButton = (name: string): Locator =>
-    getBar().getByRole(ARIA_ROLE.BUTTON, { name });
+    getSignOutHost().getByRole(ARIA_ROLE.BUTTON, { name });
   const getIdleButton = (): Locator =>
     getLogoutButton(E2E_LOGOUT_COPY.BUTTON);
   const getConfirmButton = (): Locator =>
@@ -21,8 +43,30 @@ export const createSessionBarPage = (page: Page) => {
       name: E2E_LOGOUT_COPY.BUTTON,
     });
 
-  const press = (): Promise<void> =>
-    getIdleButton().click();
+  const getSignOutEntry = (): Locator =>
+    getBar()
+      .getByRole(ARIA_ROLE.BUTTON, {
+        name: E2E_LOGOUT_COPY.BUTTON,
+      })
+      .or(getMenuButton());
+
+  const revealSignOut = async (): Promise<void> => {
+    await expect(getSignOutEntry()).toBeVisible();
+    await expect(async () => {
+      if (!(await getIdleButton().isVisible())) {
+        await getMenuButton().click();
+      }
+
+      await expect(getIdleButton()).toBeVisible({
+        timeout: E2E_SIGN_OUT_REVEAL_RETRY_MS,
+      });
+    }).toPass();
+  };
+
+  const press = async (): Promise<void> => {
+    await revealSignOut();
+    await getIdleButton().click();
+  };
   const confirmSignOut = (): Promise<void> =>
     getConfirmButton().click();
   const doubleTapConfirm = (): Promise<void> =>
@@ -60,6 +104,8 @@ export const createSessionBarPage = (page: Page) => {
     getIdleButton,
     getConfirmButton,
     getPendingButton,
+    getSignOutEntry,
+    revealSignOut,
     press,
     confirmSignOut,
     doubleTapConfirm,

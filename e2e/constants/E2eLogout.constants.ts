@@ -7,6 +7,8 @@ export const E2E_LOGOUT_COPY = {
   ERROR: LOGOUT_COPY.ERROR,
 } as const;
 
+export const E2E_SIGN_OUT_REVEAL_RETRY_MS = 1000;
+
 const CONFIRM_WINDOW_MS = 5000;
 
 export const E2E_LOGOUT_CLOCK = {

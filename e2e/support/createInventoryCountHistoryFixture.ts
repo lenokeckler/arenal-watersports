@@ -5,7 +5,7 @@ import { failE2eOperation } from "./failE2eOperation";
 export const createInventoryCountHistoryFixture = async (
   notes: string,
   unitCode: string
-): Promise<void> => {
+): Promise<string> => {
   const client = createServiceRoleClient();
   const { data: worker, error: workerError } = await client
     .from(E2E_SUPABASE_TABLE.WORKERS)
@@ -20,11 +20,10 @@ export const createInventoryCountHistoryFixture = async (
     .single();
 
   if (workerError || !worker || unitError || !unit) {
-    failE2eOperation(
+    return failE2eOperation(
       "find the worker and unit of the count",
       workerError?.message ?? unitError?.message ?? "no row"
     );
-    return;
   }
 
   const { data: count, error: countError } = await client
@@ -34,11 +33,10 @@ export const createInventoryCountHistoryFixture = async (
     .single();
 
   if (countError || !count) {
-    failE2eOperation(
+    return failE2eOperation(
       "create the inventory count",
       countError?.message ?? "no row"
     );
-    return;
   }
 
   const { error: lineError } = await client
@@ -57,4 +55,6 @@ export const createInventoryCountHistoryFixture = async (
       lineError.message
     );
   }
+
+  return count.id;
 };

@@ -2,7 +2,7 @@ import BoardLayoutControls from "@/app/features/board/board-layout/BoardLayoutCo
 import SessionActivityTracker from "@/app/features/access/session-activity/SessionActivityTracker";
 import { readOwnProfileIdentity } from "@/app/features/access/profile-hub/services/readOwnProfileIdentity";
 import SessionControls from "@/app/features/access/session-bar/SessionControls";
-import SessionBar from "@/app/features/access/session-bar/SessionBar";
+import SessionBarFallback from "@/app/features/access/session-bar/SessionBarFallback";
 import SystemScreen from "@/app/features/access/system-screen/SystemScreen";
 import SystemNavigation from "@/app/features/access/system-navigation/SystemNavigation";
 import WorkModeSwitch from "@/app/features/access/work-mode/WorkModeSwitch";
@@ -19,7 +19,7 @@ const SystemLayout = async ({
   return (
     <SystemScreen overview={overview}>
       <SessionActivityTracker />
-      {overview?.current ? null : <SessionBar />}
+      <SessionBarFallback overview={overview} />
       <WorkModeSwitch overview={overview} />
       {children}
       {overview?.current ? (
