@@ -28,7 +28,9 @@ test.describe("System frame", () => {
     const framePage = createSystemFramePage(page);
 
     await framePage.goToProfile();
-    await expect(framePage.getProfileCard()).toBeVisible();
+    await expect(
+      framePage.getProfileOptions()
+    ).toBeVisible();
 
     const { documentHeight, viewportHeight } =
       await framePage.readScrollMetrics();
@@ -37,16 +39,18 @@ test.describe("System frame", () => {
     );
   });
 
-  test("centres the profile card horizontally", async ({
+  test("centres the profile options horizontally", async ({
     page,
   }) => {
     const framePage = createSystemFramePage(page);
 
     await framePage.goToProfile();
-    await expect(framePage.getProfileCard()).toBeVisible();
+    await expect(
+      framePage.getProfileOptions()
+    ).toBeVisible();
 
     expect(
-      await framePage.readProfileCardCentreOffset()
+      await framePage.readProfileOptionsCentreOffset()
     ).toBeLessThanOrEqual(
       E2E_SYSTEM_FRAME_TOLERANCE_PX.CENTRE
     );
