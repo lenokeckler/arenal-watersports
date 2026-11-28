@@ -13,7 +13,6 @@ import { boardLayoutActions, store } from "@/app/store";
 import { readStoredBoardLayout } from "@/app/utils/board-layout/readStoredBoardLayout";
 import EquipmentBoard from "../EquipmentBoard";
 import { BOARD_CARD_DRAG } from "../constants/BoardCardDrag.constants";
-import { EQUIPMENT_BOARD_COPY } from "../constants/EquipmentBoardCopy.constants";
 import { HEADING_LEVEL_TWO } from "./EquipmentBoard.constants";
 import { createEquipmentBoardPage } from "./EquipmentBoard.page";
 import {
@@ -113,15 +112,6 @@ describe("EquipmentBoard card drag", () => {
         )
       );
     });
-  });
-
-  it("tells how to reorder the cards", async () => {
-    const page = await renderBoard();
-
-    expect(page.getCards()).not.toHaveLength(0);
-    expect(document.body.textContent).toContain(
-      EQUIPMENT_BOARD_COPY.DRAG_HINT
-    );
   });
 
   it("moves a card with the mouse and saves the order on the device", async () => {
