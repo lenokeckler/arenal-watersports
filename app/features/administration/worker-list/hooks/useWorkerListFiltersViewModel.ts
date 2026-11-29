@@ -28,6 +28,14 @@ export const useWorkerListFiltersViewModel = ({
   const handleChange = ({
     target: { name, value },
   }: WorkerListFiltersFieldChange): void => {
+    if (name === WORKER_LIST_QUERY_PARAMETER.QUERY) {
+      setValues((current) => ({
+        ...current,
+        query: value,
+      }));
+      return;
+    }
+
     if (name === WORKER_LIST_QUERY_PARAMETER.ROLE) {
       setValues((current) => ({
         ...current,
@@ -44,5 +52,21 @@ export const useWorkerListFiltersViewModel = ({
     }
   };
 
-  return { handleChange, values };
+  const [isFiltersOpen, setIsFiltersOpen] = useState(
+    Boolean(search.baseRole || search.status)
+  );
+  const handleToggleFilters = (): void => {
+    setIsFiltersOpen((current) => !current);
+  };
+  const hasCriteria = Boolean(
+    search.query || search.baseRole || search.status
+  );
+
+  return {
+    handleChange,
+    handleToggleFilters,
+    hasCriteria,
+    isFiltersOpen,
+    values,
+  };
 };

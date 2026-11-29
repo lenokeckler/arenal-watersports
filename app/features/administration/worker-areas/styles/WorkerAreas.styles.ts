@@ -1,10 +1,14 @@
-import { LINK_ACTION_CLASS } from "@/app/components/link/styles/Link.styles";
-
 export const WORKER_AREAS_STACK_CLASS =
   "flex flex-col gap-md";
 
-export const WORKER_LOOKUP_FORM_CLASS =
-  "flex flex-col gap-sm";
+export const WORKER_AREAS_HEADING_CLASS =
+  "flex flex-col items-center gap-xs text-center";
+
+export const WORKER_AREAS_GRID_CLASS =
+  "grid grid-cols-1 items-start gap-md lg:grid-cols-2";
+
+export const WORKER_AREAS_COLUMN_CLASS =
+  "flex min-w-0 flex-col gap-md";
 
 export const WORKER_AREAS_PANEL_CLASS =
   "flex flex-col gap-sm rounded-lg border border-outline bg-surface-container/50 p-sm";
@@ -42,9 +46,6 @@ export const WORKER_AREA_REVOKE_BUTTON_CLASS = `${WORKER_AREA_BUTTON_BASE_CLASS}
 
 export const WORKER_AREAS_MESSAGE_CLASS =
   "text-body-base text-on-surface-variant";
-
-export const WORKER_AREAS_ACTION_LINK_CLASS =
-  LINK_ACTION_CLASS;
 
 export const WORKER_TEMPORARY_PASSWORD_FORM_CLASS =
   "flex flex-col gap-sm border-t border-outline/60 pt-sm";

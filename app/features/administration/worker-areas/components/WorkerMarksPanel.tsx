@@ -8,7 +8,6 @@ import {
   WORKER_AREAS_COPY,
   WORKER_MARK_CHANGE_ERROR,
   WORKER_MARK_CHANGE_LABELS,
-  WORKER_MARK_DESCRIPTION,
   WORKER_MARK_LABEL,
 } from "../constants/WorkerAreasCopy.constants";
 import type { WorkerAreasPanelProps } from "../models/WorkerAreasPanelProps.interface";
@@ -16,7 +15,6 @@ import {
   WORKER_AREA_LABEL_CLASS,
   WORKER_AREA_NAME_CLASS,
   WORKER_AREA_ROW_CLASS,
-  WORKER_AREA_STATUS_CLASS,
   WORKER_AREAS_PANEL_CLASS,
   WORKER_AREAS_TITLE_CLASS,
 } from "../styles/WorkerAreas.styles";
@@ -44,12 +42,6 @@ const WorkerMarksPanel = ({
           <div className={WORKER_AREA_NAME_CLASS}>
             <Text className={WORKER_AREA_LABEL_CLASS}>
               {WORKER_MARK_LABEL[mark]}
-            </Text>
-            <Text className={WORKER_AREA_STATUS_CLASS}>
-              {status.label}
-            </Text>
-            <Text className={WORKER_AREA_STATUS_CLASS}>
-              {WORKER_MARK_DESCRIPTION[mark]}
             </Text>
           </div>
           <WorkerAccessChangeForm

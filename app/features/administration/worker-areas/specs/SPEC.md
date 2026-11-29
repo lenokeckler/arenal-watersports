@@ -10,8 +10,11 @@ permissions.
 
 - Route `PATHS.ADMINISTRATION.WORKER_AREAS` (`/administration/workers/areas?username=…`), only
   for administration (anyone else goes to the home).
-- Lookup by username (a GET form), the worker's name, username and the two grantable areas
-  (Reservas, Operaciones) with their state: base, enabled or not enabled.
+- The worker is chosen in the worker list; without a username the route goes to the list.
+- The worker's name, username and the two grantable areas (Reservas, Operaciones). The button
+  says what can be done; only the base area carries a state label.
+- No instruction paragraph and no mark descriptions.
+- A link back to the worker list. One column on a phone, two columns from `lg`.
 - `WorkerAreaChangeForm`: one form per area that posts to `submitWorkerAreaChange`; on success the
   action redirects back with `notice` and `area`, on refusal the form shows the reason.
 

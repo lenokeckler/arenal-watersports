@@ -6,7 +6,11 @@ import {
 import type { NullableRef } from "@/app/types";
 import { WORKER_AREAS_COPY } from "../constants/WorkerAreasCopy.constants";
 import type { WorkerAreasResultProps } from "../models/WorkerAreasResultProps.interface";
-import { WORKER_AREAS_MESSAGE_CLASS } from "../styles/WorkerAreas.styles";
+import {
+  WORKER_AREAS_COLUMN_CLASS,
+  WORKER_AREAS_GRID_CLASS,
+  WORKER_AREAS_MESSAGE_CLASS,
+} from "../styles/WorkerAreas.styles";
 import WorkerAccountPanel from "./WorkerAccountPanel";
 import WorkerAreasPanel from "./WorkerAreasPanel";
 import WorkerExpiryPanel from "./WorkerExpiryPanel";
@@ -48,16 +52,18 @@ const WorkerAreasResult = ({
   const isRetired =
     overview.accountState === WORKER_ACCOUNT_STATE.RETIRED;
 
+  if (isRetired) {
+    return <WorkerAccountPanel overview={overview} />;
+  }
+
   return (
-    <>
-      <WorkerAccountPanel overview={overview} />
-      {!isRetired && (
+    <div className={WORKER_AREAS_GRID_CLASS}>
+      <div className={WORKER_AREAS_COLUMN_CLASS}>
+        <WorkerAccountPanel overview={overview} />
         <WorkerAreasPanel overview={overview} />
-      )}
-      {!isRetired && (
-        <WorkerMarksPanel overview={overview} />
-      )}
-    </>
+      </div>
+      <WorkerMarksPanel overview={overview} />
+    </div>
   );
 };
 

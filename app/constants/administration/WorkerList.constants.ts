@@ -14,8 +14,15 @@ export const WORKER_LIST_STATUS = {
 
 export const WORKER_LIST_QUERY_PARAMETER = {
   PAGE: "page",
+  QUERY: "q",
   ROLE: "role",
   STATUS: "status",
+} as const;
+
+export const WORKER_LIST_SEARCH_MAX_LENGTH = 80;
+
+export const WORKER_LIST_SEARCH_PATTERN = {
+  ANY_ALIAS: /\*/g,
 } as const;
 
 export const WORKER_LIST_PAGE_PATTERN = /^\d+$/;

@@ -59,6 +59,9 @@ const OVERVIEW = {
   username: "celso",
 };
 
+const REMOVED_ACCOUNT_TEXTS =
+  /Busque al trabajador|Sin habilitar|^Habilitada$/;
+
 describe("resolveWorkerAreaStatus", () => {
   it("locks the base area", () => {
     expect(
@@ -80,7 +83,7 @@ describe("resolveWorkerAreaStatus", () => {
       )
     ).toEqual({
       intent: WORKER_AREA_INTENT.REVOKE,
-      label: WORKER_AREAS_COPY.AREA_ENABLED,
+      label: null,
     });
   });
 
@@ -95,7 +98,7 @@ describe("resolveWorkerAreaStatus", () => {
       )
     ).toEqual({
       intent: WORKER_AREA_INTENT.GRANT,
-      label: WORKER_AREAS_COPY.AREA_NOT_ENABLED,
+      label: null,
     });
   });
 });
@@ -200,19 +203,20 @@ describe("WorkerAreas", () => {
     expect(redirect).toHaveBeenCalledWith(PATHS.HOME);
   });
 
-  it("reads no worker until a username is searched", async () => {
+  it("goes to the worker list when no worker was chosen", async () => {
     vi.mocked(isAdministratorSignedIn).mockResolvedValue(
       true
     );
 
-    render(await WorkerAreas({ query: {} }));
-
+    await expect(
+      WorkerAreas({ query: {} })
+    ).rejects.toThrow();
+    expect(redirect).toHaveBeenCalledWith(
+      PATHS.ADMINISTRATION.WORKERS
+    );
     expect(
       readWorkerAreasOverviewAsSignedIn
     ).not.toHaveBeenCalled();
-    expect(
-      screen.queryByText(WORKER_AREAS_COPY.NOT_FOUND)
-    ).toBeNull();
   });
 
   it("says so when the username does not exist", async () => {
@@ -295,5 +299,14 @@ describe("WorkerAreas", () => {
         name: WORKER_AREAS_COPY.REVOKE,
       })
     ).toHaveLength(1);
+    expect(
+      screen.getByRole("link", {
+        name: WORKER_AREAS_COPY.BACK,
+      })
+    ).toHaveAttribute("href", PATHS.ADMINISTRATION.WORKERS);
+    expect(screen.queryByRole("textbox")).toBeNull();
+    expect(
+      screen.queryByText(REMOVED_ACCOUNT_TEXTS)
+    ).toBeNull();
   });
 });

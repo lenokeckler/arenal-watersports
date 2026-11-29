@@ -24,7 +24,14 @@ export const createWorkerListFiltersPage = () => {
 
   const getForm = () => getBaseRoleFilter().form;
 
+  const getToggle = () =>
+    screen.getByRole(ARIA_ROLE.BUTTON, {
+      name: WORKER_LIST_COPY.FILTERS_TOGGLE,
+    });
+
   return {
+    getToggle,
+    pressToggle: () => user.click(getToggle()),
     getApplyFiltersButton: () =>
       screen.getByRole(ARIA_ROLE.BUTTON, {
         name: WORKER_LIST_COPY.FILTER_APPLY,

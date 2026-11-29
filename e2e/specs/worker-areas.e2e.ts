@@ -1,4 +1,6 @@
 import { PATHS } from "@/app/constants";
+import { WORKER_LIST_COPY } from "@/app/features/administration/worker-list/constants/WorkerListCopy.constants";
+import { buildWorkerAreasPath } from "@/app/utils/worker-areas/buildWorkerAreasPath";
 import {
   E2E_RESERVATIONS_GRANTED_NOTICE,
   E2E_RESERVATIONS_LABEL,
@@ -35,8 +37,9 @@ test.describe("Worker areas", () => {
       areasPage.getNotice(E2E_RESERVATIONS_GRANTED_NOTICE)
     ).toBeVisible();
     await expect(
-      areasPage.getMessage(
-        E2E_WORKER_AREAS_COPY.AREA_ENABLED
+      areasPage.getRowButton(
+        E2E_RESERVATIONS_LABEL,
+        E2E_WORKER_AREAS_COPY.REVOKE
       )
     ).toBeVisible();
     expect(
@@ -60,9 +63,16 @@ test.describe("Worker areas", () => {
   }) => {
     const areasPage = createWorkerAreasPage(page);
     await signInAsSeededWorker(page);
-    await areasPage.goTo();
 
-    await areasPage.search(E2E_UNKNOWN_USERNAME);
+    await areasPage.searchList(E2E_UNKNOWN_USERNAME);
+
+    await expect(
+      areasPage.getMessage(WORKER_LIST_COPY.EMPTY)
+    ).toBeVisible();
+
+    await page.goto(
+      buildWorkerAreasPath(E2E_UNKNOWN_USERNAME)
+    );
 
     await expect(
       areasPage.getMessage(E2E_WORKER_AREAS_COPY.NOT_FOUND)

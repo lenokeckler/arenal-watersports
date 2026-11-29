@@ -5,5 +5,6 @@ import type { WorkerListStatus } from "./WorkerListStatus.type";
 export interface WorkerListSearch {
   baseRole: NullableUndefined<WorkerListBaseRole>;
   pageIndex: number;
+  query: NullableUndefined<string>;
   status: NullableUndefined<WorkerListStatus>;
 }

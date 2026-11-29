@@ -11,6 +11,12 @@ export const resolveWorkerListPageHref = (
 ): string => {
   const parameters = new URLSearchParams();
 
+  if (search.query) {
+    parameters.set(
+      WORKER_LIST_QUERY_PARAMETER.QUERY,
+      search.query
+    );
+  }
   if (search.baseRole) {
     parameters.set(
       WORKER_LIST_QUERY_PARAMETER.ROLE,

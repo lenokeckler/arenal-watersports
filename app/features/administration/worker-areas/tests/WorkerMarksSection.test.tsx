@@ -14,7 +14,6 @@ import WorkerMarksPanel from "../components/WorkerMarksPanel";
 import {
   WORKER_AREAS_COPY,
   WORKER_MARK_CHANGED_NOTICE,
-  WORKER_MARK_DESCRIPTION,
   WORKER_MARK_LABEL,
 } from "../constants/WorkerAreasCopy.constants";
 import { readWorkerAreasSearch } from "../utils/readWorkerAreasSearch";
@@ -39,6 +38,9 @@ const OVERVIEW = {
 
 const GUIDE = SUPABASE_WORKER_MARK.GUIDE;
 
+const REMOVED_MARK_TEXTS =
+  /Sin asignar|^Asignada$|Aparece en la lista|Sube y reemplaza|Crea cuentas temporales/;
+
 const UNKNOWN_MARK = "unknown_mark";
 
 describe("resolveWorkerMarkStatus", () => {
@@ -47,7 +49,6 @@ describe("resolveWorkerMarkStatus", () => {
       resolveWorkerMarkStatus(OVERVIEW, GUIDE)
     ).toEqual({
       intent: WORKER_AREA_INTENT.GRANT,
-      label: WORKER_AREAS_COPY.MARK_NOT_SET,
     });
   });
 
@@ -59,7 +60,6 @@ describe("resolveWorkerMarkStatus", () => {
       )
     ).toEqual({
       intent: WORKER_AREA_INTENT.REVOKE,
-      label: WORKER_AREAS_COPY.MARK_SET,
     });
   });
 });
@@ -89,42 +89,25 @@ describe("readWorkerAreasSearch for marks", () => {
 });
 
 describe("WorkerMarksPanel", () => {
-  it("shows the guide mark, what it does and Asignar for every missing mark", () => {
+  it("shows each mark with Asignar and no explanation or state words", () => {
     render(<WorkerMarksPanel overview={OVERVIEW} />);
 
-    expect(
-      screen.getByText(WORKER_MARK_LABEL[GUIDE])
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(WORKER_MARK_DESCRIPTION[GUIDE])
-    ).toBeInTheDocument();
+    for (const mark of GRANTABLE_WORKER_MARKS) {
+      expect(
+        screen.getByText(WORKER_MARK_LABEL[mark])
+      ).toBeInTheDocument();
+    }
     expect(
       screen.getAllByRole("button", {
         name: WORKER_AREAS_COPY.MARK_GRANT,
       })
     ).toHaveLength(GRANTABLE_WORKER_MARKS.length);
+    expect(
+      screen.queryByText(REMOVED_MARK_TEXTS)
+    ).toBeNull();
   });
 
-  it("offers Quitar when the mark is set", () => {
-    render(
-      <WorkerMarksPanel
-        overview={{ ...OVERVIEW, marks: [GUIDE] }}
-      />
-    );
-
-    expect(
-      screen.getByText(WORKER_AREAS_COPY.MARK_SET)
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", {
-        name: WORKER_AREAS_COPY.REVOKE,
-      })
-    ).toBeInTheDocument();
-  });
-});
-
-describe("WorkerMarksPanel with both marks", () => {
-  it("offers the general manager mark next to the guide one and says what it enables", () => {
+  it("offers Quitar only on the mark that is set", () => {
     render(
       <WorkerMarksPanel
         overview={{
@@ -135,20 +118,6 @@ describe("WorkerMarksPanel with both marks", () => {
     );
 
     expect(
-      screen.getByText(
-        WORKER_MARK_LABEL[
-          SUPABASE_WORKER_MARK.GENERAL_MANAGER
-        ]
-      )
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(
-        WORKER_MARK_DESCRIPTION[
-          SUPABASE_WORKER_MARK.GENERAL_MANAGER
-        ]
-      )
-    ).toBeInTheDocument();
-    expect(
       screen.getByRole("button", {
         name: WORKER_AREAS_COPY.REVOKE,
       })
@@ -158,39 +127,9 @@ describe("WorkerMarksPanel with both marks", () => {
         name: WORKER_AREAS_COPY.MARK_GRANT,
       })
     ).toHaveLength(GRANTABLE_WORKER_MARKS.length - 1);
-  });
-
-  it("offers the external guide registration mark and says what it enables", () => {
-    render(
-      <WorkerMarksPanel
-        overview={{
-          ...OVERVIEW,
-          marks: [
-            SUPABASE_WORKER_MARK.EXTERNAL_GUIDE_REGISTRATION,
-          ],
-        }}
-      />
-    );
-
     expect(
-      screen.getByText(
-        WORKER_MARK_LABEL[
-          SUPABASE_WORKER_MARK.EXTERNAL_GUIDE_REGISTRATION
-        ]
-      )
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(
-        WORKER_MARK_DESCRIPTION[
-          SUPABASE_WORKER_MARK.EXTERNAL_GUIDE_REGISTRATION
-        ]
-      )
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", {
-        name: WORKER_AREAS_COPY.REVOKE,
-      })
-    ).toBeInTheDocument();
+      screen.queryByText(REMOVED_MARK_TEXTS)
+    ).toBeNull();
   });
 });
 
