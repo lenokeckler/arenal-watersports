@@ -47,4 +47,21 @@ describe("resolveWorkerListPageHref", () => {
       `${PATHS.ADMINISTRATION.WORKERS}?${parameters.toString()}`
     );
   });
+
+  it("preserves the searched text", () => {
+    const parameters = new URLSearchParams({
+      [WORKER_LIST_QUERY_PARAMETER.QUERY]: "ana solis",
+    });
+
+    expect(
+      resolveWorkerListPageHref(PAGINATION.DEFAULT_PAGE, {
+        ...WORKER_LIST_TEST_SEARCH,
+        baseRole: undefined,
+        query: "ana solis",
+        status: undefined,
+      })
+    ).toBe(
+      `${PATHS.ADMINISTRATION.WORKERS}?${parameters.toString()}`
+    );
+  });
 });

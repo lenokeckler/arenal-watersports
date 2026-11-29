@@ -36,7 +36,10 @@ test.describe("Worker marks", () => {
       areasPage.getNotice(E2E_GUIDE_PUT_NOTICE)
     ).toBeVisible();
     await expect(
-      areasPage.getMessage(E2E_WORKER_AREAS_COPY.MARK_SET)
+      areasPage.getRowButton(
+        E2E_GUIDE_LABEL,
+        E2E_WORKER_AREAS_COPY.REVOKE
+      )
     ).toBeVisible();
     expect(
       await countWorkerMark(

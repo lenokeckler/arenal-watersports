@@ -49,6 +49,7 @@ const WORKER_ROW = {
 const SEARCH: WorkerListSearch = {
   baseRole: undefined,
   pageIndex: 999,
+  query: undefined,
   status: undefined,
 };
 

@@ -1,3 +1,9 @@
+# 1.1.2
+
+## Bugfix
+
+- ADM-01.02: fix - Worker screens — Trabajadores opens the list with a name or username search; marks, extra areas and expiry move to a details panel; the account screen is wider, drops its descriptions and state words, and is reached from the list
+
 # 1.1.1
 
 ## Bugfix

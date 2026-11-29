@@ -17,7 +17,6 @@ import {
   WORKER_AREA_ROW_CLASS,
   WORKER_AREA_STATUS_CLASS,
   WORKER_AREAS_PANEL_CLASS,
-  WORKER_AREAS_SUMMARY_CLASS,
   WORKER_AREAS_TITLE_CLASS,
 } from "../styles/WorkerAreas.styles";
 import { resolveWorkerAreaStatus } from "../utils/resolveWorkerAreaStatus";
@@ -27,12 +26,6 @@ const WorkerAreasPanel = ({
   overview,
 }: WorkerAreasPanelProps): React.JSX.Element => (
   <section className={WORKER_AREAS_PANEL_CLASS}>
-    <Text className={WORKER_AREAS_SUMMARY_CLASS}>
-      {WORKER_AREAS_COPY.WORKER_SUMMARY(
-        overview.fullName,
-        overview.username
-      )}
-    </Text>
     <Text className={WORKER_AREAS_TITLE_CLASS}>
       {WORKER_AREAS_COPY.AREAS_TITLE}
     </Text>
@@ -51,9 +44,11 @@ const WorkerAreasPanel = ({
             <Text className={WORKER_AREA_LABEL_CLASS}>
               {WORK_AREA_LABEL[area]}
             </Text>
-            <Text className={WORKER_AREA_STATUS_CLASS}>
-              {status.label}
-            </Text>
+            {status.label && (
+              <Text className={WORKER_AREA_STATUS_CLASS}>
+                {status.label}
+              </Text>
+            )}
           </div>
           {status.intent && (
             <WorkerAccessChangeForm

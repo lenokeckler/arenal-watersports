@@ -36,6 +36,7 @@ export const INPUT_MODE = {
   DECIMAL: "decimal",
   EMAIL: "email",
   NUMERIC: "numeric",
+  SEARCH: "search",
 } as const;
 
 export type InputMode =

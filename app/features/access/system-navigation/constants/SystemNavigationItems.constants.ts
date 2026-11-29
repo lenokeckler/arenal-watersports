@@ -46,7 +46,7 @@ export const SYSTEM_ADMINISTRATION_NAVIGATION_ITEMS =
     }),
     Object.freeze({
       label: SYSTEM_NAVIGATION_COPY.WORKERS,
-      href: PATHS.ADMINISTRATION.WORKER_AREAS,
+      href: PATHS.ADMINISTRATION.WORKERS,
       icon: MATERIAL_ICON_NAME.SUPPORT_AGENT,
     }),
     Object.freeze({

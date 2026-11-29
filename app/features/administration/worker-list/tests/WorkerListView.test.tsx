@@ -1,6 +1,7 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { PAGINATION } from "@/app/constants";
+import { PAGINATION, PATHS } from "@/app/constants";
+import { buildWorkerAreasPath } from "@/app/utils/worker-areas/buildWorkerAreasPath";
 import {
   WORKER_LIST_COLUMNS,
   WORKER_LIST_COPY,
@@ -11,6 +12,7 @@ import {
   WORKER_LIST_TEST_DISPLAY_ROW,
   WORKER_LIST_TEST_PAGE,
   WORKER_LIST_TEST_SEARCH,
+  WORKER_LIST_TEST_UNFILTERED_SEARCH,
 } from "./WorkerList.constants";
 import { createWorkerListViewPage } from "./WorkerListView.page";
 
@@ -39,8 +41,13 @@ describe("WorkerListView", () => {
       workerListPage.getTextOccurrences(
         WORKER_LIST_TEST_DISPLAY_ROW.status
       )
-    ).toHaveLength(
-      PAGINATION.ONE_PAGE + PAGINATION.ONE_PAGE
+    ).toHaveLength(PAGINATION.ONE_PAGE);
+    expect(
+      workerListPage.getCard(
+        WORKER_LIST_TEST_DISPLAY_ROW.fullName
+      )
+    ).toHaveTextContent(
+      WORKER_LIST_TEST_DISPLAY_ROW.status
     );
     expect(
       workerListPage.getNextPageLink()
@@ -70,5 +77,80 @@ describe("WorkerListView", () => {
     expect(
       createWorkerListViewPage().getEmptyState()
     ).toHaveTextContent(WORKER_LIST_COPY.EMPTY);
+  });
+
+  it("links each worker to their account", () => {
+    render(
+      <WorkerListView
+        page={WORKER_LIST_TEST_PAGE}
+        rows={[WORKER_LIST_TEST_DISPLAY_ROW]}
+        search={WORKER_LIST_TEST_SEARCH}
+      />
+    );
+
+    for (const link of createWorkerListViewPage().getLinks(
+      WORKER_LIST_TEST_DISPLAY_ROW.fullName
+    )) {
+      expect(link).toHaveAttribute(
+        "href",
+        buildWorkerAreasPath(
+          WORKER_LIST_TEST_DISPLAY_ROW.username
+        )
+      );
+    }
+  });
+
+  it("offers registration and the report, and nothing to clear yet", () => {
+    render(
+      <WorkerListView
+        page={WORKER_LIST_TEST_PAGE}
+        rows={[WORKER_LIST_TEST_DISPLAY_ROW]}
+        search={WORKER_LIST_TEST_UNFILTERED_SEARCH}
+      />
+    );
+    const workerListPage = createWorkerListViewPage();
+
+    expect(
+      workerListPage.getLink(
+        WORKER_LIST_COPY.REGISTER_WORKER
+      )
+    ).toHaveAttribute(
+      "href",
+      PATHS.ADMINISTRATION.WORKERS_NEW
+    );
+    expect(
+      workerListPage.getLink(
+        WORKER_LIST_COPY.RESERVATIONS_REPORT
+      )
+    ).toHaveAttribute(
+      "href",
+      PATHS.ADMINISTRATION.RESERVATIONS_BY_WORKER
+    );
+    expect(
+      workerListPage.queryLink(
+        WORKER_LIST_COPY.FILTER_CLEAR
+      )
+    ).toBeNull();
+  });
+
+  it("keeps the searched text in the box and offers to clear it", () => {
+    render(
+      <WorkerListView
+        page={WORKER_LIST_TEST_PAGE}
+        rows={[WORKER_LIST_TEST_DISPLAY_ROW]}
+        search={{
+          ...WORKER_LIST_TEST_UNFILTERED_SEARCH,
+          query: "celso",
+        }}
+      />
+    );
+    const workerListPage = createWorkerListViewPage();
+
+    expect(workerListPage.getSearchInput()).toHaveValue(
+      "celso"
+    );
+    expect(
+      workerListPage.getLink(WORKER_LIST_COPY.FILTER_CLEAR)
+    ).toHaveAttribute("href", PATHS.ADMINISTRATION.WORKERS);
   });
 });

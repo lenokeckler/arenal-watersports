@@ -17,13 +17,10 @@ export const resolveWorkerAreaStatus = (
     };
   }
 
-  return areas.includes(area)
-    ? {
-        intent: WORKER_AREA_INTENT.REVOKE,
-        label: WORKER_AREAS_COPY.AREA_ENABLED,
-      }
-    : {
-        intent: WORKER_AREA_INTENT.GRANT,
-        label: WORKER_AREAS_COPY.AREA_NOT_ENABLED,
-      };
+  return {
+    intent: areas.includes(area)
+      ? WORKER_AREA_INTENT.REVOKE
+      : WORKER_AREA_INTENT.GRANT,
+    label: null,
+  };
 };

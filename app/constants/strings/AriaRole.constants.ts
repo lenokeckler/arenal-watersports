@@ -1,4 +1,6 @@
 export const ARIA_ROLE = {
+  SEARCH: "search",
+  ARTICLE: "article",
   ALERT: "alert",
   BUTTON: "button",
   CHECKBOX: "checkbox",

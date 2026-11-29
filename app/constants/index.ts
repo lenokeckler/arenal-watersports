@@ -323,6 +323,8 @@ export {
   WORKER_LIST_BASE_ROLES,
   WORKER_LIST_PAGE_PATTERN,
   WORKER_LIST_QUERY_PARAMETER,
+  WORKER_LIST_SEARCH_MAX_LENGTH,
+  WORKER_LIST_SEARCH_PATTERN,
   WORKER_LIST_STATUS,
 } from "./administration/WorkerList.constants";
 export { TEMPORARY_PASSWORD } from "./administration/TemporaryPassword.constants";

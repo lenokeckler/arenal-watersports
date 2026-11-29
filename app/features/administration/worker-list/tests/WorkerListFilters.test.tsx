@@ -80,4 +80,33 @@ describe("WorkerListFilters", () => {
       WORKER_LIST_STATUS.INACTIVE
     );
   });
+
+  it("keeps the filters folded until asked", async () => {
+    render(
+      <WorkerListFilters
+        search={WORKER_LIST_TEST_UNFILTERED_SEARCH}
+      />
+    );
+    const filtersPage = createWorkerListFiltersPage();
+
+    expect(filtersPage.getToggle()).toHaveAttribute(
+      "aria-expanded",
+      "false"
+    );
+    await filtersPage.pressToggle();
+    expect(filtersPage.getToggle()).toHaveAttribute(
+      "aria-expanded",
+      "true"
+    );
+  });
+
+  it("starts unfolded when a filter is applied", () => {
+    render(
+      <WorkerListFilters search={WORKER_LIST_TEST_SEARCH} />
+    );
+
+    expect(
+      createWorkerListFiltersPage().getToggle()
+    ).toHaveAttribute("aria-expanded", "true");
+  });
 });

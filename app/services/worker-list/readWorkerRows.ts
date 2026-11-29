@@ -8,6 +8,7 @@ import type { ServerSupabaseClient } from "@/app/services/supabase/models/Server
 import type { WorkerListRowsResult } from "./models/WorkerListRowsResult.interface";
 import { throwIfSupabaseError } from "@/app/utils/supabase-error/SupabaseError";
 import type { WorkerListSearch } from "./models/WorkerListSearch.interface";
+import { buildWorkerSearchFilter } from "./utils/buildWorkerSearchFilter";
 
 const createWorkerListQuery = (
   supabase: ServerSupabaseClient
@@ -31,6 +32,9 @@ export const buildWorkerQuery = (
 ): ReturnType<typeof createWorkerListQuery> => {
   let query = createWorkerListQuery(supabase);
 
+  if (search.query) {
+    query = query.or(buildWorkerSearchFilter(search.query));
+  }
   if (search.baseRole) {
     query = query.eq(
       WORKER_LIST_QUERY.COLUMN.BASE_ROLE,

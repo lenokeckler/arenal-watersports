@@ -61,7 +61,7 @@ describe("SystemNavigation visibility", () => {
       ],
       [
         SYSTEM_NAVIGATION_COPY.WORKERS,
-        PATHS.ADMINISTRATION.WORKER_AREAS,
+        PATHS.ADMINISTRATION.WORKERS,
       ],
       [
         SYSTEM_NAVIGATION_COPY.INCOME,
