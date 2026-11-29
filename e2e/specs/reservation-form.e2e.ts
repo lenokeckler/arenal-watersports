@@ -4,12 +4,14 @@ import {
   E2E_RESERVATION_DURATION_PRESET,
   E2E_RESERVATION_EQUIPMENT_STATUS,
   E2E_RESERVATION_FORM_COPY,
+  E2E_RESERVATION_FORM_SQL,
   E2E_RESERVATION_TYPE_COPY,
 } from "../constants/E2eReservationForm.constants";
 import { createReservationFormPage } from "../pages/ReservationForm.page";
 import { createReservationEquipmentStatusFixture } from "../support/createReservationEquipmentStatusFixture";
 import { signInToReservationsMode } from "../support/signInToReservationsMode";
 import { removeReservationsForWorker } from "../support/removeReservationsForWorker";
+import { runWorkerSql } from "../support/runWorkerSql";
 
 test.describe("Reservation form", () => {
   test.beforeEach(async ({ activeWorker, page }) => {
@@ -133,6 +135,7 @@ test.describe("Reservation form", () => {
   });
 
   test("prevents a second submission after reservation creation", async ({
+    activeWorker,
     page,
   }) => {
     const reservationFormPage =
@@ -147,13 +150,17 @@ test.describe("Reservation form", () => {
     await expect(
       reservationFormPage.getSuccessMessage()
     ).toBeVisible();
-    await expect(
-      reservationFormPage.getSubmitButton()
-    ).toBeDisabled();
     await reservationFormPage.attemptSubmit();
     await expect(
-      reservationFormPage.getSuccessMessage()
-    ).toHaveCount(1);
+      reservationFormPage.getValidationError()
+    ).toBeVisible();
+    expect(
+      await runWorkerSql(
+        E2E_RESERVATION_FORM_SQL.COUNT_OPERATION,
+        E2E_RESERVATION_FORM_SQL.COUNT_CREATED,
+        activeWorker.id
+      )
+    ).toBe(E2E_RESERVATION_FORM_SQL.SINGLE_RESERVATION);
   });
 
   test("creates a reservation using a seeded interchangeable category", async ({
@@ -208,6 +215,9 @@ test.describe("Reservation form", () => {
       createReservationFormPage(page);
 
     await reservationFormPage.goTo();
+    await reservationFormPage.selectReservationType(
+      E2E_RESERVATION_TYPE_COPY.OPTIONS.TOUR.label
+    );
     await reservationFormPage
       .getDateInput()
       .fill(E2E_RESERVATION_FORM_COPY.SCREENSHOT_DATE);
@@ -229,6 +239,9 @@ test.describe("Reservation form", () => {
       reservationFormPage.getSuccessMessage()
     ).toBeVisible();
     await reservationFormPage.goTo();
+    await reservationFormPage.selectReservationType(
+      E2E_RESERVATION_TYPE_COPY.OPTIONS.TOUR.label
+    );
     await reservationFormPage
       .getDateInput()
       .fill(E2E_RESERVATION_FORM_COPY.SCREENSHOT_DATE);

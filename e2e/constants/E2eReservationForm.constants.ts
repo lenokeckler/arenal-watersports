@@ -143,3 +143,11 @@ export const E2E_RESERVATION_TYPE_COPY = {
   GUIDE_ONLY_UNIT_OPTION:
     E2E_RESERVATION_FORM_COPY.UNIT_OPTION,
 } as const;
+
+export const E2E_RESERVATION_FORM_SQL = {
+  COUNT_CREATED:
+    "select count(*) from reservations where created_by = :'uid';",
+  COUNT_OPERATION:
+    "count the reservations the worker created",
+  SINGLE_RESERVATION: "1",
+} as const;
