@@ -23,17 +23,17 @@ set fuel_level = null, usage_total = 0, updated_by = created_by
 where code = :'unit';
 commit;`,
   DISPATCH: `
-with dispatch as (
-  insert into reservation_dispatches (category_id, created_by, dispatched_at, duration_minutes, reservation_id, updated_by)
-  select unit.category_id, :'uid', now() - interval '30 minutes', 60, :'reservation', :'uid'
-  from equipment_units unit where unit.code = :'unit'
-  returning id
-)
-update reservation_items item
-set dispatch_id = dispatch.id, fuel_out = :'fuel_out'::integer, usage_out = :'usage_out'::numeric
-from dispatch
-where item.reservation_id = :'reservation'
-returning item.id;`,
+begin;
+update workers set last_work_area = 'operaciones' where id = :'uid';
+select set_config('request.jwt.claims', json_build_object('sub', :'uid', 'role', 'authenticated')::text, true);
+select dispatch_reservation_group(
+  :'reservation', unit.category_id, now() - interval '30 minutes', now() + interval '30 minutes',
+  array[unit.id],
+  jsonb_build_array(jsonb_build_object('unit_id', unit.id, 'fuel', :'fuel_out'::integer, 'usage', :'usage_out'::numeric)),
+  7::smallint)
+from equipment_units unit where unit.code = :'unit';
+update workers set last_work_area = 'reservas' where id = :'uid';
+commit;`,
   READ: `
 select concat_ws('|',
   reservation.status,
@@ -58,9 +58,9 @@ with reservation as (
     (date_trunc('day', now() at time zone 'America/Costa_Rica') + make_interval(hours => :'hour'::integer)) at time zone 'America/Costa_Rica',
     'scheduled', :'type', :'uid'
   ) returning id, code
-), unit_item as (
-  insert into reservation_items (created_by, reservation_id, unit_id, updated_by)
-  select :'uid', reservation.id, unit.id, :'uid'
+), quantity_item as (
+  insert into reservation_items (category_id, created_by, quantity, reservation_id, updated_by)
+  select unit.category_id, :'uid', 1, reservation.id, :'uid'
   from reservation, equipment_units unit where unit.code = :'unit'
 ), charge as (
   insert into reservation_charges (amount, created_by, currency, kind, payment_method, reservation_id)
