@@ -44,20 +44,21 @@ describe("mapReservationSplitError", () => {
     });
   });
 
-  it("rethrows an error with no mapping", () => {
-    const error = new Error(UNMAPPED_MESSAGE);
-
-    expect(() =>
-      mapReservationSplitError(error, TWO_DEPARTURES)
-    ).toThrow(error);
+  it("returns nothing for an error with no mapping", () => {
+    expect(
+      mapReservationSplitError(
+        new Error(UNMAPPED_MESSAGE),
+        TWO_DEPARTURES
+      )
+    ).toBeNull();
   });
 
-  it("rethrows a value that is not an error", () => {
-    expect(() =>
+  it("returns nothing for a value that is not an error", () => {
+    expect(
       mapReservationSplitError(
         UNMAPPED_MESSAGE,
         TWO_DEPARTURES
       )
-    ).toThrow(UNMAPPED_MESSAGE);
+    ).toBeNull();
   });
 });
