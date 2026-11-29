@@ -18,6 +18,7 @@ export const createReservationsByWorkerViewPage = () => {
   return {
     getCreator,
     getCustomer,
+    getMain: () => screen.getByRole(ARIA_ROLE.MAIN),
     getEmptyState: () =>
       screen.getByText(RESERVATIONS_BY_WORKER_COPY.EMPTY, {
         exact: true,
