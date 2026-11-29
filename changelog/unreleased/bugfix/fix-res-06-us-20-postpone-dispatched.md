@@ -1,1 +1,0 @@
-RES-06.20: fix - Postponing a dispatched reservation keeps quantity bookings — equipment booked by quantity returns to its booked quantity when a dispatched reservation is postponed (US-RES-20 · AWS-103)
