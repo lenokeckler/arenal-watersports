@@ -1,9 +1,9 @@
 export const PROFILE_IDENTITY_COPY = {
-  AREAS: "Áreas de trabajo",
-  AVATAR_LABEL: "Iniciales de la persona",
+  AREAS: "Áreas",
   MARKS: "Marcas",
-  NO_MARKS: "Sin marcas",
   ROLE: "Rol",
+  SEPARATOR: " · ",
+  USERNAME: (username: string): string => `@${username}`,
 } as const;
 
 export const PROFILE_MARK_LABEL: Record<string, string> = {

@@ -21,7 +21,7 @@ const RETAINED_SKELETON_ITEMS = Array.from(
 );
 
 const DepositsLoading = (): React.JSX.Element => (
-  <div className={DEPOSITS_REPORT_STACK_CLASS}>
+  <main className={DEPOSITS_REPORT_STACK_CLASS}>
     <DepositsHeading />
     <Text
       role={ARIA_ROLE.STATUS}
@@ -60,7 +60,7 @@ const DepositsLoading = (): React.JSX.Element => (
         />
       </DepositsSection>
     </div>
-  </div>
+  </main>
 );
 
 export default DepositsLoading;

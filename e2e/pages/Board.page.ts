@@ -22,15 +22,17 @@ export const createBoardPage = (page: Page) => {
     await page.goto(PATHS.BOARD);
   };
 
+  const getPendingDispatchLink = (): Locator =>
+    main.getByRole(ARIA_ROLE.LINK, {
+      name: new RegExp(
+        EQUIPMENT_BOARD_COPY.PENDING_DISPATCH_TITLE
+      ),
+    });
+
   const getHeading = (): Locator =>
     main.getByRole(ARIA_ROLE.HEADING, {
       level: HEADING_LEVEL.PAGE,
       name: EQUIPMENT_BOARD_COPY.PAGE_TITLE,
-    });
-
-  const getSubtitle = (): Locator =>
-    main.getByText(EQUIPMENT_BOARD_COPY.PAGE_DESCRIPTION, {
-      exact: true,
     });
 
   const getGrid = (): Locator =>
@@ -119,10 +121,13 @@ export const createBoardPage = (page: Page) => {
       }
 
       const navigationBox = await navigation.boundingBox();
+      const viewport = page.viewportSize();
 
-      return navigationBox === null
-        ? Number.POSITIVE_INFINITY
-        : navigationBox.y;
+      return navigationBox !== null &&
+        viewport !== null &&
+        navigationBox.width >= viewport.width
+        ? navigationBox.y
+        : Number.POSITIVE_INFINITY;
     };
 
   const measureCardRows =
@@ -192,8 +197,8 @@ export const createBoardPage = (page: Page) => {
     getGrid,
     getHeading,
     getLinksIn,
-    getSubtitle,
     getTextInMain,
+    getPendingDispatchLink,
     goTo,
     isCardImageLoaded,
   };

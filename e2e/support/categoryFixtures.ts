@@ -3,6 +3,7 @@ import { throwIfSupabaseError } from "@/app/utils/supabase-error/SupabaseError";
 import { E2E_ADMIN_ACCOUNT } from "../constants/E2eAccounts.constants";
 import { DEFAULT_CATEGORY_FIXTURE_BEHAVIOR } from "../constants/E2eCategoryFixtures.constants";
 import type { CategoryFixtureBehavior } from "../models/CategoryFixtureBehavior.interface";
+import type { CategoryStatus } from "@/app/features/administration/category-catalog/models/CategoryStatus.type";
 
 export const seedCategoryWithBehavior = async (
   categoryName: string,
@@ -27,7 +28,10 @@ export const seedCategoryWithBehavior = async (
     .from("equipment_categories")
     .insert({
       created_by: E2E_ADMIN_ACCOUNT.workerId,
+      default_duration_minutes:
+        behavior.defaultDurationMinutes,
       has_motor: behavior.hasMotor,
+      is_reservable: behavior.isReservable,
       name: categoryName,
       tracking_mode: behavior.trackingMode,
       updated_by: E2E_ADMIN_ACCOUNT.workerId,
@@ -73,4 +77,17 @@ export const findCategoryId = async (
   }
 
   return category.id;
+};
+
+export const setCategoryStatus = async (
+  categoryName: string,
+  status: CategoryStatus
+): Promise<void> => {
+  const supabase = createServiceRoleSupabaseClient();
+
+  const { error } = await supabase
+    .from("equipment_categories")
+    .update({ status })
+    .eq("name", categoryName);
+  throwIfSupabaseError(error, "setCategoryStatus");
 };

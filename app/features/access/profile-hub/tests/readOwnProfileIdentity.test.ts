@@ -38,6 +38,7 @@ describe("readOwnProfileIdentity", () => {
   it("reads the own worker and writes the areas, the role and the marks in Spanish", async () => {
     maybeSingle.mockResolvedValue({
       data: {
+        avatar_path: null,
         base_role: "reservas",
         full_name: "Ana Rojas",
         username: "anarojas",
@@ -54,6 +55,7 @@ describe("readOwnProfileIdentity", () => {
       areas: ["Reservas", "Operaciones"],
       fullName: "Ana Rojas",
       marks: ["Guía"],
+      photoUrl: null,
       role: "Reservas",
       username: "anarojas",
     });

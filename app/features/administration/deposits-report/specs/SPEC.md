@@ -18,7 +18,7 @@ Let the person in Administración see every pending deposit and every retained d
 - A navigation entry to the screen.
 - Retained money inside the income screen: it needs the ADM-26 stack and US-RES-30.
 - The remainder of a partially retained deposit.
-- The application shell and its `<main>` landmark.
+- The application shell. Each state of this screen (list, loading and error) renders its own `<main>` landmark, as the other report screens do.
 
 ## Requirements
 

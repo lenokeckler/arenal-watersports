@@ -1,6 +1,7 @@
 import { WORK_AREA_LABEL } from "@/app/constants";
 import { createServerSupabaseClient } from "@/app/services/supabase";
 import { readSignedInUserId } from "@/app/services/authentication/readSignedInUserId";
+import { readProfilePhotoUrl } from "@/app/services/profile-photo/readProfilePhotoUrl";
 import type { WorkArea } from "@/app/types";
 import { throwIfSupabaseError } from "@/app/utils/supabase-error/SupabaseError";
 import { PROFILE_MARK_LABEL } from "../constants/ProfileIdentityCopy.constants";
@@ -21,7 +22,7 @@ export const readOwnProfileIdentity =
     const { data, error } = await supabase
       .from("workers")
       .select(
-        "full_name, username, base_role, worker_areas!worker_id(area), worker_marks!worker_id(mark)"
+        "full_name, username, base_role, avatar_path, worker_areas!worker_id(area), worker_marks!worker_id(mark)"
       )
       .eq("id", userId)
       .maybeSingle();
@@ -42,6 +43,10 @@ export const readOwnProfileIdentity =
       fullName: data.full_name,
       marks: data.worker_marks.map(
         ({ mark }) => PROFILE_MARK_LABEL[mark] ?? mark
+      ),
+      photoUrl: await readProfilePhotoUrl(
+        supabase,
+        data.avatar_path
       ),
       role: labelArea(data.base_role),
       username: data.username,

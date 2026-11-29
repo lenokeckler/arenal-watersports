@@ -1,5 +1,6 @@
 import type { Page } from "@playwright/test";
 import { CALENDAR_VIEW } from "@/app/constants";
+import { isCalendarDateBeforeToday } from "./isCalendarDateBeforeToday";
 import {
   E2E_RESERVATIONS_CALENDAR_ERRORS,
   E2E_RESERVATIONS_CALENDAR_NAVIGATION_VIEWS,
@@ -20,6 +21,9 @@ const navigateCalendarDayToDate = async (
   date: ReservationsCalendarHeatDay["date"]
 ): Promise<void> => {
   const periodTitle = calendarPage.getPeriodTitle(date);
+  const goTowardsDate = isCalendarDateBeforeToday(date)
+    ? calendarPage.goToPreviousPeriod
+    : calendarPage.goToNextPeriod;
   for (
     let count = 0;
     count <
@@ -29,7 +33,7 @@ const navigateCalendarDayToDate = async (
     if ((await periodTitle.count()) > 0) {
       return;
     }
-    await calendarPage.goToNextPeriod();
+    await goTowardsDate();
     await waitForCalendarPeriod(page, calendarPage);
   }
   await expect(periodTitle).toBeVisible();

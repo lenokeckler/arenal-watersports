@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { HTTP_STATUS, PATHS } from "@/app/constants";
+import { PATHS } from "@/app/constants";
+import { RESERVATION_DETAIL_COPY as detailCopy } from "@/app/features/reservations/reservation-detail/constants/ReservationDetailCopy.constants";
 import { RESERVATION_EDIT_COPY as copy } from "@/app/features/reservations/reservation-form/constants/ReservationEditCopy.constants";
 import { RESERVATION_FORM_UI_COPY as uiCopy } from "@/app/features/reservations/reservation-form/constants/ReservationFormUiCopy.constants";
 import {
@@ -67,7 +68,7 @@ test.describe("Reservation edit", () => {
 
     await workMode.goTo();
     await workMode.getCard(operationsArea).click();
-    await page.waitForURL(PATHS.BOARD);
+    await page.waitForURL(PATHS.HOME);
     await createOperationsCalendarPage(page).goTo();
     await expect(
       calendar.getBlock(customerName)
@@ -177,7 +178,10 @@ test.describe("Reservation edit", () => {
       await expect(edit.getSubmit()).toHaveCount(0);
     }
 
-    const response = await edit.goTo(randomUUID());
-    expect(response?.status()).toBe(HTTP_STATUS.NOT_FOUND);
+    await edit.goTo(randomUUID());
+    await expect(
+      edit.getText(detailCopy.MISSING_RESERVATION)
+    ).toBeVisible();
+    await expect(edit.getSubmit()).toHaveCount(0);
   });
 });

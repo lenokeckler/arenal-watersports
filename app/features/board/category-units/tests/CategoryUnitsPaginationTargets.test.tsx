@@ -27,8 +27,15 @@ vi.mock(
 
 vi.mock("@/app/services/board", () => ({
   readBoardCategory: vi.fn(),
+  readBoardCategoryHasUniqueUnits: vi
+    .fn()
+    .mockResolvedValue(false),
   readBoardCategoryGroup: vi.fn().mockResolvedValue([]),
   readBoardCategoryUnits: vi.fn(),
+  readBoardUnitStatusDetails: vi.fn().mockResolvedValue({
+    damages: [],
+    jobs: [],
+  }),
 }));
 
 describe("CategoryUnitsPagination targets", () => {

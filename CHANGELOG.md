@@ -1,3 +1,228 @@
+# 1.1.0
+
+## Bugfix
+
+- ACC-01.03: fix - First sign-in sends the current password — the temporary password goes with the new one, so Supabase accepts the change when it requires the current password, as production does (US-ACC-03 · AWS-32)
+- OPE-01.02: fix - Dispatch migrations share their versions — two dispatch migrations get their own versions, so the database can be rebuilt from scratch (US-OPE-02 · AWS-118)
+
+## Feature
+
+- chore - Admin menu redesign — the menu groups its links into Precios and Cuenta with icons, highlights the open screen, shows an avatar with the name and area once, and turns the theme choice into Oscuro and Claro buttons
+- chore - Tarifas link in the Administration menu, after Combos
+- chore - Administration navigation end to end expects the Menu button — the E2E case still expected no account menu in Administration, which #620 added on purpose
+- chore - Board category order list — the board layout panel keeps only the cards per row choice, since categories are reordered on the board itself
+- chore - Board hints — the equipment board no longer shows its subtitle or the drag hint
+- chore - Category card opens Configurar — The whole category card in the list is one link to the Configurar screen with a visible Editar label; the options panel and the state buttons leave the card.
+- chore - Category card status notes on the redesigned card — each category card says in plain words when it is inactive, cannot be reserved or has no image (replaces #691 on top of the category redesign)
+- chore - Deposit, alerts and equipment traits sections of the category configure screen
+- chore - End to end coverage and specification of the category configure screen
+- chore - Photo preview and delete confirmation of the category configure screen
+- Polish the Configurar screen: Ambos alert choice, chip styles rename, alerts accessibility and no deactivate for an inactive category
+- chore - Reservations section of the category configure screen with the switches and duration chips
+- chore - Category configuration read: one query, the status of the category and the ordered sections of the configure screen
+- chore - Category configure save bar: hook tests and end to end coverage of save, leave and a failed save
+- chore - Category configure save bar: a11y live region and unit and view tests of the bar, the leave sheet and the save helpers
+- chore - Category configure Guardar cambios bar, save flow and unsaved changes guard
+- Add the save logic of the Configurar screen: one atomic category update, validation across sections, changed-field count and a per-step save outcome
+- chore - Category configure save orchestrator: ordered steps with a per-step outcome, and the dirty and fix-fields labels
+- chore - Category configure screen at the new category route with the status card and collapsible sections, not linked yet
+- chore - Category configure copy, models and one-line summaries for each configuration section
+- chore - Category create redesign — The new category form uses two big cards for the counting mode, asks whether clients can book it, flags a duplicate name and opens Configurar after creating.
+- chore - End to end specs open the category option screens by URL instead of through the card panel
+- chore - End to end coverage of the category Siguientes pasos block — a new reservable category, the progress growing and the internal category with only its stock step
+- chore - Category next steps — The Configurar screen lists the steps left to finish a category (stock, duration, photo, optional deposit) with progress, and each button opens and scrolls to its section.
+- chore - Remove the old category card actions — Deletes the card action buttons and the mark inactive and reactivate handlers that nothing renders since the card became one link to Configurar.
+- chore - Remove the old category card panel — Deletes the options panel, the state buttons and the card action state and handlers that nothing renders since the card became one link to Configurar.
+- chore - Remove the tests of the old category card state layer — the delete flow, the action state and the panel ids, no longer rendered since the card became a link
+- chore - Remove the old category card state — Deletes the card panel, action state and delete hooks, models, constants and tests that nothing reads since the card became one link to Configurar.
+- chore - Combo screens redesign — the Combos list shows Extranjeros first, smaller section titles with the currency, a bigger price, an outlined Eliminar and a tonal Reactivar; the combo form asks público, nombre, precio and equipo in that order, with a − / + quantity selector, a small Quitar and the actions pinned at the bottom
+- chore - Damage report write path — damage reports are written only through their database functions
+- chore - Search path of elevated functions — every function with elevated rights searches the temporary schema last
+- chore - Dependency security updates — Nodemailer and Vitest move to versions without the known advisories
+- chore - Deposits report main region — every state of the deposits report renders its content in a main landmark
+- chore - Dispatch flow stories — Dispatch flow stories
+- chore - Equipment constants and calendar utilities — shared constants, month calendar utilities and media hooks of the equipment screens
+- chore - Equipment charts — damage by cause, spend per month, ranked machines and the switches that filter them
+- chore - Equipment data readers — shared readers of maintenance jobs, damage reports and machines with photos
+- chore - Equipment stories — stories, flow and backlog follow the approved equipment rules
+- chore - Extra boats logic — the boats of an extra are read with every unit of each category, and a view model keeps the selection of all categories, counts the unsaved changes and saves only the categories that changed
+- chore - Extra boats in one screen — Embarcaciones becomes one screen with a collapsible section per category, the total ("Aplica a X de Y embarcaciones"), one "Guardar embarcaciones", a count of unsaved changes and a "¿Salir sin guardar?" sheet; the per-category screen now redirects to it
+- chore - Remove the old boats screens — the category list and units screens of Embarcaciones, replaced by the single screen, are deleted with their tests
+- chore - Remove the old boats logic — the hooks, reader and helpers of the old units form are deleted with their tests
+- chore - Extra card layout keeps the name readable on narrow windows and wraps the action buttons
+- Extra form back button — the Cancelar button of the create and edit extra form now says Regresar, since it only goes back without saving
+- chore - Extra form redesign — the extra form gets a back link and a left-aligned title, a Precio group with US$ and ₡ inside the fields, two large choices for "Solo un cobro" or "Ocupa equipo" with a − / + quantity, the boats note or link, and the actions pinned at the bottom
+- chore - Extra list redesign — the extras list gets a subtitle, cards that open Editar when tapped with the price by the name, what the extra occupies and where it is offered with icons ("Sin embarcaciones · no se ofrece" when nowhere), Embarcaciones and Eliminar side by side, and a bottom sheet to confirm the removal
+- chore - Extra time search path — recording extra time searches the temporary schema last
+- chore - Idle session notice — the inactivity message is kept when a second request arrives after the session was removed
+- chore - Inventory buttons and back links — the two inventory actions sit side by side with icons and the count screens get a back link
+- chore - Large cards for unique units — cards are enlarged only in categories whose units are not interchangeable, whatever the filter shows
+- Back to home on the lists — the inventory and extras lists end with the same Volver al inicio button as the reports
+- chore - Maintenance units stay visible — US-OPE-17 says the unit stays on the board in gray with En mantenimiento (US-OPE-17 · AWS-133)
+- chore - Sign out on the mode screen — sign out stays reachable on the change mode screen while a work mode is active
+- chore - Month calendar and day panel — a month calendar and a day panel that is a sheet on a phone and a side panel on a computer
+- chore - Next.js security upgrade — next, eslint-config-next and @next/third-parties go from 16.4.3 to 16.4.6, which fixes the moderate advisories npm audit reports for 16.0.0 to 16.4.4
+- chore - Ten items per page in every list — the pending dispatch list, damage reports, maintenance history and the generic list pagination show 10 items per page instead of 50 or 20
+- chore - Phone menu labels — the labels of the phone menu no longer run into each other
+- chore - Profile on one phone screen — the profile fits one phone screen again
+- chore - Profile screen layout — the profile drops the card and the logo, lists the details in rows and keeps one main landmark on every profile route
+- chore - Reservation detail notices — the loading, error and not found notices of a reservation are readable again
+- chore - Reservation UI/UX polish — reservation validation focus, custom-combo conflict feedback, period-agenda pagination, and concise guide action
+- chore - Restore the extra boats removals — the old boats screens and logic that came back while merging the extras stack are removed again
+- chore - Retire the tests of the old damage screens — removes the unit and end to end tests of the damage screens that the next pull requests rebuild
+- chore - Back buttons and screen heading — a back button on the equipment screens, a shared screen heading and the hit count
+- chore - Stale end-to-end tests — reservation, inventory count and board end-to-end tests match how the screens behave today
+- chore - Stale reservation end-to-end tests — the edit and form tests follow the board at the home route, the not found screen streamed behind a loading state, the form that resets after saving and the guide only boats offered on tours
+- chore - Theme and reservation tests — the theme is tested from the account menu and a reservation form test no longer fails under load
+- chore - Manual include-all for production migrations — the manual run of the Supabase migrations workflow can apply migrations dated before the latest one in the cloud, off by default, and the CLI is pinned to the version the release was rehearsed with
+- chore - Tariff screens redesign — the Tarifas list gets a subtitle, filters with counts, lighter cards and a clear "Sin tarifa" mark; the tariff form gets a left-aligned title, a notice box, a status per type, currency and "por hora" inside the fields, and the actions pinned at the bottom
+- ACC-02.12.01: Profile photo storage — a private bucket, a protected avatar column and server re-encoding for the own profile photo, with its new story (US-ACC-12 · AWS-144)
+- ACC-02.12.02: Profile photo display — the photo shows on the profile and in the navigation menu, with the initials while there is none (US-ACC-12 · AWS-144)
+- ACC-02.12.03: Profile photo framing — the chosen photo is framed by hand inside a circle by dragging, with the arrow keys, the slider or two fingers (US-ACC-12 · AWS-144)
+- ACC-02.12.04: Profile photo editor — the worker takes or chooses, frames, saves and removes the own photo from the profile (US-ACC-12 · AWS-144)
+- ADM-02.12.21: Live category list — the category list refreshes itself when another worker creates, edits, inactivates or deletes a category, closing RNF-025 for that screen
+- ADM-02.13: Low fuel warning per category — Low fuel warning per category
+- ADM-03.16: Low fuel warning per unit — Low fuel warning per unit
+- ADM-04.20.01: Extra compatibility function — Administración replaces the units that can carry an extra in one atomic call (US-ADM-20)
+- ADM-04.20.02: Extra compatibility reads — the extra list carries how many units each extra applies to, and the categories and units of an extra can be read with their links (US-ADM-20)
+- ADM-04.20.03: Extra compatibility action — server action that saves the units of one category that can carry an extra and keeps its links in the other categories (US-ADM-20)
+- ADM-04.20.04: Extra compatibility categories screen — the Embarcaciones button on the extra card and the screen that lists the by-unit categories of an extra (US-ADM-20)
+- ADM-04.20.05.02: Extra compatibility units screen — the checklist screen where administration marks the units of one category that can carry an extra and saves them (US-ADM-20)
+- ADM-04.20.05.01: Extra compatibility units logic — selection rules, view model and save flow of the units checklist of an extra (US-ADM-20)
+- ADM-04.20.06: Extra compatibility E2E — end-to-end coverage of the Embarcaciones button, the categories screen and the units checklist of an extra (US-ADM-20)
+- ADM-04.21.01: Extra occupancy guard — the database refuses to change the equipment an extra occupies once a reservation uses it (US-ADM-21)
+- ADM-04.21.02: Extra occupancy data tests — unit tests for the occupancy validation, mapping, category check and lock services (US-ADM-21)
+- ADM-04.21.02: Extra occupancy data — the extra catalog reads, validates and saves the equipment an extra occupies and refuses changes once a reservation uses it (US-ADM-21)
+- ADM-04.21.03: Extra occupancy form — the extra form lets the administrator choose the inventory equipment an extra occupies, locked once a reservation uses it (US-ADM-21)
+- ADM-04.21.04: Extra occupancy card and E2E — the extra card shows the equipment it occupies and end-to-end coverage of the occupancy form (US-ADM-21)
+- ADM-05.22.01: Combo write RPCs — save, delete-or-deactivate and reactivate combo functions plus positive price checks (US-ADM-22 · US-ADM-23)
+- ADM-05.22.02: Combo list data — read combos with their equipment and prices by audience, and the removal and reactivation server actions (US-ADM-22 · US-ADM-23)
+- ADM-05.22.03: Combo list screen at /administration/combos with a section per audience, price in the audience currency and removal or deactivation of a combo (US-ADM-22 · US-ADM-23)
+- ADM-05.22.04: Combos entry in the Administración menu, removal action tests and end to end coverage of the combo list (US-ADM-22)
+- ADM-05.22.05: Combo form validation — name, audience, price in the audience currency, equipment rows and the form models and copy (US-ADM-22 · US-ADM-23)
+- ADM-05.22.06: Combo form save — the save action over save_combo, the combo and category reads for the form and their error messages (US-ADM-22 · US-ADM-23)
+- ADM-05.22.07: Combo form screen — create and edit a combo with its audience, equipment rows and price, and the Nuevo combo and Editar entries in the list (US-ADM-22 · US-ADM-23)
+- ADM-05.22.08: Combo safeguards — combos only use active reservable categories, a combo with scheduled guide-only reservations cannot be deactivated, and reactivation checks its equipment (US-ADM-22)
+- ADM-05.22.09: Combo form hook tests — the form view model and the submit flow with their test helpers (US-ADM-22)
+- ADM-05.22.10: Combo form view tests — the form screen, its entries and the new and edit links of the list (US-ADM-22)
+- ADM-05.22.11: Combo form E2E — create, validation, edit, sold combo and back (US-ADM-22, US-ADM-23)
+- ADM-05.24.01: Tariff save RPC — save_category_tariffs writes the rental and tour tariffs of a category in one call (US-ADM-24 · US-ADM-25)
+- ADM-05.24.02: Tariff list data — read every active category with its rental and tour tariffs and format their amounts (US-ADM-24 · US-ADM-25)
+- ADM-05.24.03: Tariff list screen, one card per active category with its rental and tour tariffs per hour (US-ADM-24)
+- Add the data and logic layer of the tariff edit form: validation, payload mapping and the save action (US-ADM-24, US-ADM-25).
+- ADM-05.24.05: Tariff edit form screen — Administration edits the rental and tour prices of a category from the tariff list (US-ADM-24, US-ADM-25)
+- ADM-05.24.06: Tariff form tests — the form view model, the save flow, the edit entry and the edit path (US-ADM-24)
+- ADM-05.24.07: Tariff end to end tests — the tariff list and the tariff form save, edit, validation, hint, back and not found cases (US-ADM-24, US-ADM-25)
+- OPE-01.01: Pending link on the board — Pending link on the board
+- OPE-01.02.01: Dispatch columns — Dispatch columns
+- OPE-01.02.02: Partial dispatch — Partial dispatch
+- OPE-01.02.03: Dispatch reads — Dispatch reads
+- OPE-01.02.04: Single screen dispatch sheet — Single screen dispatch sheet
+- OPE-01.03.01: Fuel gauge lines — Fuel gauge lines
+- OPE-01.03.02: Remove fuel presets — Remove fuel presets
+- OPE-02.09: Close by gauge and impacts — Close by gauge and impacts
+- OPE-02.09.02: Receive one unit function — a database function that receives a single unit of a dispatch group and keeps the rest of the group out on the water (US-OPE-09 · AWS-125)
+- OPE-02.09.03: Receive one unit from the board — the unit panel opens a receive sheet with the fuel gauge, the reading at the end, the impacts and whether everything is in order (US-OPE-09 · AWS-125)
+- OPE-03.12.01: Oil warning list — the maintenance screen lists the machines that reached or are about to reach their oil change, with a colored oil drop (US-OPE-12 · AWS-128)
+- OPE-03.13.01: Damage flow database — a trip that comes back damaged adds its hits, a report can be completed later and two photo angles are added (US-OPE-13 · AWS-129)
+- OPE-03.13.02: Damage report data — data access and rules of the damage report with causes and detail later (US-OPE-13 · AWS-129)
+- OPE-03.13.03: Damage report screen — the damage report form takes the cause and the hits and can be detailed later (US-OPE-13 · AWS-129)
+- OPE-03.13.04: Damage report tests and cleanup — covers the new damage report and removes the old form (US-OPE-13 · AWS-129)
+- OPE-03.14.04: Damage calendar data — data of the damage calendar and its filters (US-OPE-14 · AWS-130)
+- OPE-03.14.05: Damage calendar pieces — calendar tab, charts tab and pending strip of the damage screen (US-OPE-14 · AWS-130)
+- OPE-03.14.06: Damage calendar screen — the damage screen shows a calendar by cause and charts (US-OPE-14 · AWS-130)
+- OPE-03.14.07: Damage calendar tests — covers the damage calendar and removes the old lists (US-OPE-14 · AWS-130)
+- OPE-03.14.08: Damage E2E — end to end coverage of reporting and reading damage (US-OPE-14 · AWS-130)
+- OPE-03.15.03: Photo permissions — operations staff, not temporary guides, change and delete condition photos and every change is recorded (US-OPE-15 · AWS-131)
+- OPE-03.15.04: Photo management data and pieces — services and pieces that replace and delete condition photos (US-OPE-15 · AWS-131)
+- OPE-03.15.05: Photo management screen — six photo slots, a large view and deletion with confirmation (US-OPE-15 · AWS-131)
+- OPE-03.15.06: Photo management tests — covers replacing and deleting condition photos (US-OPE-15 · AWS-131)
+- OPE-03.16.02: Photo list — list of the machines that keep condition photos with their category photo and hits (US-OPE-16 · AWS-132)
+- OPE-03.17.04: Unit maintenance from the board — the edit panel puts a unit in maintenance or returns it to service, for every unit and not only those with a motor (US-OPE-17 · AWS-133)
+- OPE-03.18.01: Oil change interval — the worker writes how long the oil lasts and the database calculates the next oil change (US-OPE-18 · AWS-134)
+- OPE-03.19.04: Machine history data — reads the jobs and damage of a machine and pages the jobs ten at a time (US-OPE-19 · AWS-135)
+- OPE-03.19.05: Machine history screen — one screen with everything that happened to a machine (US-OPE-19 · AWS-135)
+- OPE-03.19.06: Maintenance calendar data — data of the maintenance calendar back to the first record (US-OPE-19 · AWS-135)
+- OPE-03.19.07: Maintenance calendar pieces — day agenda, attention strip and charts of the maintenance screen (US-OPE-19 · AWS-135)
+- OPE-03.19.08: Maintenance calendar screen — the maintenance screen shows a calendar with the summary of each day and charts (US-OPE-19 · AWS-135)
+- OPE-03.19.09: Maintenance calendar tests — covers the rules of the maintenance calendar and removes the old sections (US-OPE-19 · AWS-135)
+- OPE-03.19.10: Remove the history list — removes the flat history list that the calendar and the machine history replace (US-OPE-19 · AWS-135)
+- RES-01.03: Send a reservation to the dock — Send a reservation to the dock
+- RES-07.24.01: Mixed charge recording — one charge can record the agreed price in dollars and colones at once, one tariff row per currency (US-RES-24 · AWS-107)
+- RES-07.24.02: Mixed charge input — the charge action validates a second amount in the other currency and sends both parts in one call (US-RES-24 · AWS-107)
+- RES-07.24.03: Mixed charge receipt — the charge result keeps every recorded part and the receipt lists each amount with its currency (US-RES-24 · AWS-107)
+- RES-07.24.04: Mixed charge form state — the charge form can open and close a second amount in the other currency and sends it with the charge (US-RES-24 · AWS-107)
+- RES-07.24.05: Price in the charge summary — the agreed price is edited inside the charge summary instead of a separate field (US-RES-24 · AWS-107)
+- RES-07.24.06: Second currency field — a button adds the agreed amount in the other currency beside the first, and both parts are charged at once (US-RES-24 · AWS-107)
+- RES-07.24.07: Mixed charge E2E — end-to-end coverage and captures of the agreed price in one or two currencies (US-RES-24 · AWS-107)
+- RES-07.25: Charge in either currency — a charge is recorded in dollars or colones whatever the catalog proposes, and each currency adds up on its own (US-RES-25 · AWS-108)
+- RES-07.26.01: Money movements read model — the reservation detail loads each charge and refund with its amount, currency, concept, method, date and who recorded it (US-RES-26 · AWS-109)
+- RES-07.26.02: Money movements list — the reservation detail lists every charge and refund with amount, currency, concept, method, date and who recorded it, folded behind a button (US-RES-26 · AWS-109)
+- RES-07.26.03: Money movements screenshots — capture script for the folded, open and empty money movements list on phone and desktop (US-RES-26 · AWS-109)
+- RES-07.27: Payment method chips — the payment method choice renders as chips, with its E2E and database proof (US-RES-27 · AWS-110)
+- RES-07.27: Payment method options — the charge form offers cash, card, PayPal, SINPE or another method typed as text (US-RES-27 · AWS-110)
+- RES-07.28.01: Refund recording — Reservas records a refund to the client with amount, currency and reason, never above what was charged net in that currency (US-RES-28 · AWS-111)
+- RES-07.28.02: Refund read model — the refund path, the refundable net per currency and the refund services and copy (US-RES-28 · AWS-111)
+- RES-07.28.03: Refund validation — the refund amount and reason are validated like the database does, and every refusal maps to Spanish copy (US-RES-28 · AWS-111)
+- RES-07.28.04: Refund action and form state — the server action records the refund and the form state hooks drive the refund screen (US-RES-28 · AWS-111)
+- RES-07.28.05: Refund form values — the refund form keeps its values and errors and moves focus to the first error and to the receipt (US-RES-28 · AWS-111)
+- RES-07.28.06: Refund form submission — the refund form sends once, maps the answer and exposes one view model for the screen (US-RES-28 · AWS-111)
+- RES-07.28.07: Refund screen — Reservas opens the refund screen, sees what is available to refund in each currency and records the amount, currency and reason (US-RES-28 · AWS-111)
+- RES-07.28.08: Refund screen route — the refund form, receipt and nothing-to-refund state are reachable at /reservations/<id>/refund (US-RES-28 · AWS-111)
+- RES-07.28.09: Refund screen tests — the refund screen's access gate, currency switch, accessibility and locks are covered by tests (US-RES-28 · AWS-111)
+- RES-07.28.10: Refund button on the reservation detail — Registrar devolución appears beside Registrar cobro once something charged is left to refund (US-RES-28 · AWS-111)
+- RES-07.28.11: Refund E2E — Playwright covers the refund button, screen, rules and day net on mobile and desktop, with screenshots (US-RES-28 · AWS-111)
+- RES-07.29.01: Deposit recording — Reservas records whether the client left a security deposit, with the amount proposed from the equipment category and the currency received, and the deposit joins the pending list (US-RES-29 · AWS-112)
+- RES-07.29.03: Deposit validators — the deposit form checks the amount in either currency, proposes the equipment's deposit as the starting value, replaces it with the other currency's proposal on a switch, and builds the command it sends (US-RES-29 · AWS-112)
+- RES-07.29.04: Deposit mappers — the deposit screen reads the reservation and its proposal, maps a recorded deposit and its errors to Spanish messages, and carries the data access and form state merged in from RES-07.29.05 and RES-07.29.06 (US-RES-29 · AWS-112)
+- RES-07.29.07: Deposit form fields — the deposit form shows the decision of whether the client left a deposit, the currency it came in and the amount, with large tap targets and its Spanish copy (US-RES-29 · AWS-112)
+- RES-07.29.08: Deposit screen — Reservas sees the reservation summary and the deposit form on one screen, a confirmation once the deposit is recorded, and a clear message when the reservation cannot take a deposit (US-RES-29 · AWS-112)
+- RES-07.29.09: Deposit route — the deposit screen opens at /reservations/<id>/deposit for whoever is working in the Reservas area, loads the reservation on the server and explains when it cannot take a deposit (US-RES-29 · AWS-112)
+- RES-07.29.10: Deposit on the reservation detail — the detail shows whether the client left a deposit and how much, and offers the "Registrar depósito" button while it is still undecided (US-RES-29 · AWS-112)
+- RES-07.29.11: Deposit E2E and screenshots — end to end tests open the deposit from the detail with the category proposal, record an edited amount, a deposit in colones listed as pending and a reservation without deposit, refuse an invalid amount, and keep Operaciones out, on mobile and desktop, plus the PR screenshots of every deposit state (US-RES-29 · AWS-112)
+- RES-07.30.01: Deposit resolution — Reservas records how much of the security deposit goes back to the client after the trip, the company keeps the difference with the damage reason, and the kept amount enters the income report (US-RES-30 · AWS-113)
+- RES-07.30.02: Deposit resolution constants and models — the copy, limits, refusals and types the deposit resolution screen builds on, plus its /reservations/deposits/<depositId>/resolve path (US-RES-30 · AWS-113)
+- RES-07.30.03: Deposit resolution rules and mappers — validates the returned amount, the kept amount and the reason before a deposit is resolved, and maps the result and its errors (US-RES-30 · AWS-113)
+- RES-07.30.04: Deposit resolution data access — reads the deposit to resolve, records the resolution through the database function and exposes the resolve deposit action (US-RES-30 · AWS-113)
+- RES-07.30.05: Deposit resolution form state — the values, errors, focus and submission hooks and the view model that drive the deposit resolution form (US-RES-30 · AWS-113)
+- RES-07.30.06: Deposit resolution fields — the choice between returning all or part of the deposit, the returned amount and the damage reason fields with their styles (US-RES-30 · AWS-113)
+- RES-07.30.07: Deposit resolution screen and route — the /reservations/deposits/<depositId>/resolve screen where Reservas resolves a deposit, with its summary, form, success and unavailable states (US-RES-30 · AWS-113)
+- RES-07.30.08: Resolve link on pending deposits — each row of the pending deposits list links to the screen where Reservas resolves that deposit (US-RES-30 · AWS-113)
+- RES-07.30.09: Deposit resolution E2E and screenshots — end to end coverage of resolving a deposit in full, in part, with an invalid amount and for a trip that is not closed yet, on desktop and mobile (US-RES-30 · AWS-113)
+- RES-07.31.01: Extra time database — the extra time of each group is counted against its real arrival and added for the reservation, and Reservas records it as an extra time charge apart from the tariff or as a courtesy (US-RES-31 · AWS-114)
+- RES-07.31.02: Extra time constants and models — copy, outcomes, query names and domain models of the extra time screen, with the payment method choices and charge limits moved to shared money constants (US-RES-31 · AWS-114)
+- RES-07.31.03: Extra time rules — input guard, validation, group source, reservation total and unavailable reason of the extra time decision (US-RES-31 · AWS-114)
+- RES-07.31.04: Extra time reads — reads the reservation, its extra time groups and decision, and builds the command and maps the result and database refusals of the decision (US-RES-31 · AWS-114)
+- RES-07.31.05: Extra time action — records the extra time decision through the database function from a server action, with offline and lost-answer handling in the browser (US-RES-31 · AWS-114)
+- RES-07.31.06: Extra time state — form values, validation on submit, submission lock, recorded decision and error focus of the extra time screen (US-RES-31 · AWS-114)
+- RES-07.31.07: Extra time fields — decision cards, and for a charge the currency, agreed amount and payment method fields with their errors and actions (US-RES-31 · AWS-114)
+- RES-07.31.08: Extra time screen — /reservations/<id>/extra-time lists the extra minutes of each group against its real arrival with the reservation total, records the decision and shows who recorded it, or explains why there is nothing to decide (US-RES-31 · AWS-114)
+- RES-07.31.09: Extra time in the reservation detail — the charge section shows the extra time to decide with a link to charge it, or the decision already made (US-RES-31 · AWS-114)
+- RES-07.31.10: Extra time E2E — charge from the detail, courtesy of an extension, postponed departure and a group still out, on desktop and mobile, with screenshots (US-RES-31 · AWS-114)
+- TAB-01.01.01: Unit status filter data — database counts and return to service for units out of service, plus the shared status filter control (US-TAB-01 · AWS-41)
+- TAB-01.01.02: Board status filter — the board filters its categories by unit status and the cards drop the bottom bar (US-TAB-01 · AWS-41)
+- TAB-01.01.10: Equipment section — an equipment section gathers damage, photos and maintenance with two charts (US-TAB-01 · AWS-41)
+- TAB-01.01.11: Equipment button on the board — an Equipment button on the board opens the equipment section (US-TAB-01 · AWS-41)
+- TAB-01.02: Unit board with edit mode — Unit board with edit mode
+- TAB-01.02.02: Unit card states — occupied and overdue cards with their return time, maintenance cards in gray, twelve-hour times and a dispatch bar pinned to the bottom (US-TAB-02 · AWS-42)
+- TAB-01.02.03: Unit status data — category reads bring the status filter, the oil warning and the jobs or damage report of the units out of service (US-TAB-02 · AWS-42)
+- TAB-01.02.04: Unit status panel — panel for a unit in maintenance or damaged with its jobs or damage report and its next actions (US-TAB-02 · AWS-42)
+- TAB-01.02.05: Category filter and oil drop — each category filters units by status, opens the status panel, shows the oil drop and no longer draws a mark on unselected units (US-TAB-02 · AWS-42)
+- TAB-01.02.06: Unit panels and card sizes — each unit panel leads to its equipment screens, a return records the cause and few cards grow on a computer (US-TAB-01 · AWS-41)
+- TAB-01.02.07: Board status filter E2E — end to end coverage and captures of the board status filter (US-TAB-01 · AWS-41)
+- TAB-05.10.01: Price lookup data — read-only reads of the active tariffs, extras and combos for the operations area (US-TAB-10)
+- TAB-05.10.02: Price lookup rules — the tariffs, extras and combos arranged per category and per audience with each currency apart, never added (US-TAB-10)
+- TAB-05.10.03: Price lookup screen — read-only prices of tariffs, extras and combos at /operations/price-lookup for operations (US-TAB-10)
+- TAB-05.10.04: Price lookup end to end — Playwright coverage and captures of the operations price lookup (US-TAB-10)
+- TAB-06.12.02: Board layout on the board — the board shows its categories in the order and with the cards per row saved on the device, and publishes them for the panel (US-TAB-12)
+- TAB-06.12.03: Board layout panel — the side panel lets the worker choose two or three cards per row and drag the categories into order with a finger, a mouse or the arrow keys (US-TAB-12)
+- TAB-06.12.04: Board layout panel tests — the columns choice, the keyboard and pointer reordering, and the saved order that ignores removed categories and keeps new ones at the end (US-TAB-12)
+- TAB-06.12.05: Board layout end to end — choosing the cards per row, dragging a category with the mouse or a finger and the saved order after reloading, with mobile and desktop captures (US-TAB-12)
+- TAB-06.12.06: Drag cards on the board — hold a card on the board and drag it to reorder the categories, with a finger (long press) or the mouse, without opening the menu (US-TAB-12 · AWS-52)
+- TAB-06.12.01: Board layout rules — the two-or-three column choice, the saved-order merge, the drag target and the device storage behind the board layout (US-TAB-12)
+- chore - Unique migration versions — the mixed charge migration moves to 20261203000150 because it shared 20261203000100 with the dispatch radio channel one, and a test now fails on any repeated version
+- RES-05.15: fix - Combo reservation counted twice in availability — a predefined combo reservation commits its equipment once instead of twice (US-RES-15)
+
 # 1.0.0
 
 ## Feature

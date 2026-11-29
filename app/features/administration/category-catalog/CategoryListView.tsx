@@ -1,5 +1,6 @@
 "use client";
 
+import BackLink from "@/app/components/back-link/BackLink";
 import ListPagination from "@/app/components/list-pagination/ListPagination";
 import {
   PATHS,
@@ -8,6 +9,7 @@ import {
 import { CATEGORY_CATALOG_COPY } from "./constants/CategoryCatalogCopy.constants";
 import CategoryListBody from "./components/CategoryListBody";
 import CategoryListHeader from "./components/CategoryListHeader";
+import CategoryListRealtime from "./components/CategoryListRealtime";
 import { useCategoryListViewModel } from "./hooks/useCategoryListViewModel";
 import type { CategoryListViewProps } from "./models/CategoryListViewProps.interface";
 import { CATEGORY_LIST_PAGE_CONTENT_CLASS } from "./styles/CategoryList.styles";
@@ -28,6 +30,7 @@ const CategoryListView = ({
       {...WIDE_LAYOUT_MARKER_PROPS}
     >
       <CategoryListHeader totalCount={totalCount} />
+      <CategoryListRealtime />
       <CategoryListBody
         cards={cards}
         onRetry={onRetry}
@@ -40,6 +43,10 @@ const CategoryListView = ({
         }
         currentPage={currentPage}
         pageCount={pageCount}
+      />
+      <BackLink
+        href={PATHS.HOME}
+        label={CATEGORY_CATALOG_COPY.BACK_TO_HOME}
       />
     </div>
   );

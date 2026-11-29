@@ -41,9 +41,11 @@ that asks for one confirming tap and tells the worker what is happening.
 - A right-aligned row holds the status region and the button; `LogoutButton` is its last item.
 - `FormErrorBanner` shows `errorMessage` below the row, inside the sticky bar, only when there is
   one; it never navigates.
-- `(system)/layout.tsx` stays a server component and renders
-  `<SystemScreen><SessionBar />{children}</SystemScreen>`: home and every `/profile/*` screen show the bar, nothing under
-  `app/access/` does. `system-screen` never imports `session-bar`.
+- `(system)/layout.tsx` stays a server component and renders `<SessionBarFallback overview={overview} />`:
+  the bar appears on every signed-in screen where the navigation menu is not shown (no active work mode,
+  the change-mode screen, or an area the worker no longer holds), so sign out is reachable from every
+  screen (US-ACC-08). Screens with the menu offer sign out inside it. Nothing under `app/access/` shows
+  either one. `system-screen` never imports `session-bar`.
 
 ## Acceptance
 
