@@ -13,27 +13,37 @@ export const WORKER_LIST_COPY = {
   COLUMNS: {
     ADDITIONAL_AREAS: "Áreas adicionales",
     BASE_ROLE: "Rol base",
+    DETAILS: "Detalles",
     EXPIRY_DATE: "Fecha de caducidad",
     FULL_NAME: "Nombre",
     MARKS: "Marcas",
     STATUS: "Estado",
     USERNAME: "Usuario",
   },
+  DETAILS: "Detalles",
+  DETAILS_LABEL: (fullName: string): string =>
+    `Detalles de ${fullName}`,
   EMPTY: "No se encontraron trabajadores.",
   EMPTY_VALUE: "Ninguna",
   EXTERNAL_GUIDE: "Guía externo",
   FILTER_ALL: "Todos",
-  FILTER_APPLY: "Aplicar filtros",
-  FILTER_APPLY_PENDING: "Aplicando filtros...",
+  FILTER_APPLY: "Buscar",
+  FILTER_APPLY_PENDING: "Buscando…",
+  FILTER_CLEAR: "Limpiar",
   FILTER_ROLE_LABEL: "Rol base",
   FILTER_STATUS_LABEL: "Estado",
+  FILTERS_TOGGLE: "Filtros",
   INACTIVE: "Inactivo",
-  INSTRUCTION:
-    "Consulte las cuentas y los permisos de cada trabajador.",
   METADATA_TITLE:
     "Lista de trabajadores — Arenal Water Sports",
   NO_EXPIRY: "Sin caducidad",
+  OPEN_ACCOUNT: "Abrir cuenta",
   PAGINATION_NAV_LABEL: "Paginación de trabajadores",
+  REGISTER_WORKER: "Registrar un trabajador",
+  RESERVATIONS_REPORT: "Ver reservas por trabajador",
+  SEARCH_LABEL: "Nombre o usuario",
+  SEARCH_PLACEHOLDER: "Ej. celso",
+  SEARCH_REGION_LABEL: "Buscar trabajadores",
   TEMPORARY_GUIDE_ACTIVE: "Vigente",
   TEMPORARY_GUIDE_INACTIVE: "Inhabilitada",
   TITLE: "Lista de trabajadores",
@@ -41,12 +51,9 @@ export const WORKER_LIST_COPY = {
 
 export const WORKER_LIST_COLUMNS = [
   WORKER_LIST_COPY.COLUMNS.FULL_NAME,
-  WORKER_LIST_COPY.COLUMNS.USERNAME,
   WORKER_LIST_COPY.COLUMNS.BASE_ROLE,
-  WORKER_LIST_COPY.COLUMNS.ADDITIONAL_AREAS,
-  WORKER_LIST_COPY.COLUMNS.MARKS,
-  WORKER_LIST_COPY.COLUMNS.EXPIRY_DATE,
   WORKER_LIST_COPY.COLUMNS.STATUS,
+  WORKER_LIST_COPY.COLUMNS.DETAILS,
 ] as const;
 
 export const WORKER_LIST_MARK_LABEL: Record<

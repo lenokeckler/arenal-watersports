@@ -1,5 +1,6 @@
 import type { WorkerListDisplayRow } from "./WorkerListDisplayRow.interface";
 
-export interface WorkerListCardProps {
+export interface WorkerListDetailsSheetProps {
+  onClose: () => void;
   row: WorkerListDisplayRow;
 }

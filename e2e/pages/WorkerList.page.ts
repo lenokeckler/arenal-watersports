@@ -28,6 +28,7 @@ export const createWorkerListPage = (page: Page) => {
     const search: WorkerListSearch = {
       baseRole: undefined,
       pageIndex,
+      query: undefined,
       status: undefined,
     };
 
@@ -50,6 +51,13 @@ export const createWorkerListPage = (page: Page) => {
     baseRole: WorkerListBaseRole,
     status: WorkerListStatus
   ): Promise<void> => {
+    const filtersToggle = page.getByRole(ARIA_ROLE.BUTTON, {
+      name: WORKER_LIST_COPY.FILTERS_TOGGLE,
+      expanded: false,
+    });
+    if (await filtersToggle.isVisible()) {
+      await filtersToggle.click();
+    }
     await page
       .getByLabel(WORKER_LIST_COPY.FILTER_ROLE_LABEL)
       .selectOption(baseRole);

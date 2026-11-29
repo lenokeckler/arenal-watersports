@@ -23,21 +23,25 @@ const AS_OF = "2026-10-29T18:00:00.000Z";
 const ROLE_FILTER: WorkerListSearch = {
   baseRole: SUPABASE_WORK_AREA.OPERATIONS,
   pageIndex: 0,
+  query: undefined,
   status: undefined,
 };
 const ACTIVE_FILTER: WorkerListSearch = {
   baseRole: undefined,
   pageIndex: 0,
+  query: undefined,
   status: WORKER_LIST_STATUS.ACTIVE,
 };
 const INACTIVE_FILTER: WorkerListSearch = {
   baseRole: undefined,
   pageIndex: 0,
+  query: undefined,
   status: WORKER_LIST_STATUS.INACTIVE,
 };
 const ROLE_AND_INACTIVE_FILTER: WorkerListSearch = {
   baseRole: SUPABASE_WORK_AREA.OPERATIONS,
   pageIndex: 0,
+  query: undefined,
   status: WORKER_LIST_STATUS.INACTIVE,
 };
 

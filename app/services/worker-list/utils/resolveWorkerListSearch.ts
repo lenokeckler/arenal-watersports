@@ -3,6 +3,7 @@ import {
   WORKER_LIST_BASE_ROLES,
   WORKER_LIST_PAGE_PATTERN,
   WORKER_LIST_QUERY_PARAMETER,
+  WORKER_LIST_SEARCH_MAX_LENGTH,
   WORKER_LIST_STATUS,
 } from "@/app/constants";
 import type { WorkerListBaseRole } from "../models/WorkerListBaseRole.type";
@@ -44,6 +45,12 @@ const resolvePageIndex = (
     : PAGINATION.DEFAULT_PAGE;
 };
 
+const resolveQuery = (
+  value: NullableUndefined<string>
+): NullableUndefined<string> =>
+  value?.trim().slice(0, WORKER_LIST_SEARCH_MAX_LENGTH) ||
+  undefined;
+
 export const resolveWorkerListSearch = (
   searchParameters: WorkerListSearchParameters
 ): WorkerListSearch => ({
@@ -55,6 +62,11 @@ export const resolveWorkerListSearch = (
   pageIndex: resolvePageIndex(
     readSingleValue(
       searchParameters[WORKER_LIST_QUERY_PARAMETER.PAGE]
+    )
+  ),
+  query: resolveQuery(
+    readSingleValue(
+      searchParameters[WORKER_LIST_QUERY_PARAMETER.QUERY]
     )
   ),
   status: resolveStatus(

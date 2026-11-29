@@ -10,6 +10,7 @@ const AS_OF = "2026-10-29T18:00:00.000Z";
 const SEARCH: WorkerListSearch = {
   baseRole: undefined,
   pageIndex: PAGINATION.DEFAULT_PAGE,
+  query: undefined,
   status: undefined,
 };
 const QUERY_ERROR = {

@@ -37,6 +37,7 @@ export const WORKER_LIST_REDIRECT_SIGNAL =
 export const WORKER_LIST_TEST_SEARCH: WorkerListSearch = {
   baseRole: SUPABASE_WORK_AREA.OPERATIONS,
   pageIndex: PAGINATION.DEFAULT_PAGE,
+  query: undefined,
   status: WORKER_LIST_STATUS.ACTIVE,
 };
 
@@ -44,6 +45,7 @@ export const WORKER_LIST_TEST_UNFILTERED_SEARCH: WorkerListSearch =
   {
     baseRole: undefined,
     pageIndex: PAGINATION.DEFAULT_PAGE,
+    query: undefined,
     status: undefined,
   };
 

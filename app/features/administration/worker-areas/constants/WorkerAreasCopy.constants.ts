@@ -10,34 +10,23 @@ import {
 } from "@/app/constants";
 
 export const WORKER_AREAS_COPY = {
-  AREA_ENABLED: "Habilitada",
   AREA_IS_BASE: "Área base",
-  AREA_NOT_ENABLED: "Sin habilitar",
   AREAS_TITLE: "Áreas de la cuenta",
-  BACK: "Volver al inicio",
+  BACK: "Volver a la lista",
   EXTERNAL_GUIDE:
     "Las cuentas de guía externo no reciben áreas ni marcas adicionales.",
   GRANT: "Habilitar",
   MARK_GRANT: "Asignar",
   MARK_GRANTING: "Asignando…",
-  MARK_NOT_SET: "Sin asignar",
-  MARK_SET: "Asignada",
   MARKS_TITLE: "Marcas de la cuenta",
   GRANTING: "Habilitando…",
   HEADING: "Cuenta de un trabajador",
-  INSTRUCTION:
-    "Busque al trabajador por su nombre de usuario. Puede bloquear o desbloquear la cuenta, habilitarle un área completa más o asignarle una marca; el acceso cambia de inmediato.",
   METADATA_TITLE:
     "Cuenta de un trabajador — Arenal Water Sports",
   NOT_FOUND:
     "No hay ningún trabajador con ese nombre de usuario.",
   REVOKE: "Quitar",
   REVOKING: "Quitando…",
-  REGISTER_WORKER: "Registrar un trabajador",
-  RESERVATIONS_REPORT: "Ver reservas por trabajador",
-  SEARCH: "Buscar",
-  USERNAME_LABEL: "Nombre de usuario",
-  USERNAME_PLACEHOLDER: "Ej. celso.rojas",
   WORKER_SUMMARY: (
     fullName: string,
     username: string
@@ -97,18 +86,6 @@ export const WORKER_MARK_LABEL: Record<
   [SUPABASE_WORKER_MARK.GENERAL_MANAGER]:
     "Encargado general",
   [SUPABASE_WORKER_MARK.GUIDE]: "Guía",
-};
-
-export const WORKER_MARK_DESCRIPTION: Record<
-  GrantableWorkerMark,
-  string
-> = {
-  [SUPABASE_WORKER_MARK.EXTERNAL_GUIDE_REGISTRATION]:
-    "Crea cuentas temporales de guía externo desde reservas.",
-  [SUPABASE_WORKER_MARK.GENERAL_MANAGER]:
-    "Sube y reemplaza las fotos de estado de las máquinas.",
-  [SUPABASE_WORKER_MARK.GUIDE]:
-    "Aparece en la lista de guías al asignar un tour.",
 };
 
 export const WORKER_MARK_CHANGED_NOTICE: Record<
