@@ -2,6 +2,7 @@ import type { MaterialIconName } from "@/app/components/icons/material-icon/mode
 
 export interface SystemNavigationMenuDestination {
   label: string;
+  description?: string;
   href: string;
   icon: MaterialIconName;
 }

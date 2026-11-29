@@ -8,6 +8,8 @@ import { ARIA_CURRENT } from "@/app/constants";
 import type { SystemNavigationMenuLinkProps } from "../models/SystemNavigationMenuLinkProps.interface";
 import {
   SYSTEM_NAVIGATION_MENU_LINK_CHEVRON_CLASS,
+  SYSTEM_NAVIGATION_MENU_LINK_DESCRIPTION_CLASS,
+  SYSTEM_NAVIGATION_MENU_LINK_TEXT_CLASS,
   SYSTEM_NAVIGATION_MENU_LINK_ICON_CLASS,
   SYSTEM_NAVIGATION_MENU_LINK_LABEL_CLASS,
   resolveSystemNavigationMenuLinkClassName,
@@ -31,9 +33,22 @@ const SystemNavigationMenuLink = ({
       className={SYSTEM_NAVIGATION_MENU_LINK_ICON_CLASS}
     />
     <InlineText
-      className={SYSTEM_NAVIGATION_MENU_LINK_LABEL_CLASS}
+      className={SYSTEM_NAVIGATION_MENU_LINK_TEXT_CLASS}
     >
-      {destination.label}
+      <InlineText
+        className={SYSTEM_NAVIGATION_MENU_LINK_LABEL_CLASS}
+      >
+        {destination.label}
+      </InlineText>
+      {destination.description ? (
+        <InlineText
+          className={
+            SYSTEM_NAVIGATION_MENU_LINK_DESCRIPTION_CLASS
+          }
+        >
+          {destination.description}
+        </InlineText>
+      ) : null}
     </InlineText>
     <MaterialIcon
       name={MATERIAL_ICON_NAME.CHEVRON_RIGHT}

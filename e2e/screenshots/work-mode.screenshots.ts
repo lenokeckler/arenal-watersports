@@ -27,16 +27,20 @@ test.describe("Work mode screenshots", () => {
     await modePage
       .getCard(E2E_RESERVATIONS_AREA_LABEL)
       .click();
+    await expect(page).toHaveURL(PATHS.HOME);
+    await modePage.openMenu();
     await expect(
-      modePage.getSwitch(E2E_RESERVATIONS_AREA_LABEL)
+      modePage.getCurrentModeInMenu(
+        E2E_RESERVATIONS_AREA_LABEL
+      )
     ).toBeVisible();
     await captureFullPage(
       page,
-      E2E_WORK_MODE_SCREENSHOT_BASENAME.HOME_WITH_SWITCH,
+      E2E_WORK_MODE_SCREENSHOT_BASENAME.MENU_WITH_MODE,
       testInfo.project.name
     );
 
-    await modePage.getSwitchLink().click();
+    await modePage.getChangeModeLink().click();
     await expect(modePage.getCurrentBadge()).toBeVisible();
     await captureFullPage(
       page,

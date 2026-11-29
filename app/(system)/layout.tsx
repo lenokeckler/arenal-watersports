@@ -5,7 +5,6 @@ import SessionControls from "@/app/features/access/session-bar/SessionControls";
 import SessionBarFallback from "@/app/features/access/session-bar/SessionBarFallback";
 import SystemScreen from "@/app/features/access/system-screen/SystemScreen";
 import SystemNavigation from "@/app/features/access/system-navigation/SystemNavigation";
-import WorkModeSwitch from "@/app/features/access/work-mode/WorkModeSwitch";
 import { readWorkModeOverviewAsSignedIn } from "@/app/services/work-mode";
 
 const SystemLayout = async ({
@@ -20,7 +19,6 @@ const SystemLayout = async ({
     <SystemScreen overview={overview}>
       <SessionActivityTracker />
       <SessionBarFallback overview={overview} />
-      <WorkModeSwitch overview={overview} />
       {children}
       {overview?.current ? (
         <SystemNavigation
