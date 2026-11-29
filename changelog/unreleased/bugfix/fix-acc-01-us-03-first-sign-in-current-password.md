@@ -1,0 +1,1 @@
+ACC-01.03: fix - First sign-in sends the current password — the temporary password goes with the new one, so Supabase accepts the change when it requires the current password, as production does (US-ACC-03 · AWS-32)
