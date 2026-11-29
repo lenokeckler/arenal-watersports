@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { HTTP_STATUS } from "@/app/constants";
+import { RESERVATION_DETAIL_COPY as detail } from "@/app/features/reservations/reservation-detail/constants/ReservationDetailCopy.constants";
 import { RESERVATION_SPLIT_BLOCK } from "@/app/features/reservations/reservation-split/constants/ReservationSplitBlock.constants";
 import { RESERVATION_SPLIT_FEEDBACK_COPY as feedback } from "@/app/features/reservations/reservation-split/constants/ReservationSplitFeedbackCopy.constants";
 import { RESERVATION_SPLIT_UI_COPY as copy } from "@/app/features/reservations/reservation-split/constants/ReservationSplitUiCopy.constants";
@@ -166,7 +166,7 @@ test.describe("Reservation split", () => {
     ).toBe(0);
   });
 
-  test("shows the unavailable state once dispatched or closed, and 404 when unknown", async ({
+  test("shows the unavailable state once dispatched or closed, and the missing screen when unknown", async ({
     activeWorker,
     page,
   }, testInfo) => {
@@ -194,7 +194,10 @@ test.describe("Reservation split", () => {
       await expect(split.getSubmit()).toHaveCount(0);
     }
 
-    const response = await split.goTo(randomUUID());
-    expect(response?.status()).toBe(HTTP_STATUS.NOT_FOUND);
+    await split.goTo(randomUUID());
+    await expect(
+      split.getText(detail.MISSING_RESERVATION)
+    ).toBeVisible();
+    await expect(split.getSubmit()).toHaveCount(0);
   });
 });
