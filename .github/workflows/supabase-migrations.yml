@@ -6,6 +6,11 @@ on:
     paths:
       - supabase/migrations/**
   workflow_dispatch:
+    inputs:
+      include_all:
+        description: Also apply migrations dated before the latest one in the cloud database
+        type: boolean
+        default: false
 
 concurrency:
   group: supabase-migrations
@@ -23,6 +28,7 @@ jobs:
       SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
       SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
       SUPABASE_DB_HOST: ${{ vars.SUPABASE_DB_HOST }}
+      INCLUDE_ALL: ${{ inputs.include_all }}
 
     steps:
       - name: Check the production connection settings
@@ -43,7 +49,7 @@ jobs:
       - uses: supabase/setup-cli@v1
         if: steps.credentials.outputs.ready == 'true'
         with:
-          version: latest
+          version: 2.118.0
 
       - name: Build the connection string
         if: steps.credentials.outputs.ready == 'true'
@@ -53,8 +59,14 @@ jobs:
 
       - name: List the migrations that would be applied
         if: steps.credentials.outputs.ready == 'true'
-        run: supabase db push --dry-run --db-url "$DB_URL"
+        run: |
+          flags=()
+          if [ "$INCLUDE_ALL" = "true" ]; then flags+=(--include-all); fi
+          supabase db push --dry-run "${flags[@]}" --db-url "$DB_URL"
 
       - name: Apply the migrations
         if: steps.credentials.outputs.ready == 'true'
-        run: supabase db push --yes --db-url "$DB_URL"
+        run: |
+          flags=()
+          if [ "$INCLUDE_ALL" = "true" ]; then flags+=(--include-all); fi
+          supabase db push --yes "${flags[@]}" --db-url "$DB_URL"
