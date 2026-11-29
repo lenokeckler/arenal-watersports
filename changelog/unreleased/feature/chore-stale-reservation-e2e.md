@@ -1,1 +1,0 @@
-chore - Stale reservation end-to-end tests — the edit and form tests follow the board at the home route, the not found screen streamed behind a loading state, the form that resets after saving and the guide only boats offered on tours
