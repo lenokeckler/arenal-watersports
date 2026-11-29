@@ -1,7 +1,830 @@
-# UNRELEASED
+# 1.1.0
+
+## Bugfix
+
+- ACC-01.03: fix - First sign-in sends the current password — the temporary password goes with the new one, so Supabase accepts the change when it requires the current password, as production does (US-ACC-03 · AWS-32)
+- OPE-01.02: fix - Dispatch migrations share their versions — two dispatch migrations get their own versions, so the database can be rebuilt from scratch (US-OPE-02 · AWS-118)
 
 ## Feature
 
+- chore - Admin menu redesign — the menu groups its links into Precios and Cuenta with icons, highlights the open screen, shows an avatar with the name and area once, and turns the theme choice into Oscuro and Claro buttons
+- chore - Tarifas link in the Administration menu, after Combos
+- chore - Administration navigation end to end expects the Menu button — the E2E case still expected no account menu in Administration, which #620 added on purpose
+- chore - Board category order list — the board layout panel keeps only the cards per row choice, since categories are reordered on the board itself
+- chore - Board hints — the equipment board no longer shows its subtitle or the drag hint
+- chore - Category card opens Configurar — The whole category card in the list is one link to the Configurar screen with a visible Editar label; the options panel and the state buttons leave the card.
+- chore - Category card status notes on the redesigned card — each category card says in plain words when it is inactive, cannot be reserved or has no image (replaces #691 on top of the category redesign)
+- chore - Deposit, alerts and equipment traits sections of the category configure screen
+- chore - End to end coverage and specification of the category configure screen
+- chore - Photo preview and delete confirmation of the category configure screen
+- Polish the Configurar screen: Ambos alert choice, chip styles rename, alerts accessibility and no deactivate for an inactive category
+- chore - Reservations section of the category configure screen with the switches and duration chips
+- chore - Category configuration read: one query, the status of the category and the ordered sections of the configure screen
+- chore - Category configure save bar: hook tests and end to end coverage of save, leave and a failed save
+- chore - Category configure save bar: a11y live region and unit and view tests of the bar, the leave sheet and the save helpers
+- chore - Category configure Guardar cambios bar, save flow and unsaved changes guard
+- Add the save logic of the Configurar screen: one atomic category update, validation across sections, changed-field count and a per-step save outcome
+- chore - Category configure save orchestrator: ordered steps with a per-step outcome, and the dirty and fix-fields labels
+- chore - Category configure screen at the new category route with the status card and collapsible sections, not linked yet
+- chore - Category configure copy, models and one-line summaries for each configuration section
+- chore - Category create redesign — The new category form uses two big cards for the counting mode, asks whether clients can book it, flags a duplicate name and opens Configurar after creating.
+- chore - End to end specs open the category option screens by URL instead of through the card panel
+- chore - End to end coverage of the category Siguientes pasos block — a new reservable category, the progress growing and the internal category with only its stock step
+- chore - Category next steps — The Configurar screen lists the steps left to finish a category (stock, duration, photo, optional deposit) with progress, and each button opens and scrolls to its section.
+- chore - Remove the old category card actions — Deletes the card action buttons and the mark inactive and reactivate handlers that nothing renders since the card became one link to Configurar.
+- chore - Remove the old category card panel — Deletes the options panel, the state buttons and the card action state and handlers that nothing renders since the card became one link to Configurar.
+- chore - Remove the tests of the old category card state layer — the delete flow, the action state and the panel ids, no longer rendered since the card became a link
+- chore - Remove the old category card state — Deletes the card panel, action state and delete hooks, models, constants and tests that nothing reads since the card became one link to Configurar.
+- chore - Combo screens redesign — the Combos list shows Extranjeros first, smaller section titles with the currency, a bigger price, an outlined Eliminar and a tonal Reactivar; the combo form asks público, nombre, precio and equipo in that order, with a − / + quantity selector, a small Quitar and the actions pinned at the bottom
+- chore - Damage report write path — damage reports are written only through their database functions
+- chore - Search path of elevated functions — every function with elevated rights searches the temporary schema last
+- chore - Dependency security updates — Nodemailer and Vitest move to versions without the known advisories
+- chore - Deposits report main region — every state of the deposits report renders its content in a main landmark
+- chore - Dispatch flow stories — Dispatch flow stories
+- chore - Equipment constants and calendar utilities — shared constants, month calendar utilities and media hooks of the equipment screens
+- chore - Equipment charts — damage by cause, spend per month, ranked machines and the switches that filter them
+- chore - Equipment data readers — shared readers of maintenance jobs, damage reports and machines with photos
+- chore - Equipment stories — stories, flow and backlog follow the approved equipment rules
+- chore - Extra boats logic — the boats of an extra are read with every unit of each category, and a view model keeps the selection of all categories, counts the unsaved changes and saves only the categories that changed
+- chore - Extra boats in one screen — Embarcaciones becomes one screen with a collapsible section per category, the total ("Aplica a X de Y embarcaciones"), one "Guardar embarcaciones", a count of unsaved changes and a "¿Salir sin guardar?" sheet; the per-category screen now redirects to it
+- chore - Remove the old boats screens — the category list and units screens of Embarcaciones, replaced by the single screen, are deleted with their tests
+- chore - Remove the old boats logic — the hooks, reader and helpers of the old units form are deleted with their tests
+- chore - Extra card layout keeps the name readable on narrow windows and wraps the action buttons
+- Extra form back button — the Cancelar button of the create and edit extra form now says Regresar, since it only goes back without saving
+- chore - Extra form redesign — the extra form gets a back link and a left-aligned title, a Precio group with US$ and ₡ inside the fields, two large choices for "Solo un cobro" or "Ocupa equipo" with a − / + quantity, the boats note or link, and the actions pinned at the bottom
+- chore - Extra list redesign — the extras list gets a subtitle, cards that open Editar when tapped with the price by the name, what the extra occupies and where it is offered with icons ("Sin embarcaciones · no se ofrece" when nowhere), Embarcaciones and Eliminar side by side, and a bottom sheet to confirm the removal
+- chore - Extra time search path — recording extra time searches the temporary schema last
+- chore - Idle session notice — the inactivity message is kept when a second request arrives after the session was removed
+- chore - Inventory buttons and back links — the two inventory actions sit side by side with icons and the count screens get a back link
+- chore - Large cards for unique units — cards are enlarged only in categories whose units are not interchangeable, whatever the filter shows
+- Back to home on the lists — the inventory and extras lists end with the same Volver al inicio button as the reports
+- chore - Maintenance units stay visible — US-OPE-17 says the unit stays on the board in gray with En mantenimiento (US-OPE-17 · AWS-133)
+- chore - Sign out on the mode screen — sign out stays reachable on the change mode screen while a work mode is active
+- chore - Month calendar and day panel — a month calendar and a day panel that is a sheet on a phone and a side panel on a computer
+- chore - Next.js security upgrade — next, eslint-config-next and @next/third-parties go from 16.4.3 to 16.4.6, which fixes the moderate advisories npm audit reports for 16.0.0 to 16.4.4
+- chore - Ten items per page in every list — the pending dispatch list, damage reports, maintenance history and the generic list pagination show 10 items per page instead of 50 or 20
+- chore - Phone menu labels — the labels of the phone menu no longer run into each other
+- chore - Profile on one phone screen — the profile fits one phone screen again
+- chore - Profile screen layout — the profile drops the card and the logo, lists the details in rows and keeps one main landmark on every profile route
+- chore - Reservation detail notices — the loading, error and not found notices of a reservation are readable again
+- chore - Reservation UI/UX polish — reservation validation focus, custom-combo conflict feedback, period-agenda pagination, and concise guide action
+- chore - Restore the extra boats removals — the old boats screens and logic that came back while merging the extras stack are removed again
+- chore - Retire the tests of the old damage screens — removes the unit and end to end tests of the damage screens that the next pull requests rebuild
+- chore - Back buttons and screen heading — a back button on the equipment screens, a shared screen heading and the hit count
+- chore - Stale end-to-end tests — reservation, inventory count and board end-to-end tests match how the screens behave today
+- chore - Stale reservation end-to-end tests — the edit and form tests follow the board at the home route, the not found screen streamed behind a loading state, the form that resets after saving and the guide only boats offered on tours
+- chore - Theme and reservation tests — the theme is tested from the account menu and a reservation form test no longer fails under load
+- chore - Manual include-all for production migrations — the manual run of the Supabase migrations workflow can apply migrations dated before the latest one in the cloud, off by default, and the CLI is pinned to the version the release was rehearsed with
+- chore - Tariff screens redesign — the Tarifas list gets a subtitle, filters with counts, lighter cards and a clear "Sin tarifa" mark; the tariff form gets a left-aligned title, a notice box, a status per type, currency and "por hora" inside the fields, and the actions pinned at the bottom
+- ACC-02.12.01: Profile photo storage — a private bucket, a protected avatar column and server re-encoding for the own profile photo, with its new story (US-ACC-12 · AWS-144)
+- ACC-02.12.02: Profile photo display — the photo shows on the profile and in the navigation menu, with the initials while there is none (US-ACC-12 · AWS-144)
+- ACC-02.12.03: Profile photo framing — the chosen photo is framed by hand inside a circle by dragging, with the arrow keys, the slider or two fingers (US-ACC-12 · AWS-144)
+- ACC-02.12.04: Profile photo editor — the worker takes or chooses, frames, saves and removes the own photo from the profile (US-ACC-12 · AWS-144)
+- ADM-02.12.21: Live category list — the category list refreshes itself when another worker creates, edits, inactivates or deletes a category, closing RNF-025 for that screen
+- ADM-02.13: Low fuel warning per category — Low fuel warning per category
+- ADM-03.16: Low fuel warning per unit — Low fuel warning per unit
+- ADM-04.20.01: Extra compatibility function — Administración replaces the units that can carry an extra in one atomic call (US-ADM-20)
+- ADM-04.20.02: Extra compatibility reads — the extra list carries how many units each extra applies to, and the categories and units of an extra can be read with their links (US-ADM-20)
+- ADM-04.20.03: Extra compatibility action — server action that saves the units of one category that can carry an extra and keeps its links in the other categories (US-ADM-20)
+- ADM-04.20.04: Extra compatibility categories screen — the Embarcaciones button on the extra card and the screen that lists the by-unit categories of an extra (US-ADM-20)
+- ADM-04.20.05.02: Extra compatibility units screen — the checklist screen where administration marks the units of one category that can carry an extra and saves them (US-ADM-20)
+- ADM-04.20.05.01: Extra compatibility units logic — selection rules, view model and save flow of the units checklist of an extra (US-ADM-20)
+- ADM-04.20.06: Extra compatibility E2E — end-to-end coverage of the Embarcaciones button, the categories screen and the units checklist of an extra (US-ADM-20)
+- ADM-04.21.01: Extra occupancy guard — the database refuses to change the equipment an extra occupies once a reservation uses it (US-ADM-21)
+- ADM-04.21.02: Extra occupancy data tests — unit tests for the occupancy validation, mapping, category check and lock services (US-ADM-21)
+- ADM-04.21.02: Extra occupancy data — the extra catalog reads, validates and saves the equipment an extra occupies and refuses changes once a reservation uses it (US-ADM-21)
+- ADM-04.21.03: Extra occupancy form — the extra form lets the administrator choose the inventory equipment an extra occupies, locked once a reservation uses it (US-ADM-21)
+- ADM-04.21.04: Extra occupancy card and E2E — the extra card shows the equipment it occupies and end-to-end coverage of the occupancy form (US-ADM-21)
+- ADM-05.22.01: Combo write RPCs — save, delete-or-deactivate and reactivate combo functions plus positive price checks (US-ADM-22 · US-ADM-23)
+- ADM-05.22.02: Combo list data — read combos with their equipment and prices by audience, and the removal and reactivation server actions (US-ADM-22 · US-ADM-23)
+- ADM-05.22.03: Combo list screen at /administration/combos with a section per audience, price in the audience currency and removal or deactivation of a combo (US-ADM-22 · US-ADM-23)
+- ADM-05.22.04: Combos entry in the Administración menu, removal action tests and end to end coverage of the combo list (US-ADM-22)
+- ADM-05.22.05: Combo form validation — name, audience, price in the audience currency, equipment rows and the form models and copy (US-ADM-22 · US-ADM-23)
+- ADM-05.22.06: Combo form save — the save action over save_combo, the combo and category reads for the form and their error messages (US-ADM-22 · US-ADM-23)
+- ADM-05.22.07: Combo form screen — create and edit a combo with its audience, equipment rows and price, and the Nuevo combo and Editar entries in the list (US-ADM-22 · US-ADM-23)
+- ADM-05.22.08: Combo safeguards — combos only use active reservable categories, a combo with scheduled guide-only reservations cannot be deactivated, and reactivation checks its equipment (US-ADM-22)
+- ADM-05.22.09: Combo form hook tests — the form view model and the submit flow with their test helpers (US-ADM-22)
+- ADM-05.22.10: Combo form view tests — the form screen, its entries and the new and edit links of the list (US-ADM-22)
+- ADM-05.22.11: Combo form E2E — create, validation, edit, sold combo and back (US-ADM-22, US-ADM-23)
+- ADM-05.24.01: Tariff save RPC — save_category_tariffs writes the rental and tour tariffs of a category in one call (US-ADM-24 · US-ADM-25)
+- ADM-05.24.02: Tariff list data — read every active category with its rental and tour tariffs and format their amounts (US-ADM-24 · US-ADM-25)
+- ADM-05.24.03: Tariff list screen, one card per active category with its rental and tour tariffs per hour (US-ADM-24)
+- Add the data and logic layer of the tariff edit form: validation, payload mapping and the save action (US-ADM-24, US-ADM-25).
+- ADM-05.24.05: Tariff edit form screen — Administration edits the rental and tour prices of a category from the tariff list (US-ADM-24, US-ADM-25)
+- ADM-05.24.06: Tariff form tests — the form view model, the save flow, the edit entry and the edit path (US-ADM-24)
+- ADM-05.24.07: Tariff end to end tests — the tariff list and the tariff form save, edit, validation, hint, back and not found cases (US-ADM-24, US-ADM-25)
+- OPE-01.01: Pending link on the board — Pending link on the board
+- OPE-01.02.01: Dispatch columns — Dispatch columns
+- OPE-01.02.02: Partial dispatch — Partial dispatch
+- OPE-01.02.03: Dispatch reads — Dispatch reads
+- OPE-01.02.04: Single screen dispatch sheet — Single screen dispatch sheet
+- OPE-01.03.01: Fuel gauge lines — Fuel gauge lines
+- OPE-01.03.02: Remove fuel presets — Remove fuel presets
+- OPE-02.09: Close by gauge and impacts — Close by gauge and impacts
+- OPE-02.09.02: Receive one unit function — a database function that receives a single unit of a dispatch group and keeps the rest of the group out on the water (US-OPE-09 · AWS-125)
+- OPE-02.09.03: Receive one unit from the board — the unit panel opens a receive sheet with the fuel gauge, the reading at the end, the impacts and whether everything is in order (US-OPE-09 · AWS-125)
+- OPE-03.12.01: Oil warning list — the maintenance screen lists the machines that reached or are about to reach their oil change, with a colored oil drop (US-OPE-12 · AWS-128)
+- OPE-03.13.01: Damage flow database — a trip that comes back damaged adds its hits, a report can be completed later and two photo angles are added (US-OPE-13 · AWS-129)
+- OPE-03.13.02: Damage report data — data access and rules of the damage report with causes and detail later (US-OPE-13 · AWS-129)
+- OPE-03.13.03: Damage report screen — the damage report form takes the cause and the hits and can be detailed later (US-OPE-13 · AWS-129)
+- OPE-03.13.04: Damage report tests and cleanup — covers the new damage report and removes the old form (US-OPE-13 · AWS-129)
+- OPE-03.14.04: Damage calendar data — data of the damage calendar and its filters (US-OPE-14 · AWS-130)
+- OPE-03.14.05: Damage calendar pieces — calendar tab, charts tab and pending strip of the damage screen (US-OPE-14 · AWS-130)
+- OPE-03.14.06: Damage calendar screen — the damage screen shows a calendar by cause and charts (US-OPE-14 · AWS-130)
+- OPE-03.14.07: Damage calendar tests — covers the damage calendar and removes the old lists (US-OPE-14 · AWS-130)
+- OPE-03.14.08: Damage E2E — end to end coverage of reporting and reading damage (US-OPE-14 · AWS-130)
+- OPE-03.15.03: Photo permissions — operations staff, not temporary guides, change and delete condition photos and every change is recorded (US-OPE-15 · AWS-131)
+- OPE-03.15.04: Photo management data and pieces — services and pieces that replace and delete condition photos (US-OPE-15 · AWS-131)
+- OPE-03.15.05: Photo management screen — six photo slots, a large view and deletion with confirmation (US-OPE-15 · AWS-131)
+- OPE-03.15.06: Photo management tests — covers replacing and deleting condition photos (US-OPE-15 · AWS-131)
+- OPE-03.16.02: Photo list — list of the machines that keep condition photos with their category photo and hits (US-OPE-16 · AWS-132)
+- OPE-03.17.04: Unit maintenance from the board — the edit panel puts a unit in maintenance or returns it to service, for every unit and not only those with a motor (US-OPE-17 · AWS-133)
+- OPE-03.18.01: Oil change interval — the worker writes how long the oil lasts and the database calculates the next oil change (US-OPE-18 · AWS-134)
+- OPE-03.19.04: Machine history data — reads the jobs and damage of a machine and pages the jobs ten at a time (US-OPE-19 · AWS-135)
+- OPE-03.19.05: Machine history screen — one screen with everything that happened to a machine (US-OPE-19 · AWS-135)
+- OPE-03.19.06: Maintenance calendar data — data of the maintenance calendar back to the first record (US-OPE-19 · AWS-135)
+- OPE-03.19.07: Maintenance calendar pieces — day agenda, attention strip and charts of the maintenance screen (US-OPE-19 · AWS-135)
+- OPE-03.19.08: Maintenance calendar screen — the maintenance screen shows a calendar with the summary of each day and charts (US-OPE-19 · AWS-135)
+- OPE-03.19.09: Maintenance calendar tests — covers the rules of the maintenance calendar and removes the old sections (US-OPE-19 · AWS-135)
+- OPE-03.19.10: Remove the history list — removes the flat history list that the calendar and the machine history replace (US-OPE-19 · AWS-135)
+- RES-01.03: Send a reservation to the dock — Send a reservation to the dock
+- RES-07.24.01: Mixed charge recording — one charge can record the agreed price in dollars and colones at once, one tariff row per currency (US-RES-24 · AWS-107)
+- RES-07.24.02: Mixed charge input — the charge action validates a second amount in the other currency and sends both parts in one call (US-RES-24 · AWS-107)
+- RES-07.24.03: Mixed charge receipt — the charge result keeps every recorded part and the receipt lists each amount with its currency (US-RES-24 · AWS-107)
+- RES-07.24.04: Mixed charge form state — the charge form can open and close a second amount in the other currency and sends it with the charge (US-RES-24 · AWS-107)
+- RES-07.24.05: Price in the charge summary — the agreed price is edited inside the charge summary instead of a separate field (US-RES-24 · AWS-107)
+- RES-07.24.06: Second currency field — a button adds the agreed amount in the other currency beside the first, and both parts are charged at once (US-RES-24 · AWS-107)
+- RES-07.24.07: Mixed charge E2E — end-to-end coverage and captures of the agreed price in one or two currencies (US-RES-24 · AWS-107)
+- RES-07.25: Charge in either currency — a charge is recorded in dollars or colones whatever the catalog proposes, and each currency adds up on its own (US-RES-25 · AWS-108)
+- RES-07.26.01: Money movements read model — the reservation detail loads each charge and refund with its amount, currency, concept, method, date and who recorded it (US-RES-26 · AWS-109)
+- RES-07.26.02: Money movements list — the reservation detail lists every charge and refund with amount, currency, concept, method, date and who recorded it, folded behind a button (US-RES-26 · AWS-109)
+- RES-07.26.03: Money movements screenshots — capture script for the folded, open and empty money movements list on phone and desktop (US-RES-26 · AWS-109)
+- RES-07.27: Payment method chips — the payment method choice renders as chips, with its E2E and database proof (US-RES-27 · AWS-110)
+- RES-07.27: Payment method options — the charge form offers cash, card, PayPal, SINPE or another method typed as text (US-RES-27 · AWS-110)
+- RES-07.28.01: Refund recording — Reservas records a refund to the client with amount, currency and reason, never above what was charged net in that currency (US-RES-28 · AWS-111)
+- RES-07.28.02: Refund read model — the refund path, the refundable net per currency and the refund services and copy (US-RES-28 · AWS-111)
+- RES-07.28.03: Refund validation — the refund amount and reason are validated like the database does, and every refusal maps to Spanish copy (US-RES-28 · AWS-111)
+- RES-07.28.04: Refund action and form state — the server action records the refund and the form state hooks drive the refund screen (US-RES-28 · AWS-111)
+- RES-07.28.05: Refund form values — the refund form keeps its values and errors and moves focus to the first error and to the receipt (US-RES-28 · AWS-111)
+- RES-07.28.06: Refund form submission — the refund form sends once, maps the answer and exposes one view model for the screen (US-RES-28 · AWS-111)
+- RES-07.28.07: Refund screen — Reservas opens the refund screen, sees what is available to refund in each currency and records the amount, currency and reason (US-RES-28 · AWS-111)
+- RES-07.28.08: Refund screen route — the refund form, receipt and nothing-to-refund state are reachable at /reservations/<id>/refund (US-RES-28 · AWS-111)
+- RES-07.28.09: Refund screen tests — the refund screen's access gate, currency switch, accessibility and locks are covered by tests (US-RES-28 · AWS-111)
+- RES-07.28.10: Refund button on the reservation detail — Registrar devolución appears beside Registrar cobro once something charged is left to refund (US-RES-28 · AWS-111)
+- RES-07.28.11: Refund E2E — Playwright covers the refund button, screen, rules and day net on mobile and desktop, with screenshots (US-RES-28 · AWS-111)
+- RES-07.29.01: Deposit recording — Reservas records whether the client left a security deposit, with the amount proposed from the equipment category and the currency received, and the deposit joins the pending list (US-RES-29 · AWS-112)
+- RES-07.29.03: Deposit validators — the deposit form checks the amount in either currency, proposes the equipment's deposit as the starting value, replaces it with the other currency's proposal on a switch, and builds the command it sends (US-RES-29 · AWS-112)
+- RES-07.29.04: Deposit mappers — the deposit screen reads the reservation and its proposal, maps a recorded deposit and its errors to Spanish messages, and carries the data access and form state merged in from RES-07.29.05 and RES-07.29.06 (US-RES-29 · AWS-112)
+- RES-07.29.07: Deposit form fields — the deposit form shows the decision of whether the client left a deposit, the currency it came in and the amount, with large tap targets and its Spanish copy (US-RES-29 · AWS-112)
+- RES-07.29.08: Deposit screen — Reservas sees the reservation summary and the deposit form on one screen, a confirmation once the deposit is recorded, and a clear message when the reservation cannot take a deposit (US-RES-29 · AWS-112)
+- RES-07.29.09: Deposit route — the deposit screen opens at /reservations/<id>/deposit for whoever is working in the Reservas area, loads the reservation on the server and explains when it cannot take a deposit (US-RES-29 · AWS-112)
+- RES-07.29.10: Deposit on the reservation detail — the detail shows whether the client left a deposit and how much, and offers the "Registrar depósito" button while it is still undecided (US-RES-29 · AWS-112)
+- RES-07.29.11: Deposit E2E and screenshots — end to end tests open the deposit from the detail with the category proposal, record an edited amount, a deposit in colones listed as pending and a reservation without deposit, refuse an invalid amount, and keep Operaciones out, on mobile and desktop, plus the PR screenshots of every deposit state (US-RES-29 · AWS-112)
+- RES-07.30.01: Deposit resolution — Reservas records how much of the security deposit goes back to the client after the trip, the company keeps the difference with the damage reason, and the kept amount enters the income report (US-RES-30 · AWS-113)
+- RES-07.30.02: Deposit resolution constants and models — the copy, limits, refusals and types the deposit resolution screen builds on, plus its /reservations/deposits/<depositId>/resolve path (US-RES-30 · AWS-113)
+- RES-07.30.03: Deposit resolution rules and mappers — validates the returned amount, the kept amount and the reason before a deposit is resolved, and maps the result and its errors (US-RES-30 · AWS-113)
+- RES-07.30.04: Deposit resolution data access — reads the deposit to resolve, records the resolution through the database function and exposes the resolve deposit action (US-RES-30 · AWS-113)
+- RES-07.30.05: Deposit resolution form state — the values, errors, focus and submission hooks and the view model that drive the deposit resolution form (US-RES-30 · AWS-113)
+- RES-07.30.06: Deposit resolution fields — the choice between returning all or part of the deposit, the returned amount and the damage reason fields with their styles (US-RES-30 · AWS-113)
+- RES-07.30.07: Deposit resolution screen and route — the /reservations/deposits/<depositId>/resolve screen where Reservas resolves a deposit, with its summary, form, success and unavailable states (US-RES-30 · AWS-113)
+- RES-07.30.08: Resolve link on pending deposits — each row of the pending deposits list links to the screen where Reservas resolves that deposit (US-RES-30 · AWS-113)
+- RES-07.30.09: Deposit resolution E2E and screenshots — end to end coverage of resolving a deposit in full, in part, with an invalid amount and for a trip that is not closed yet, on desktop and mobile (US-RES-30 · AWS-113)
+- RES-07.31.01: Extra time database — the extra time of each group is counted against its real arrival and added for the reservation, and Reservas records it as an extra time charge apart from the tariff or as a courtesy (US-RES-31 · AWS-114)
+- RES-07.31.02: Extra time constants and models — copy, outcomes, query names and domain models of the extra time screen, with the payment method choices and charge limits moved to shared money constants (US-RES-31 · AWS-114)
+- RES-07.31.03: Extra time rules — input guard, validation, group source, reservation total and unavailable reason of the extra time decision (US-RES-31 · AWS-114)
+- RES-07.31.04: Extra time reads — reads the reservation, its extra time groups and decision, and builds the command and maps the result and database refusals of the decision (US-RES-31 · AWS-114)
+- RES-07.31.05: Extra time action — records the extra time decision through the database function from a server action, with offline and lost-answer handling in the browser (US-RES-31 · AWS-114)
+- RES-07.31.06: Extra time state — form values, validation on submit, submission lock, recorded decision and error focus of the extra time screen (US-RES-31 · AWS-114)
+- RES-07.31.07: Extra time fields — decision cards, and for a charge the currency, agreed amount and payment method fields with their errors and actions (US-RES-31 · AWS-114)
+- RES-07.31.08: Extra time screen — /reservations/<id>/extra-time lists the extra minutes of each group against its real arrival with the reservation total, records the decision and shows who recorded it, or explains why there is nothing to decide (US-RES-31 · AWS-114)
+- RES-07.31.09: Extra time in the reservation detail — the charge section shows the extra time to decide with a link to charge it, or the decision already made (US-RES-31 · AWS-114)
+- RES-07.31.10: Extra time E2E — charge from the detail, courtesy of an extension, postponed departure and a group still out, on desktop and mobile, with screenshots (US-RES-31 · AWS-114)
+- TAB-01.01.01: Unit status filter data — database counts and return to service for units out of service, plus the shared status filter control (US-TAB-01 · AWS-41)
+- TAB-01.01.02: Board status filter — the board filters its categories by unit status and the cards drop the bottom bar (US-TAB-01 · AWS-41)
+- TAB-01.01.10: Equipment section — an equipment section gathers damage, photos and maintenance with two charts (US-TAB-01 · AWS-41)
+- TAB-01.01.11: Equipment button on the board — an Equipment button on the board opens the equipment section (US-TAB-01 · AWS-41)
+- TAB-01.02: Unit board with edit mode — Unit board with edit mode
+- TAB-01.02.02: Unit card states — occupied and overdue cards with their return time, maintenance cards in gray, twelve-hour times and a dispatch bar pinned to the bottom (US-TAB-02 · AWS-42)
+- TAB-01.02.03: Unit status data — category reads bring the status filter, the oil warning and the jobs or damage report of the units out of service (US-TAB-02 · AWS-42)
+- TAB-01.02.04: Unit status panel — panel for a unit in maintenance or damaged with its jobs or damage report and its next actions (US-TAB-02 · AWS-42)
+- TAB-01.02.05: Category filter and oil drop — each category filters units by status, opens the status panel, shows the oil drop and no longer draws a mark on unselected units (US-TAB-02 · AWS-42)
+- TAB-01.02.06: Unit panels and card sizes — each unit panel leads to its equipment screens, a return records the cause and few cards grow on a computer (US-TAB-01 · AWS-41)
+- TAB-01.02.07: Board status filter E2E — end to end coverage and captures of the board status filter (US-TAB-01 · AWS-41)
+- TAB-05.10.01: Price lookup data — read-only reads of the active tariffs, extras and combos for the operations area (US-TAB-10)
+- TAB-05.10.02: Price lookup rules — the tariffs, extras and combos arranged per category and per audience with each currency apart, never added (US-TAB-10)
+- TAB-05.10.03: Price lookup screen — read-only prices of tariffs, extras and combos at /operations/price-lookup for operations (US-TAB-10)
+- TAB-05.10.04: Price lookup end to end — Playwright coverage and captures of the operations price lookup (US-TAB-10)
+- TAB-06.12.02: Board layout on the board — the board shows its categories in the order and with the cards per row saved on the device, and publishes them for the panel (US-TAB-12)
+- TAB-06.12.03: Board layout panel — the side panel lets the worker choose two or three cards per row and drag the categories into order with a finger, a mouse or the arrow keys (US-TAB-12)
+- TAB-06.12.04: Board layout panel tests — the columns choice, the keyboard and pointer reordering, and the saved order that ignores removed categories and keeps new ones at the end (US-TAB-12)
+- TAB-06.12.05: Board layout end to end — choosing the cards per row, dragging a category with the mouse or a finger and the saved order after reloading, with mobile and desktop captures (US-TAB-12)
+- TAB-06.12.06: Drag cards on the board — hold a card on the board and drag it to reorder the categories, with a finger (long press) or the mouse, without opening the menu (US-TAB-12 · AWS-52)
+- TAB-06.12.01: Board layout rules — the two-or-three column choice, the saved-order merge, the drag target and the device storage behind the board layout (US-TAB-12)
+- chore - Unique migration versions — the mixed charge migration moves to 20261203000150 because it shared 20261203000100 with the dispatch radio channel one, and a test now fails on any repeated version
+- RES-05.15: fix - Combo reservation counted twice in availability — a predefined combo reservation commits its equipment once instead of twice (US-RES-15)
+
+# 1.0.0
+
+## Feature
+
+- chore - US-ACC-05 recovery PIN wording — the personal email criterion names the recovery PIN, as RNF-004 and US-ACC-06 do
+- chore - Catalog, inventory and price reads require an active worker — defense in depth after the #45 finding (CWE-863)
+- chore - Align the login tests with the shared form error banner and the first sign-in result after merging ACC-02 and ACC-03
+- chore - Board card size — shorter cards on the equipment board so two rows fit on screen without scrolling
+- chore - Boundary test timeout — the tests that scan every source file get a 30 s limit so they stop failing when the machine is loaded
+- Connect Reservations and Operations calendars to live reservation data and assigned guides.
+- chore - Category copy clarity — clearer inventory title, rental duration field and alert type explanations in the category administration screens
+- chore - Changelog fragments — each pull request writes its changelog line in its own file under changelog/unreleased/, CI checks it, and npm run changelog moves the lines into CHANGELOG.md when a release is cut
+- chore - Checkout without persisted credentials — no workflow keeps the job token on the runner after checkout, since none of them pushes
+- chore - CI on every pull request — CI runs on every pull request, stacked ones included, and a new push cancels the run it replaces
+- chore - Classify the damage report and dispatch routes — Adds /operations/damage-report and /operations/dispatch to the system routes so the page route classification test and the session bar presence checks cover them.
+- chore - Classify the unit readings and unit photos routes — the two screens that take a unit in the URL are listed as excluded so the route classification test passes again
+- chore - Common password check — first sign-in, profile and PIN recovery refuse a password from the common list on the server (ASVS 6.2.4)
+- chore - Common password list — the 3000 most common passwords shaped like the password rules, and a server-side lookup that ignores letter case (ASVS 6.2.4)
+- OPE-04.23: Count by category — the count lists the categories with their progress, confirms a whole category with one tap and keeps the progress until it is registered (US-OPE-23 · AWS-139)
+- OPE-04.24: Count history detail — the list says how many categories and units each count covered and the detail shows everything that was counted, with the differences highlighted (US-OPE-24 · AWS-140)
+- chore - Drop current_session_is_live — the app reads current_session_state, so the older liveness function is removed and its tests move to the function in use
+- chore - E2E auth and database isolation — make local Supabase E2E sessions and SQL fixtures target the configured local stack
+- chore - E2E no-request checks count only posts to the app, not the session activity report Supabase receives directly
+- chore - Logout clock pause — the sign-out confirmation test pauses the clock one second after the page time, so a slow first load no longer makes it fail
+- chore - E2E second device fixture — the profile password change and PIN recovery specs open their second device with the project's own browser options, like the newer specs
+- chore - Extras migration version — the extras unique-name migration moves to 20261105000250 so it no longer shares a version with the custom combo guide assignment migration
+- chore - Fix two failing pgTAP fixtures — Makes the jet ski category of the operations money test non-interchangeable and the split equipment test use a tour reservation for its guide, so the whole database suite passes again.
+- chore - Fix toast width and position — the shared toast's max-width collided with this project's `--spacing-xs` token and collapsed to 4px; it now sizes correctly and shows centered below the header on both mobile and desktop instead of pinned to the desktop corner
+- chore - Font definitions file — the three self-hosted fonts move out of the root layout into app/fonts/AppFonts.ts
+- chore - Form error banner and password toggle — the error banner stays hidden for a blank message, and the show-password button grows to 48 px
+- chore - GitHub Actions on Node 24 — checkout and setup-node move from v4 to v7, which run on Node 24 instead of the deprecated Node 20
+- chore - Side menu — the Menu panel with the person, theme and log out for every work mode, and a left sidebar on wide screens
+- chore - Reservation migrations run in dependency order — Renames seven October reservation migrations so a database reset applies them after the tables and functions they use.
+- chore - Move category catalog to features — the category catalog moves from app/components/category-catalog to app/features/administration/category-catalog with no behaviour change
+- chore - Name shared pieces by concept — a piece several stories use is named after its concept, found by listing the sibling stories first
+- chore - Next.js 16.4 security upgrade — Next.js and its ESLint config move from 16.3.8 to 16.4.3 to close GHSA-2464-fhr4-w9xw, GHSA-673q-mjm6-r5xr and GHSA-p3m5-59mp-jv5r
+- chore - Next.js security upgrade — Next.js 16.3.8 clears every known critical and high advisory, and a dependency audit runs whenever dependencies change and every week
+- chore - Profile identity card — Mi perfil shows the initials, name, username, role, areas and marks of the person
+- chore - Reassign Tato's stories — Moves the 19 stories of the dropped team member to Leno in the product backlog so Jira owns them under the right assignee.
+- chore - Remove the course session — the unused inactivity timer from the course base (15 or 30 minutes all day, with a warning counted on the phone) is removed, since US-ACC-09 and US-ACC-10 own session expiry
+- chore - Remove deletion guard — deleting a migration or a file another author added no longer needs the repository owner's approval
+- chore - Reports navigation — the reports screen links the movement, equipment hours and maintenance cost reports next to reservations by worker, so none is reachable only by URL
+- chore - Reservation calendar and form polish — reservation selections scroll consistently, model validation and successful form reset are improved, and reservation cards show times without duplicate dates
+- chore - Reservation form polish — improve reservation form validation, extras, guides and reservation details
+- chore - Reservation submission errors — show actionable errors, block unavailable equipment quantities, align administrator access, focus invalid fields, and remove redundant equipment guidance
+- chore - Restore develop — brings back the work the merges of #17 and #146 removed and keeps what landed after them
+- chore - Security headers — every response sends clickjacking, MIME sniffing, referrer, HSTS, opener and permissions headers, and no X-Powered-By
+- chore - Server error reporting — unexpected server errors are reported from one place as structured logs without credentials or personal data, from the sign-in action and from instrumentation.ts
+- chore - Sign-in error reporting — an unexpected sign-in failure and any error the Next.js server does not handle are reported through the server error reporter, while the worker still sees the same message
+- chore - Squash merge guard — npm run merge:after-squash clears the squash false conflict only after proving it is false, and stops otherwise
+- chore - Unique migration versions — three migrations on develop shared a version with another file, which makes supabase db reset fail; they now have free versions in the same order
+- chore - VS Code TypeScript setting name — the workspace settings also carry js/ts.tsdk.path, so choosing the TypeScript version in current VS Code no longer edits the committed file
+- chore - VS Code workspace TypeScript — VS Code and Cursor offer the project TypeScript 5.9 instead of their bundled 6.x, so the editor shows the same errors as CI
+- chore - Worker guard pgTAP after merging — expect the first sign-in flag guard's message and pick a work mode for multi-area accounts, as ACC-11 requires
+- chore - Worker self-update guard — a worker can only change their own personal email and last work area, and a non-administration account creates external guides only with a forced password change and its own signature
+- ACC-01.01.03: Login screen — the login screen at /access/login with username and password, a password visibility toggle and each error in red next to its field (US-ACC-01 · AWS-30)
+- ACC-01.01.04: Login focus and E2E — after a failed submit the first field in error takes the focus, and a Playwright spec with mobile and desktop captures covers the login screen (US-ACC-01 · AWS-30)
+- ACC-01.01.05: Session proxy — a worker without a session who opens any screen outside /access is sent to the login, and the session cookie is refreshed on every request (US-ACC-01 · AWS-30)
+- ACC-01.02.01: Sign-in lockout data — failed sign-ins are counted per account, the tenth in a row blocks it with its reason, and Supabase refuses a session to a blocked account (US-ACC-02 · AWS-31)
+- ACC-01.02.02: Sign-in error messages — the copy for each sign-in rejection and the mapping of the Supabase token hook rejection to the blocked-by-attempts or blocked-by-administration message (US-ACC-02 · AWS-31)
+- ACC-01.02.03: Sign-in attempt recording — every failed sign-in is counted on the server with the same call for any username, and a successful one ends the streak (US-ACC-02 · AWS-31)
+- ACC-01.02.04: Login account and session messages — the login screen shows why a blocked account cannot enter and the inactivity notice from ?reason=inactive (US-ACC-02 · AWS-31)
+- ACC-01.02.05: Login errors E2E — end to end tests and mobile and desktop captures of every sign-in error and notice on the login screen (US-ACC-02 · AWS-31)
+- ACC-01.03.01: First sign-in data — the session token says whether the worker must change the temporary password, only the server can clear it, and Supabase rejects passwords shorter than 8 characters or missing an uppercase letter, a lowercase letter, a number or a symbol (US-ACC-03 · AWS-32)
+- ACC-01.03.02: Password rules — the password rules and the checklist that shows them before typing and ticks each one as the password meets it (US-ACC-03 · AWS-32)
+- ACC-01.03.03: First password change validation — the first sign-in form checks the temporary password, the new one against the rules, that it differs from the temporary one and that the repetition matches (US-ACC-03 · AWS-32)
+- ACC-01.03.04: Password rules checklist — a checklist that shows the password rules before anything is typed and marks each one as the password meets it, reusable wherever a new password is chosen (US-ACC-03 · AWS-32)
+- ACC-01.03.05: Password rules announcement — screen readers hear how many password rules are met, once the worker stops typing (US-ACC-03 · AWS-32)
+- ACC-01.03.06: Temporary password check — the server confirms the temporary password with Supabase on a throwaway session and counts a wrong one as a failed attempt (US-ACC-03 · AWS-32)
+- ACC-01.03.07: First password change service — the server saves the new password, clears the first sign-in flag and refreshes the session, failing closed if any step fails (US-ACC-03 · AWS-32)
+- ACC-01.03.08: First sign-in form logic — the first sign-in form sends its three passwords to a server action that works with or without JavaScript, and shows each error next to its field (US-ACC-03 · AWS-32)
+- ACC-01.03.09: First sign-in view model — the first sign-in form keeps its three passwords, ticks the rules while the new one is typed, focuses the first field with an error and checks the form before sending it (US-ACC-03 · AWS-32)
+- ACC-01.03.11: First sign-in screen — the first sign-in screen at /access/first-sign-in asks for the temporary password and the new one twice, shows the password rules before typing and each error next to its field (US-ACC-03 · AWS-32)
+- ACC-01.03.10: Shared form controls — form fields accept extra descriptions and autocomplete hints, and the form error banner and submit button are shared by every sign-in screen, the login included (US-ACC-03 · AWS-32)
+- ACC-01.03.12: First sign-in gate — a worker who still has the temporary password is sent to /access/first-sign-in from any screen until the change is done (US-ACC-03 · AWS-32)
+- ACC-01.03.13: First sign-in E2E — end to end tests and mobile and desktop captures of the first sign-in: a pending account is held on the screen, sees the rules before typing and reaches home after a valid change (US-ACC-03 · AWS-32)
+- ACC-01.04.01: Current password check — the current password is verified with one counted failed attempt per wrong guess, plus the update, global sign-out and block lookup it needs (US-ACC-04 · AWS-33)
+- ACC-01.04.02: Revoked sessions lose data access — row level security also requires the session of the token to still exist, so a password change or a sign-out cuts data access at once (US-ACC-04 · AWS-33)
+- ACC-01.04.03: Own password change service — a signed-in worker changes their own password after confirming the current one; a lock closes every session (US-ACC-04 · AWS-33)
+- ACC-01.04.04: Shared password change form — the password change form takes its copy, its server action and its heading from the screen that renders it, so first sign-in and the profile share one form (US-ACC-04 · AWS-33)
+- ACC-01.04.05: Profile password action — the server action behind /profile/password: success goes to the profile with a notice, a lock goes to the login with its notice (US-ACC-04 · AWS-33)
+- ACC-01.04.06: Shared screen bases — a success notice, a screen header with the page title and two icons for the profile screens (US-ACC-04 · AWS-33)
+- ACC-01.04.07: Profile screens — /profile lists "Cambiar contraseña" and shows the success notice; /profile/password changes the password with the rules visible before typing (US-ACC-04 · AWS-33)
+- ACC-01.04.08: Password manager hints — the profile password form carries the username for password managers, and /.well-known/change-password leads to it (US-ACC-04 · AWS-33)
+- ACC-01.04.09: Profile password E2E — end to end tests and captures for changing the password from the profile (US-ACC-04 · AWS-33)
+- ACC-01.04.10: Profile password change E2E — end to end tests for a full change from the profile and for the lock after ten failed attempts (US-ACC-04 · AWS-33)
+- ACC-01.05.01: Personal email rules — how a personal email is normalised and validated, in the app and in the database (US-ACC-05 · AWS-34)
+- ACC-01.05.02: Personal email constraint — the database refuses a personal email that is not lowercase, trimmed, at most 254 characters with a local part of 64, and a valid address (US-ACC-05 · AWS-34)
+- ACC-01.05.03: Shared re-authentication — the current password check, the blocked notice and the server action fallback leave the password change so the personal email can reuse them (US-ACC-05 · AWS-34)
+- ACC-01.05.04: Own personal email data access — read the signed-in worker's personal email and write only that column of their own row (US-ACC-05 · AWS-34)
+- ACC-01.05.05: Own personal email change — a signed-in worker saves or removes their personal email after confirming the current password; administration cannot remove it (US-ACC-05 · AWS-34)
+- ACC-01.05.06: Shared form pieces — email-friendly input attributes, named submit buttons, a shared password field and back link for the profile forms (US-ACC-05 · AWS-34)
+- ACC-01.05.07: Personal email form copy and errors — the Spanish copy of the /profile/email screen and how its input and errors are read and placed (US-ACC-05 · AWS-34)
+- ACC-01.05.08: Personal email submit action — saves or removes the personal email from /profile/email and returns to Mi perfil with a notice (US-ACC-05 · AWS-34)
+- ACC-01.05.09: Personal email form hooks — the state, values, submit guard and focus behind the /profile/email form (US-ACC-05 · AWS-34)
+- ACC-01.05.10: Personal email submit guard — knows which button was pressed, blocks an invalid save or a second submit, and lets a remove through without an email (US-ACC-05 · AWS-34)
+- ACC-01.05.11: Personal email form view model — the focus on the first invalid field and the view model of /profile/email (US-ACC-05 · AWS-34)
+- ACC-01.05.12: Personal email screen — /profile/email lets a worker save or remove the personal email after confirming the current password (US-ACC-05 · AWS-34)
+- ACC-01.05.13: Personal email route — the /profile/email page, its form view and server entry, reachable only with a session (US-ACC-05 · AWS-34)
+- ACC-01.05.14: Profile entries — Mi perfil lists Contraseña and Correo personal, and says whether the email is registered without showing it (US-ACC-05 · AWS-34)
+- ACC-01.05.15: Personal email E2E — browser tests and screenshots for saving, removing and the errors of the personal email (US-ACC-05 · AWS-34)
+- ACC-01.06.01: Password reset PIN rules — the database keeps the recovery PIN limits (10-minute life, 5 wrong tries, 60-second cooldown, 5 PINs an hour per account, 10 requests an hour per network), logs every recovery request per network in its own table, and keeps the columns that track tries and failed deliveries (US-ACC-06 · AWS-35)
+- ACC-01.06.02: Password reset PIN issue — the database issues a recovery PIN only for an active account with a personal email, within the cooldown, hourly and network limits, keeps it hashed with bcrypt, voids the previous one and answers the same way for every account it refuses (US-ACC-06 · AWS-35)
+- ACC-01.06.03: Password reset PIN check — the database checks a recovery PIN in one locked step, spends it on success, counts a wrong try and spends it after five, and refuses blocked or retired accounts with the same answer as a wrong PIN (US-ACC-06 · AWS-35)
+- ACC-01.06.04: Undelivered PIN record — the database records when a recovery PIN mail could not be sent and spends that PIN, so the worker can ask for a new one at once (US-ACC-06 · AWS-35)
+- ACC-01.06.05: Password reset PIN retention — the database deletes recovery PINs and the per-network request log 24 hours after they were created, every hour (US-ACC-06 · AWS-35)
+- ACC-01.06.06: Recovery completion — after a recovery the database ends every session of the worker, spends any PIN still live, sets the failed sign-in count back to zero and clears the pending password change, without unblocking anyone (US-ACC-06 · AWS-35)
+- ACC-01.06.07: Shared password confirmation rule — the check that the repeated password is present and equal to the new one becomes its own rule, used by the password change and ready for the recovery screen, with no change in behaviour (US-ACC-06 · AWS-35)
+- ACC-01.06.09: Recovery input rules — the recovery routes, the PIN shape, the recovery error codes and the checks of what the worker types on both recovery screens (US-ACC-06 · AWS-35)
+- ACC-01.06.08: Shared username rule — the username check of the login (required, length) becomes one rule the recovery screen reuses, with no change in behaviour (US-ACC-06 · AWS-35)
+- ACC-01.06.10: Mail configuration — the server reads its SMTP settings only from environment variables, refuses to start a mail without them, requires TLS and credentials outside the local machine and accepts exactly one plain sender address (US-ACC-06 · AWS-35)
+- ACC-01.06.11: Mail transport — the server sends a plain-text mail through SMTP to exactly one plain address, with timeouts, and reports a failure only by its code (US-ACC-06 · AWS-35)
+- ACC-01.06.12: Reset PIN mail — the plain-text mail in Spanish that carries the recovery PIN, its life in minutes and the warning not to share it, with no link, no username and the PIN kept out of the subject (US-ACC-06 · AWS-35)
+- ACC-01.06.13: Password changed mail — the plain-text notice in Spanish that tells the worker their password was changed with a recovery PIN and to warn administration if it was not them (US-ACC-06 · AWS-35)
+- ACC-01.06.14: Client address — the server reads the caller's address only from Vercel's own headers when it runs on Vercel, and normalizes it (port, brackets, zone, IPv4-mapped, IPv6 /64), so a forged header cannot pick its own limit (US-ACC-06 · AWS-35)
+- ACC-01.06.15: Client network key — the server turns the caller's normalized address into an HMAC-SHA256 key with a server secret for the per-network recovery limit, failing closed without the secret and never storing the address (US-ACC-06 · AWS-35)
+- ACC-01.06.16: Recovery request service — asking for a PIN validates the username, issues the PIN under the database limits and mails it after the answer, which is the same for every account (US-ACC-06 · AWS-35)
+- ACC-01.06.17: Worker password write — the server can set a worker's password through the Supabase admin API, mapping its errors to the password-change codes; used by recovery and later by the administration temporary password (US-ACC-06 · AWS-35)
+- ACC-01.06.18: Recovery reset service — resetting the password checks every field first, spends the PIN, saves the new password, ends every session and mails the notice that the password changed (US-ACC-06 · AWS-35)
+- ACC-01.06.19: Shared new password group — the new password field with its live rules checklist moves from the password change form to the shared components, unchanged, so the recovery screen can reuse it (US-ACC-06 · AWS-35)
+- ACC-01.06.20: Shared notice URL cleaner — the piece that removes a one-time notice from the address bar moves from the profile hub to the shared components and takes the path to keep, unchanged for the profile (US-ACC-06 · AWS-35)
+- ACC-01.06.25: Recovery request form state — the values, double-submit guard, focus and view model of the form that asks for a PIN, checking the username before it is sent (US-ACC-06 · AWS-35)
+- ACC-01.06.21: Shared username copy — the username error messages of the login move to the shared access copy so the recovery screen shows the very same words, with no visible change (US-ACC-06 · AWS-35)
+- ACC-01.06.22: Recovery request action — the server action behind asking for a PIN: it reads the username and the network key, asks the service and sends the worker to the PIN step with the same answer for every account, failing closed without the network secret (US-ACC-06 · AWS-35)
+- ACC-01.06.23: Shared form helpers — the focus-request check and the submit counter, copied in the password change and personal email forms, become one shared helper each, with no change in behaviour (US-ACC-06 · AWS-35)
+- ACC-01.06.24: Recovery request copy and errors — the Spanish texts of the screen that asks for a PIN and the mapping of each error to its field or the form banner, addressed as usted (US-ACC-06 · AWS-35)
+- ACC-01.06.26: Recovery reset action — the server action behind saving the new password with the PIN: it reads the four fields, asks the reset service, signs the browser out and sends the worker to the sign-in screen with a one-time notice (US-ACC-06 · AWS-35)
+- ACC-01.06.27: Recovery reset copy and errors — the Spanish texts of the screen where the worker types the PIN and the new password, and the mapping of each error to its field or the form banner, addressed as usted (US-ACC-06 · AWS-35)
+- ACC-01.06.28: Recovery reset form values — the values of the form where the worker types the username, the PIN and the new password twice, with every field checked before it is sent and the PIN cleared after a refused PIN (US-ACC-06 · AWS-35)
+- ACC-01.06.29: Recovery reset view model — the focus and the view model of the form with the PIN and the new password: first field with an error in screen order, and the live password rules from the first paint (US-ACC-06 · AWS-35)
+- ACC-01.06.30: Recovery screen pieces — the headings, the username and PIN fields, the notes and the links of the two recovery screens, built from the shared bases with the access screen style (US-ACC-06 · AWS-35)
+- ACC-01.06.33: Recovery routes — the two recovery screens at /access/recovery and /access/recovery/reset: ask for a PIN by username, then type the PIN and the new password twice with the rules visible before typing (US-ACC-06 · AWS-35)
+- ACC-01.06.31: Recovery username prefill — the PIN screen takes the username handed over in its address only when it passes the shared username rule, normalized; anything else leaves the field empty (US-ACC-06 · AWS-35)
+- ACC-01.06.32: Recovery reset sections — the fields block (username, PIN, new password with its live rules, repetition) and the submit block (banner right above the button) of the PIN screen (US-ACC-06 · AWS-35)
+- ACC-01.06.34: Login recovery entry — the sign-in screen gets the "¿Olvidó su contraseña?" link to the recovery and shows "Su contraseña se cambió. Ingrese con la nueva." once after a recovery (US-ACC-06 · AWS-35)
+- ACC-01.06.35: Recovery E2E support and same answer — the browser tests read the PIN from the local inbox and prove that an unknown, a blocked, a retired and a no-email account see exactly the same recovery screens and receive no mail (US-ACC-06 · AWS-35)
+- ACC-01.06.36: Recovery E2E PIN errors and captures — the browser tests prove a wrong, an exhausted, a reused and an older PIN are all refused with the same message, the rules show before typing, and they take the PR captures of the recovery screens (US-ACC-06 · AWS-35)
+- ACC-01.06.37: Recovery E2E reset — the browser tests walk the whole recovery and prove the new password works, the old one and every old session stop working, the failed count goes back to zero, the notice mail arrives, it works without JavaScript and two uses of one PIN let only one through (US-ACC-06 · AWS-35)
+- ACC-01.06.38: Password reset grants — a correct PIN is exchanged for a single-use pass that expires in ten minutes, so the new password can go on its own screen (US-ACC-06 · AWS-35)
+- ACC-01.06.39: Reset pass services — the server checks the PIN, hands over the reset pass in a cookie only the server reads, and saves the new password with it (US-ACC-06 · AWS-35)
+- ACC-01.06.40: New password logic — the action, form state and page guard of the new password step, which saves the password with the reset pass from the cookie (US-ACC-06 · AWS-35)
+- ACC-01.06.41: New password screen — the new password and its confirmation on their own short screen at /access/recovery/password, with a link to ask for another PIN (US-ACC-06 · AWS-35)
+- ACC-01.06.42: PIN step — the reset screen now only checks the username and the PIN, keeps the reset pass and moves on to the new password screen; the one-screen reset is removed (US-ACC-06 · AWS-35)
+- ACC-01.06.43: Remove the one-screen reset — the service, validation and input that took the PIN and the new password together are gone now that each has its own screen (US-ACC-06 · AWS-35)
+- ACC-01.06.44: PIN boxes — the PIN shows as six boxes, and a separate box tells what to do when it does not arrive: check spam, check the username, ask for another PIN or ask administration (US-ACC-06 · AWS-35)
+- ACC-01.06.45: Two-screen recovery E2E — Playwright drives the PIN screen and the new password screen, the reset pass rules and the no-JavaScript path, with mobile and desktop captures (US-ACC-06 · AWS-35)
+- feat - ACC-01.06.46 PIN screen help — "¿No ha recibido el PIN?" opens its help on tap, "Pedir otro PIN" stays visible and the send confirmation is a short grey line under the title
+- feat - ACC-01.06.47 New password screen cleanup — no "El PIN es correcto" line and no standing "Pedir otro PIN" link; the link only shows with the expired-time error
+- feat - ACC-01.06.48 Username out of the URL — the PIN screen gets the username from a short-lived httpOnly cookie instead of ?username= (CWE-598)
+- ACC-01.07.01: Recovery required rule — the database rule that says the administration account must recover its password after ten failed sign-ins (US-ACC-07 · AWS-36)
+- ACC-01.07.02: Recovery required sign-in message — the sign-in maps the recovery-required refusal to its own message and never counts it as a failed attempt (US-ACC-07 · AWS-36)
+- ACC-01.07.03: Recovery required re-authentication message — the current-password check in Mi perfil shows the recovery-required refusal as a form message without signing the worker out (US-ACC-07 · AWS-36)
+- ACC-01.07.04: Keep the seeded admin out of wrong-password specs — the browser tests that type a wrong password use a throwaway worker, so they never wear the shared administration counter (US-ACC-07 · AWS-36)
+- ACC-01.07.05: Refuse password sign-in until recovery — the access-token hook refuses a password sign-in of the administration account after ten failures until the PIN recovery resets the counter (US-ACC-07 · AWS-36)
+- ACC-01.07.06: Prove administration recovery in the database — a database test walks the administration account from ten failures through the PIN to the reset counter and the lifted gate (US-ACC-07 · AWS-36)
+- ACC-01.07.07: Offer recovery on the login — the login shows a link to the PIN recovery right under the recovery-required message (US-ACC-07 · AWS-36)
+- ACC-01.07.08: Admin recovery end to end — a serial browser project walks the seeded administration account through the PIN recovery and restores it afterwards (US-ACC-07 · AWS-36)
+- ACC-01.07.09: Admin past ten attempts end to end — a browser test proves that after ten failures the administration account is refused with the right password and offered the recovery, while wrong passwords stay generic (US-ACC-07 · AWS-36)
+- ACC-01.07.10: Recovery lifts the admin gate end to end — a browser test proves the PIN recovery is the way out after ten failures: it resets the counter to zero and the administration account signs in again (US-ACC-07 · AWS-36)
+- ACC-01.07.11: Admin recovery captures — the PR captures of the login refusing the administration account past ten attempts and offering the recovery, mobile and desktop (US-ACC-07 · AWS-36)
+- ACC-01.08.01: Live session proxy — the proxy sends a request whose session was already signed out to the login, using the session check of the revoked-sessions PR (US-ACC-08 · AWS-37)
+- ACC-01.08.02: Signed-out notice on the login — the login shows a one-time notice that the session was closed on this device (US-ACC-08 · AWS-37)
+- ACC-01.08.03: Sign out this device — a service signs the worker out of this device only and, without signal, removes the session cookies itself so the phone is always free (US-ACC-08 · AWS-37)
+- ACC-01.08.04: Embedded access shell — the access card can sit under a header without adding a second full-screen height; the default render is unchanged (US-ACC-08 · AWS-37)
+- ACC-01.08.05: Signed-in screen frame and home move — every signed-in screen, home included, renders inside one full-height frame from a shared (system) layout (US-ACC-08 · AWS-37)
+- ACC-01.08.06: Logout button — the Cerrar sesión button with its confirm, pending and error states, ready to be placed in the session bar (US-ACC-08 · AWS-37)
+- ACC-01.08.07: Logout flow — the two-tap sign-out flow: the first tap asks, the second signs this device out once and returns to the login, or shows the failure and allows a retry (US-ACC-08 · AWS-37)
+- ACC-01.08.08: Session bar on every signed-in screen — a slim bar at the top of every signed-in screen carries the Cerrar sesión button; pre-login screens never show it (US-ACC-08 · AWS-37)
+- ACC-01.08.09: Sign-out flow end to end — a browser test signs a worker out with two taps and lands on the login with the notice and an empty form (US-ACC-08 · AWS-37)
+- ACC-01.08.10: Sign-out on every signed-in screen end to end — a browser test proves the sign-out is on every signed-in screen and on none of the pre-login screens (US-ACC-08 · AWS-37)
+- ACC-01.08.11: Refresh token refused after sign-out end to end — a browser test proves that after signing out no session row is left and the old refresh token is refused (US-ACC-08 · AWS-37)
+- ACC-01.08.12: Old token opens no screen after sign-out end to end — a browser test proves that cookies copied before signing out no longer open any signed-in screen and that Back never returns to one (US-ACC-08 · AWS-37)
+- ACC-01.08.13: Other devices keep their session end to end — a browser test proves that signing out one device leaves the same worker signed in on another device (US-ACC-08 · AWS-37)
+- ACC-01.08.14: Sign-out survives a server failure and a double tap end to end — a browser test proves the phone is freed even when the sign-out request fails, and that a quick double tap sends one request (US-ACC-08 · AWS-37)
+- ACC-01.08.15: Sign-out without signal end to end — a browser test proves the phone is freed without signal, with a fresh and with an expired access token (US-ACC-08 · AWS-37)
+- ACC-01.08.16: Sign-out captures — the PR captures of the session bar, its confirm and pending steps, and the login after signing out, mobile and desktop (US-ACC-08 · AWS-37)
+- ACC-02.09.01: Workday window — the database knows the 7:00 a. m. to 7:00 p. m. workday in Costa Rica time (US-ACC-09 · AWS-38)
+- ACC-02.09.02: Workday window tests — pgTAP proves the edges of the workday in Costa Rica time, whatever the server time zone (US-ACC-09 · AWS-38)
+- ACC-02.09.03: Idle rule — a session never expires for inactivity inside the workday, and outside it expires once thirty idle minutes have passed (US-ACC-09 · AWS-38)
+- ACC-02.09.04: Idle rule tests — pgTAP proves a worker who signs in at 9:00 a. m. stays in until 7:00 p. m., and the thirty-minute limit outside the workday (US-ACC-09 · AWS-38)
+- ACC-02.10.01: Session activity — the database keeps the last action of each session, hidden from every API role and purged once the session is gone (US-ACC-10 · AWS-39)
+- ACC-02.10.02: Idle session is not live — a session idle past the rule loses access everywhere Row Level Security checks it, and the proxy can tell an idle session from an ended one (US-ACC-10 · AWS-39)
+- ACC-02.10.03: Idle session tests — pgTAP proves the activity table is out of reach, an idle session is not live, its state reads idle, and ended sessions lose their activity rows (US-ACC-10 · AWS-39)
+- ACC-02.10.04: Record session activity — a live session records its last action through one function, which never revives a session already closed for inactivity (US-ACC-10 · AWS-39)
+- ACC-02.10.05: Record session activity tests — pgTAP proves only a live session records its action, and an idle, ended or foreign session never does (US-ACC-10 · AWS-39)
+- ACC-02.10.06: Idle sign-out notice — the login explains that the session closed for inactivity (US-ACC-10 · AWS-39)
+- ACC-02.10.07: Idle sign-out in the proxy — the server reads the session state, signs out a session closed for inactivity and sends the worker to the login with the notice (US-ACC-10 · AWS-39)
+- ACC-02.10.08: Session activity tracker — every tap or key on an internal screen tells the server the worker is active, at most once a minute, and a session already closed goes to the login (US-ACC-10 · AWS-39)
+- ACC-02.10.09: Inactivity sign-out end to end — Playwright proves an idle session is closed on the server with the login notice, from a navigation and from a tap, and that an action keeps the session going; login capture with the notice (US-ACC-10 · AWS-39)
+- ACC-02.10.10: Idle deadline rule — the night inactivity limit counts thirty minutes in a row from 7:00 p.m. or the last action, and the story now asks for a warning two minutes before (US-ACC-10 · AWS-39)
+- ACC-02.10.11: Idle deadline tests — pgTAP for every case of the night limit counted from 7:00 p.m. or the last action (US-ACC-10 · AWS-39)
+- ACC-02.10.12: Session seconds left — current_session_seconds_left tells the phone how long its session has before the night limit, by the server clock (US-ACC-10 · AWS-39)
+- ACC-02.10.13: Idle warning clock — the phone asks the server how long its session has left and schedules the warning two minutes before the night limit (US-ACC-10 · AWS-39)
+- ACC-02.10.14: Idle warning dialog — two minutes before the night limit a dialog counts down with Seguir trabajando and Cerrar sesión (US-ACC-10 · AWS-39)
+- ACC-02.10.15: Idle warning E2E — Playwright drives the warning, Seguir trabajando, Cerrar sesión and the end of the countdown, with mobile and desktop captures (US-ACC-10 · AWS-39)
+- ACC-02.11.01: Work mode in the database — an account with more than one area works in one chosen area at a time; the mode restricts access everywhere and never grants it (US-ACC-11 · AWS-40)
+- ACC-02.11.02: Work mode tests — pgTAP proves a single-area account is untouched, a multi-area one reaches only its chosen area, the mode never grants and is remembered (US-ACC-11 · AWS-40)
+- ACC-02.11.03: Work mode service — reads the areas and the current mode of the signed-in account and changes the mode through the database (US-ACC-11 · AWS-40)
+- ACC-02.11.04: Work mode service tests — the overview read, the mode change answers and when an account must choose (US-ACC-11 · AWS-40)
+- ACC-02.11.05: Work mode selector — an account with more than one area chooses its mode on a screen with one large card per area; the home sends it there until it chooses (US-ACC-11 · AWS-40)
+- ACC-02.11.06: Work mode selector tests — the choice action, the area cards and who is sent to or away from the selector (US-ACC-11 · AWS-40)
+- ACC-02.11.07: Work mode switch — a multi-area account sees its current mode at the top of every internal screen with a link to change it, without signing out (US-ACC-11 · AWS-40)
+- ACC-02.11.08: Work mode switch tests — the switch shows the current mode only to multi-area accounts and links to the selector (US-ACC-11 · AWS-40)
+- ACC-02.11.09: Work mode end to end — a worker with two areas chooses a mode on entering, switches without signing out and enters straight into the last mode; a single-area worker never sees the selector; captures (US-ACC-11 · AWS-40)
+- ADM-01.01.01: Worker registration rules — the name, username and base role a new worker needs, checked the same way on every side (US-ADM-01 · AWS-53)
+- ADM-01.01.02: Worker registration rules tests — every rule of the name, username and base role, with its edges (US-ADM-01 · AWS-53)
+- ADM-01.01.03: Temporary password — the server generates a random one-time password that already meets the password rules, so administration never chooses it (US-ADM-01 · AWS-53)
+- ADM-01.01.04: Temporary password tests — every generated password meets the rules, has the fixed length, uses only the allowed characters and differs from the last one (US-ADM-01 · AWS-53)
+- ADM-01.01.05: Worker registration service — only administration registers a worker; the server creates the account with the temporary password, writes the worker under Row Level Security and undoes the account if that fails (US-ADM-01 · AWS-53)
+- ADM-01.01.06: Worker registration service tests — who may register, the account and row the server writes, and the undo when the row fails (US-ADM-01 · AWS-53)
+- ADM-01.01.07: Worker registration action — the form posts to a server action that checks the fields, registers the worker and answers with field errors, a refusal or the temporary password (US-ADM-01 · AWS-53)
+- ADM-01.01.08: Worker registration action tests — what the action answers for wrong fields, a taken username, a caller who is not administration and a registered worker (US-ADM-01 · AWS-53)
+- ADM-01.01.09: Worker registration screen — administration registers a worker with name, username and role, and sees the temporary password once to hand it over (US-ADM-01 · AWS-53)
+- ADM-01.01.10: Worker registration end to end — administration registers a worker who then signs in with the temporary password and must change it; refusals and captures (US-ADM-01 · AWS-53)
+- ADM-01.01.11: Worker registration screen tests — the refusals on each field, the focus, the password shown once, the copy button and the administration-only guard (US-ADM-01 · AWS-53)
+- ADM-01.02.01: Worker area grants — administration enables or removes a whole extra area (reservas or operaciones) on an account through two checked database functions; the base area stays (US-ADM-02 · AWS-54)
+- ADM-01.02.02: Worker area grants tests — pgTAP proves only administration grants or removes, only reservas and operaciones, never to an external guide, never the base area, and that removing cuts the access at once (US-ADM-02 · AWS-54)
+- ADM-01.02.03: Worker areas service — reads a worker with their areas by username and grants or removes an area through the checked database functions (US-ADM-02 · AWS-54)
+- ADM-01.02.04: Worker areas service tests — the overview read, the function each change calls and how every answer is reported (US-ADM-02 · AWS-54)
+- ADM-01.02.05: Worker area change action — the area forms post to a server action that checks the area and intent, applies the change and returns to the worker with a notice, or answers with the refusal (US-ADM-02 · AWS-54)
+- ADM-01.02.06: Worker area change action tests — invalid forms change nothing, a change returns to the worker with its notice and a refusal comes back to the form (US-ADM-02 · AWS-54)
+- ADM-01.02.07: Worker areas screen — administration looks a worker up by username, sees the base area and enables or removes reservas and operaciones as whole areas (US-ADM-02 · AWS-54)
+- ADM-01.02.08: Worker areas screen tests — the state of each area, the search read from the address, the change form and its refusals, and the administration-only guard (US-ADM-02 · AWS-54)
+- ADM-01.02.09: Worker areas end to end — administration enables reservas on a worker of operaciones and removes it again, unknown usernames and non-administration access are refused; captures (US-ADM-02 · AWS-54)
+- ADM-01.03.01: Worker mark grants — administration puts or removes the guide mark on an account through two checked database functions; a mark adds no role (US-ADM-03 · AWS-55)
+- ADM-01.03.02: Worker mark grants tests — pgTAP proves only administration puts or removes the guide mark, that it adds no role, and that only marked guides appear in the guide list when assigning a tour (US-ADM-03 · AWS-55)
+- ADM-01.03.03: Worker marks service — the worker overview also reads the marks, and a mark is put or removed through the checked database functions (US-ADM-03 · AWS-55)
+- ADM-01.03.04: Worker marks service tests — the function each mark change calls and how every answer is reported (US-ADM-03 · AWS-55)
+- ADM-01.03.05: Worker mark change action — the mark forms post to a server action that checks the mark and intent, applies the change and returns to the worker with a notice, or answers with the refusal (US-ADM-03 · AWS-55)
+- ADM-01.03.06: Worker mark change action tests — invalid forms change nothing, a change returns to the worker with its notice and a refusal comes back to the form (US-ADM-03 · AWS-55)
+- ADM-01.03.07: Worker marks section — the worker screen also shows the guide mark and lets administration put it or remove it (US-ADM-03 · AWS-55)
+- ADM-01.03.08: Worker marks section tests — the state of the mark, the mark notice read from the address and the section on the worker screen (US-ADM-03 · AWS-55)
+- ADM-01.03.09: Worker marks end to end — administration puts the guide mark on a worker and removes it again; the account keeps its role and areas (US-ADM-03 · AWS-55)
+- ADM-01.03.10: Mark wording — marks are assigned and removed: Asignar, Asignada, Sin asignar, instead of Poner and Sin poner (US-ADM-03 · AWS-55)
+- ADM-01.04.01: General manager mark grants — administration can also put or remove the general manager mark, the one that uploads and replaces the condition photos of the machines (US-ADM-04 · AWS-56)
+- ADM-01.04.02: General manager mark on the worker screen — the marks section offers encargado general next to guía and says what it enables (US-ADM-04 · AWS-56)
+- ADM-01.04.03: General manager mark end to end — administration puts the general manager mark on a worker and removes it again; captures of the worker screen with both marks (US-ADM-04 · AWS-56)
+- ADM-01.05: External guide registration mark — Administration can put the external guide registration mark on a worker account and remove it at any time from the worker areas screen (US-ADM-05 · AWS-57)
+- ADM-01.06.01: Account lock — administration blocks an active account by hand or lifts any block, and blocking closes the open sessions of that person at once (US-ADM-06 · AWS-58)
+- ADM-01.06.02: Account lock tests — pgTAP proves only administration blocks or unlocks, the administration account is never blocked, blocking closes the sessions and unlocking resets the attempts (US-ADM-06 · AWS-58)
+- ADM-01.06.03: Account lock service and action — the worker overview reads the account state, and a form action blocks or unlocks through the database and returns with a notice (US-ADM-06 · AWS-58)
+- ADM-01.06.04: Account state section — the worker screen shows whether the account is active or blocked and why, with Bloquear or Desbloquear; the administration account offers neither (US-ADM-06 · AWS-58)
+- ADM-01.06.05: Account lock end to end — administration blocks a worker who is signed in elsewhere, that session ends at once, and unlocking lets the worker in again (US-ADM-06 · AWS-58)
+- ADM-01.07.01: Temporary password grant — administration can prepare a one-use temporary password for a worker without a personal email; it forces the change on entering and closes the old sessions (US-ADM-07 · AWS-59)
+- ADM-01.07.02: Shared temporary password box — the box that shows a temporary password once with Copiar moves to the shared components, ready for every screen that hands one over (US-ADM-07 · AWS-59)
+- ADM-01.07.03: Temporary password on the worker screen — administration gives a worker without a personal email a one-use temporary password, shown once with Copiar (US-ADM-07 · AWS-59)
+- ADM-01.07.04: Temporary password end to end — a worker without a personal email gets a temporary password and is sent to change it on entering; one with an email is sent to the PIN (US-ADM-07 · AWS-59)
+- ADM-01.08.01: Retire an account — administration gives an account of baja: it is blocked, not erased, its sessions end and any pending recovery PIN is voided; everything that identifies it stays (US-ADM-08 · AWS-60)
+- ADM-01.08.02: Retire from the worker screen — Dar de baja on an active or blocked account; a retired account shows only its state and the way back (US-ADM-08 · AWS-60)
+- ADM-01.08.03: Retire end to end — administration retires a signed-in worker, the session ends at once and the account can no longer sign in, while it stays findable (US-ADM-08 · AWS-60)
+- ADM-01.09.01: Rehire an account — the exact inverse of retiring: the same account comes back active with its username, areas, marks and history, and must change a new temporary password on entering (US-ADM-09 · AWS-61)
+- ADM-01.09.02: Rehire from the worker screen — a retired account offers only Recontratar, which brings it back and shows a new temporary password once (US-ADM-09 · AWS-61)
+- ADM-01.09.03: Rehire end to end — a retired worker is rehired with the same account and enters with the new temporary password straight into the first password change; captures of the account states (US-ADM-09 · AWS-61)
+- ADM-01.10.01: Extend external guide expiry function — the database function that moves the expiry date of an external guide account and lets it sign in again (US-ADM-10 · AWS-62)
+- ADM-01.10.02: Expiry extension screen — Administration sees when an external guide account expires and extends the date from the worker areas screen (US-ADM-10 · AWS-62)
+- ADM-01.10.03: Expiry extension E2E — end-to-end coverage and captures of the external guide expiry extension (US-ADM-10 · AWS-62)
+- ADM-01.11.01: Worker list data — Administrator-authorized worker list data and search contracts (US-ADM-11 · AWS-63)
+- US-ADM-11.02: Add the worker list screen with access details and route protection — US-ADM-11, AWS-63.
+- US-ADM-11.03: Add worker list role and status filters with E2E coverage — US-ADM-11, AWS-63.
+- ADM-01.29: Reservations by worker — Report reservations by creator (US-ADM-29 · AWS-81)
+- ADM-02.12.02.01: Category card — the presentational card for one category: name, tracking mode, group, inactive pill and the delete or mark-inactive action slot (US-ADM-12 · AWS-64)
+- ADM-02.12.03: Category list E2E coverage — Playwright spec, screenshots and a session-cookie login helper for the category list screen, since no login screen exists yet (US-ADM-12 · AWS-64)
+- ADM-02.12.02.03: Category pagination — the category read is paginated on the server, 20 per page, with a previous and next control and records looked up only for the page (RNF-027; US-ADM-12 · AWS-64)
+- ADM-02.12.02: Category list screen — the read-only category list at /administration/categories, showing each category's tracking mode, group and whether it can be deleted or only marked inactive (US-ADM-12 · AWS-64)
+- ADM-02.12.03.01: Category delete actions — the server actions that mark a category inactive or delete it (the database refuses the delete when records exist), the administrators-only delete policy, and the delete confirmation row on the card (US-ADM-12 · AWS-64)
+- ADM-02.12.05: Mark inactive and delete E2E coverage — Playwright specs, page object additions and screenshots for the mark-inactive and delete-with-confirm row actions (US-ADM-12 · AWS-64)
+- ADM-02.12.04: Mark inactive and delete — wires the mark-inactive and delete-with-confirm row actions on the category card, with their unit coverage (US-ADM-12 · AWS-64)
+- ADM-02.12.07: Create category view model — the create form's client-side state, validation gate, and submit flow, with a re-entrancy guard and shared error-toast handling (US-ADM-12 · AWS-64)
+- ADM-02.12.08: Create category screen — the create-category form at /administration/categories/new, reachable from the list screen's "+ Agregar categoría" link (US-ADM-12 · AWS-64)
+- ADM-02.12.09: Create category E2E coverage — Playwright specs and screenshots for the create-category form, including the group/tracking-mode conflict and case-insensitivity cases (US-ADM-12 · AWS-64)
+- ADM-02.12.06: Create category data layer — the create-category Server Action, its group/tracking-mode conflict check, and the form's required-field validator (US-ADM-12 · AWS-64)
+- ADM-02.12.10: Reactivate a category — an inactive category card offers Reactivar, which sets it back to active (US-ADM-12 · AWS-64)
+- ADM-02.12.11: Fit the category card actions on desktop — the card buttons wrap inside the card instead of running past its edge (US-ADM-12 · AWS-64)
+- ADM-02.12.12: Category list design — a wide centered list with one Edit button per category, the stock or unit count, a green or red status and the total with an Add button (US-ADM-12 · AWS-64)
+- ADM-02.12.13: Category image storage — public category-images bucket, admin-only write policies, image_path column and board view, shared image constants and utils (US-ADM-12 · AWS-64)
+- ADM-02.12.14: Category image objects — models, copy, input parsers and the services that upload, verify and discard a category image object (US-ADM-12 · AWS-64)
+- ADM-02.12.15: Category image actions — read the image of a category and the actions that set and remove it (US-ADM-12 · AWS-64)
+- ADM-02.12.16: Category image compression and cleanup — compress the picked image in the browser before upload and remove the stored image when its category is deleted (US-ADM-12 · AWS-64)
+- ADM-02.12.17: Category image flows — save and remove flows that compress, upload, link and clean up a category image, plus the browser client import fix (US-ADM-12 · AWS-64)
+- ADM-02.12.18: Category image hooks — view model, upload, removal, preview and picker hooks for the category image screen (US-ADM-12 · AWS-64)
+- ADM-02.12.19: Category image screen — Imagen option per category to choose, preview, replace and remove its image, at /administration/categories/[categoryId]/image (US-ADM-12 · AWS-64)
+- ADM-02.12.20: Category image e2e — Playwright coverage of the Imagen option: choose, preview, save, replace, remove and reject a non-image file (US-ADM-12 · AWS-64)
+- ADM-02.12.01: Category catalog foundations and read path — the admin authorization check for Server Actions, the category-catalog constants/models vocabulary, and the server-side read path that lists categories with whether each ever had units or stock (US-ADM-12 · AWS-64)
+- ADM-02.13.01: Category behavior contracts — domain models, constants, and the pure validator and row mapper for a category's behavior fields (US-ADM-13 · AWS-65)
+- ADM-02.13.02: Category behavior data layer — server read of a category's behavior and the admin-only update of its behavior fields (US-ADM-13 · AWS-65)
+- ADM-02.13.03.01: Behavior form rules — form values mapping and field rules for the category behavior form (US-ADM-13 · AWS-65)
+- ADM-02.13.03.02: Behavior form contracts — update feedback resolver, hook contracts and QA tests of the form rules (US-ADM-13 · AWS-65)
+- ADM-02.13.03.03: Behavior form hooks — field state, submit flow and the composed view model of the category behavior form (US-ADM-13 · AWS-65)
+- ADM-02.13.04: Behavior form screen — the form that lets administration define how a category behaves (US-ADM-13 · AWS-65)
+- ADM-02.13.05: Behavior route and E2E — the category behavior page, its link from each category card and its end-to-end coverage (US-ADM-13 · AWS-65)
+- ADM-02.13.05b: Behavior E2E — the page objects, specs, fixtures and captures of the category behavior screen (US-ADM-13 · AWS-65)
+- ADM-02.14.01: Deposit rules — validation and parsing of a category's deposit amounts in dollars and colones (US-ADM-14 · AWS-66)
+- ADM-02.14.02: Deposit data access — administrator-only read and update of a category's deposit amounts and the mappers between form, input and row (US-ADM-14 · AWS-66)
+- ADM-02.14.03: Deposit form state — form state, validation and submit orchestration for a category's deposit amounts (US-ADM-14 · AWS-66)
+- ADM-02.14.04: Deposit screen — administrators set, change and clear a category's deposit in dollars and colones at /administration/categories/<id>/deposit (US-ADM-14 · AWS-66)
+- ADM-02.14.05: Deposit E2E coverage — Playwright spec, page object and captures for the category deposit screen (US-ADM-14 · AWS-66)
+- ADM-02.15.01: Inventory alert rules — rules, data access and the administrator-only action to set a category's alert by quantity, by expiry, both or none (US-ADM-15 · AWS-67)
+- ADM-02.15.02: Inventory alert data access — administrator-only read and update of a category's alert thresholds (US-ADM-15 · AWS-67)
+- ADM-02.15.03: Inventory alert form state — form state, validation and submit orchestration for a category's alert thresholds (US-ADM-15 · AWS-67)
+- ADM-02.15.04: Inventory alert screen — administrators choose and set a category's alert at /administration/categories/<id>/alerts, and are taken there after creating a category (US-ADM-15 · AWS-67)
+- ADM-02.15.04b: Split the category create form view-model tests — pure split of the view-model test by behavior, no test added or removed (US-ADM-15 · AWS-67)
+- ADM-02.15.04c: Split the category create view and E2E tests — pure split of the create form view tests and E2E spec by behavior, no test added or removed (US-ADM-15 · AWS-67)
+- ADM-02.15.05: Alert screen tests and redirect — component tests for the alerts screen and the redirect to it after a category is created (US-ADM-15 · AWS-67)
+- ADM-02.15.06: Alert E2E coverage — Playwright spec, page object and captures for the category alerts screen (US-ADM-15 · AWS-67)
+- ADM-02.16.01: Share submission lock and pagination helpers — move the form submission lock, the form event type and the list pagination helpers out of the category catalog so the unit catalog can reuse them (US-ADM-16 · AWS-68)
+- ADM-02.16.02: Unit validation and server actions — rules, models and administrator-only actions to read, create, update and decommission the units of a category (US-ADM-16 · AWS-68)
+- ADM-02.16.03: Unit mappers and paths — mappers between the unit form, the stored row and the write inputs, and the unit routes (US-ADM-16 · AWS-68)
+- ADM-02.16.04: Unit server actions — administrator-only read, create, update and decommission of a category's units (US-ADM-16 · AWS-68)
+- ADM-02.16.05: Unit list and category card link — paginated list of a category's units with their effective status and a Unidades link on by-unit category cards (US-ADM-16 · AWS-68)
+- ADM-02.16.06: Unit list screen — paginated list of a category's units with status, fuel, usage and oil change at /administration/categories/<id>/units (US-ADM-16 · AWS-68)
+- ADM-02.16.07: Unit list tests and card link — component tests for the unit list and the Unidades link on by-unit category cards (US-ADM-16 · AWS-68)
+- ADM-02.16.08: Unit form state — form state, validation and submit orchestration to create and edit a unit (US-ADM-16 · AWS-68)
+- ADM-02.16.09: Unit form screen and create route — the shared create and edit form and the page to add a unit to a category (US-ADM-16 · AWS-68)
+- ADM-02.16.09b: Unit decommission guard — the decommission action and a database lock that serializes a unit status change with the assignment of the unit to a dispatch (US-ADM-16 · AWS-68)
+- ADM-02.16.10: Edit and decommission a unit — the edit page, the decommission panel with its reason and the administrator-only decommission action (US-ADM-16 · AWS-68)
+- ADM-02.16.11: Unit screens tests — component tests for the unit create, edit and decommission screens (US-ADM-16 · AWS-68)
+- ADM-02.16.12: Unit catalog E2E — Playwright specs, page objects and captures for listing, creating, editing and decommissioning units (US-ADM-16 · AWS-68)
+- ADM-02.16.13: Unit catalog captures — screenshots script for the unit list, the create form with an error and the decommission panel (US-ADM-16 · AWS-68)
+- ADM-03.17.01: Stock adjustment — only administration writes the stock counts and each change of a quantity category is recorded with the count it went from and to, atomically (US-ADM-17)
+- ADM-03.17.02: Stock readers and action — the stock levels, the movement history and the administrator-only action that adjusts a quantity category count (US-ADM-17)
+- ADM-03.17.03: Stock count logic — the form state, validation, submit and movement history mapping that the stock count screen of quantity categories uses (US-ADM-17)
+- ADM-03.17.04: Stock count view — the three counts, the reason, the expiry date and the paginated count history of a by-quantity category as one client view (US-ADM-17)
+- ADM-03.17.05: Stock count route and link — the stock count screen opens from a Conteo link on each by-quantity category card, with its E2E coverage (US-ADM-17)
+- ADM-03.18.01: Unit reservation history queries — reads and maps the reservations of a unit, with their status labels and start format (US-ADM-18 · AWS-70)
+- ADM-03.18.02: Unit reservation history section — read-only list of a unit's reservations on its administration screen, with a link from decommissioned unit cards (US-ADM-18 · AWS-70)
+- ADM-03.18.03: Unit reservation history E2E — end-to-end and screenshot coverage of the unit reservation history (US-ADM-18 · AWS-70)
+- ADM-04.19.01: Extras removal function — a database function deletes an extra never used in a reservation or marks a used one inactive, and extra names are unique ignoring case (US-ADM-19 · AWS-71)
+- ADM-04.19.02: Extra rules — constants, models, name and error rules, card state and route paths for the extras catalog (US-ADM-19 · AWS-71)
+- ADM-04.19.03: Extra actions — server reads and create and rename actions for the extras catalog (US-ADM-19 · AWS-71)
+- ADM-04.19.04: Extra removal actions — reactivate an inactive extra and delete or deactivate one through the database function (US-ADM-19 · AWS-71)
+- ADM-04.19.05: Extra list view — the tile list of extras with status chip, edit and create links, pagination and loading, empty and error states (US-ADM-19 · AWS-71)
+- ADM-04.19.06: Extra list screen — the extras page at /administration/extras reads a page of extras on the server and renders the list, with its end-to-end and screenshot coverage (US-ADM-19 · AWS-71)
+- ADM-04.19.07: Extra card actions logic — hooks that run the removal and reactivation of an extra from its card, with outcome toasts and refresh (US-ADM-19 · AWS-71)
+- ADM-04.19.08: Extra card actions — the Eliminar confirmation and Reactivar buttons on each extra card of the list (US-ADM-19 · AWS-71)
+- ADM-04.19.09: Extra removal E2E — end-to-end and screenshot coverage of deleting an unused extra, deactivating a used one and reactivating (US-ADM-19 · AWS-71)
+- ADM-04.19.10: Extra form logic — the state, validation and submit logic of the form that creates and renames extras (US-ADM-19 · AWS-71)
+- ADM-04.19.12: Extra form E2E — end-to-end and screenshot coverage of creating and renaming an extra (US-ADM-19 · AWS-71)
+- ADM-04.19.11: Extra form screens — the screens to create an extra and rename it at /administration/extras/new and /administration/extras/<id> (US-ADM-19 · AWS-71)
+- ADM-04.19.13: Extra price fields — the extra form takes a dollar and a colon price, validated on the phone and on the server and saved with the extra (US-ADM-19 · AWS-71)
+- ADM-04.19.14: Extra price on the card — the extra list shows the dollar and colon price of each extra and the new price tests (US-ADM-19 · AWS-71)
+- ADM-04.19.15: Extra price E2E — end-to-end specs for the extra price on the form and on the list (US-ADM-19 · AWS-71)
+- ADM-06.26.02: Daily income summary — charged, refunded and net income per currency in integer cents, and the report read that turns a failed or truncated read into a failed state (US-ADM-26)
+- ADM-06.26.03: Daily income cards — one card per currency showing charged, refunded and net income, with a no-movement state and a spoken, signed negative net (US-ADM-26)
+- ADM-06.26.04: Daily income screen — the Administración-only screen at /administration/income with the Costa Rica day, the currency cards and its empty, error and loading states (US-ADM-26)
+- ADM-06.26.05: Daily income E2E — seeded charges and refunds checked per currency against the database, access by area and the screen captures (US-ADM-26)
+- ADM-06.26.01: Daily income data — Costa Rica day range, charges and refunds reads inside a time range guarded against truncation, and integer-cent helpers (US-ADM-26)
+- ADM-06.27: Movement report screen — Administration opens the report with the charts of departures and income by month and departures by weekday (US-ADM-27 · AWS-79)
+- ADM-06.27: Movement by day and by month — Administration compares the departures and the income of each month, and the departures of each weekday, in charts (US-ADM-27 · AWS-79)
+- ADM-06.28: Equipment usage hours logic — the service reads the usage view by pages of categories and groups the units, the least used last (US-ADM-28 · AWS-80)
+- ADM-06.28: Equipment usage hours screen — Administration opens the report with the hours of each unit by category, three categories a page (US-ADM-28 · AWS-80)
+- ADM-06.28: Equipment usage hours — Administration sees how many hours each unit was dispatched in the last year and which ones are barely used (US-ADM-28 · AWS-80)
+- Add the service of the maintenance cost by machine
+- Show the maintenance cost by machine to the administration
+- Cover the maintenance cost by machine with E2E tests, captures and the spec
+- ADM-06.31.01: Shared deposit ledger — deposit row, notices and skeleton shared by the deposit screens (US-ADM-31 · AWS-83)
+- ADM-06.31.02: Retained deposits data — read retained deposits with their reason and fail on a truncated deposit read (US-ADM-31 · AWS-83)
+- ADM-06.31.03: Deposits report screen — pending and retained deposits with their reason at /administration/reports/deposits (US-ADM-31 · AWS-83)
+- ADM-06.31.04: Deposits report tests — component tests, Playwright spec and captures of the deposits report (US-ADM-31 · AWS-83)
+- ADM-06.31.05: Deposits report pagination — page controls for the pending and the retained lists of the deposits report (US-ADM-31 · AWS-83)
+- OPE-01.01: Pending dispatch contracts — current-day reservation types and date range (US-OPE-01 · AWS-117)
+- OPE-01.02: Pending dispatch query — authorized current-day pending reservations with canceled reservations excluded (US-OPE-01 · AWS-117)
+- OPE-01.03: Pending dispatch board — the board now uses the authenticated English route and accessible reservation list (US-OPE-01 · AWS-117)
+- OPE-01.02.01: Reservation group dispatch function — one atomic, retry-safe database call dispatches a category group and two reads feed the dispatch sheet (US-OPE-02 · AWS-118)
+- OPE-01.02.02: Dispatch sheet data and time rules — server actions, services and the Costa Rica time utilities behind the dispatch sheet (US-OPE-02 · AWS-118)
+- OPE-01.02.03: Dispatch sheet logic — the shared action sheet and the view models that load, choose and dispatch a category group (US-OPE-02 · AWS-118)
+- OPE-01.02.04: Dispatch sheet screen — operations dispatch a reservation from the list of the day choosing units, departure and return (US-OPE-02 · AWS-118)
+- OPE-01.02.05: Dispatch sheet E2E and spec — end-to-end coverage and captures of the dispatch from the list of the day (US-OPE-02 · AWS-118)
+- OPE-01.02.06: Category dispatch reservations read — a database read lists the reservations of today that still commit a category, without combos (US-OPE-02 · AWS-118)
+- OPE-01.02.07: Category dispatch server and sheet entry — the service behind the reservation picker and a dispatch sheet that opens on a category with the tapped units marked (US-OPE-02 · AWS-118)
+- OPE-01.02.08: Category reservation picker — a sheet that lists the reservations of today that can take the units tapped on a category (US-OPE-02 · AWS-118)
+- OPE-01.02.09: Dispatch from the board — operations tap the available units of a category, choose the reservation that leaves and dispatch from the same screen (US-OPE-02 · AWS-118)
+- OPE-01.02.10: Board dispatch E2E and spec — end-to-end coverage and captures of the dispatch from the units of a category (US-OPE-02 · AWS-118)
+- OPE-01.03.01: Dispatch readings function — the group dispatch validates and writes the departure fuel and usage readings on the item and on the unit in one transaction (US-OPE-03 · AWS-119)
+- OPE-01.03.02: Dispatch readings logic — validation, services and form state for the fuel and usage reading of each dispatched unit (US-OPE-03 · AWS-119)
+- OPE-01.03.03: Fuel gauge — a shared gauge that reads fuel in lines of the unit's own gauge, with tappable lines and shortcuts (US-OPE-03 · AWS-119)
+- OPE-01.03.04: Dispatch readings screen — operations read the gauge and the hours of each motor unit before confirming the dispatch (US-OPE-03 · AWS-119)
+- OPE-01.03.05: Dispatch readings E2E and spec — end-to-end coverage and captures of the departure readings (US-OPE-03 · AWS-119)
+- Add the read of the dispatched groups that have not returned yet
+- Add the server read and the remaining time logic for the equipment out
+- Show the equipment that is out with the time left until it returns
+- Cover the equipment out screen with E2E tests, captures and the spec
+- Mark the groups past their return hour as waiting to return with the minutes late
+- Cover the overdue groups with E2E tests, captures and the spec
+- Add the adjustment of the duration of a dispatched group
+- Add the service and the validation of the duration adjustment
+- Let operations adjust the duration of a dispatched group from the equipment out screen
+- Cover the duration adjustment with E2E tests, captures and the spec
+- OPE-01.07.01: Share reservation calendar day content — prepare shared day content for the Operations calendar (US-OPE-07, AWS-123)
+- OPE-01.07.02: Add Operations calendar snapshot adapter — compose the day and week calendar for supplied Operations snapshots (US-OPE-07, AWS-123)
+- OPE-01.08: Show assigned guides on Operations tours (US-OPE-08)
+- Add the read of the machines due for an oil change and out of service
+- Add the service and the texts of the machines that need maintenance
+- Add the maintenance screen with the oil change notice and the machines out of service
+- Cover the maintenance screen with E2E tests, captures and the spec
+- Add the function that closes a dispatched group with the returns and the damage
+- Add the service and the validation of the group closing
+- Add the arrival, readings and damage logic of the group closing
+- Let operations close a dispatched group with its arrival, readings and damage reports
+- Cover the group closing with E2E tests, captures and the spec
+- Read the damage reports of a unit, the latest first, in pages
+- Show the damage reports of a unit and link them from the maintenance cards
+- Cover the damage reports of a unit with E2E tests and screenshots
+- Let the general manager upload and replace the condition photos of a unit
+- Cover the photos of a unit with E2E tests and screenshots
+- Show the condition photos of a unit next to its impact count
+- Let operations send a unit to maintenance when the equipment comes back
+- Let the group closing mark a unit for maintenance when the equipment comes back
+- Cover the maintenance mark of the group closing with E2E tests and the spec
+- Add the function that registers a maintenance job
+- Add the service and the validation of the maintenance job
+- Add the form that registers a maintenance job
+- Cover the maintenance job with E2E tests, captures and the spec
+- Add the service and the paging logic of the maintenance history
+- Show the maintenance history with every registered job
+- Cover the maintenance history with E2E tests, captures and the spec
+- Add the database function that corrects the readings of a unit and records who did it
+- Read the motor units and send a correction of their readings
+- Show the units with a motor with their gauge, usage and warnings
+- Correct the readings of a unit from its own screen
+- Cover the unit readings and corrections with E2E tests and screenshots
+- OPE-04.21.01: Inventory data access — secure paginated inventory reads with current unit status (US-OPE-21 · AWS-137)
+- OPE-04.21.02: Inventory domain — typed inventory models, validation, and mappings for category consultation (US-OPE-21 · AWS-137)
+- OPE-04.21.03: Inventory realtime and error support — automatic inventory refresh and retry presentation (US-OPE-21 · AWS-137)
+- OPE-04.21.04: Inventory screen — category overview and unit and quantity consultation, including units in use (US-OPE-21 · AWS-137)
+- OPE-04.21.05: Inventory unit tests — Page Object Model coverage for the inventory overview, category views, and condition counts (US-OPE-21 · AWS-137)
+- OPE-04.21.06: Inventory end-to-end coverage — Playwright scenarios for inventory categories, access, status, quantities, and live updates (US-OPE-21 · AWS-137)
+- OPE-04.21.07: Inventory screenshot automation — light and dark viewport captures for overview, category, empty, and condition states (US-OPE-21 · AWS-137)
+- OPE-04.22: Unit condition — Operations marks a unit as available, damaged or in repair from the inventory, and the board stops offering a damaged unit right away (US-OPE-22 · AWS-138)
+- OPE-04.23: Inventory count logic — the screen reads the active categories with their units and stock and sends the count to the database function (US-OPE-23 · AWS-139)
+- OPE-04.23: Inventory count screen — Operations opens Levantar conteo from the inventory, confirms each unit and its state, notes the quantities and registers the count (US-OPE-23 · AWS-139)
+- OPE-04.23: Inventory count — Operations records a count of the whole inventory, unit by unit and by quantity, with notes (US-OPE-23 · AWS-139)
+- OPE-04.24: Inventory count history screen — Operations opens Historial de conteos from the inventory, sees each count with who recorded it, and opens one to see how much was missing or extra (US-OPE-24 · AWS-140)
+- OPE-04.24: Inventory count history — Operations reads the counts of the last year, who recorded each one and how much was missing or extra on that date (US-OPE-24 · AWS-140)
+- OPE-04.25.02: Harden inventory adjustment validation and movement reads — US-OPE-25, AWS-141.
+- OPE-04.25.03: Add the inventory adjustment form — US-OPE-25, AWS-141.
+- OPE-04.25.04: Add the inventory movement history — US-OPE-25, AWS-141.
+- OPE-04.25.01: Operations inventory adjustment backend — US-OPE-25 · AWS-141
+- OPE-04.26: Minimum quantity alert — the inventory lists the categories configured with a minimum quantity that fell under it, with how many are missing (US-OPE-26 · AWS-142)
+- OPE-04.27: Expiry alert — the inventory lists the categories configured with an expiry alert whose date is close or already passed, using the anticipation set on the category (US-OPE-27 · AWS-143)
+- OPE-03.13: Damage report — operations damage reporting screen and authenticated worker attribution (US-OPE-13 · AWS-129)
+- RES-01.01.02: Calendar preferences — device-local calendar view storage and Redux calendar state (US-RES-01 · AWS-84)
+- RES-01.01.03: Calendar presentation — interactive calendar periods and accessible view controls (US-RES-01 · AWS-84)
+- RES-01.01.04: Shared calendar views — align the official Reservations calendar with Stitch and remove the development preview (US-RES-01 · AWS-84)
+- RES-01.01.01: Calendar views — calendar period, navigation and permitted-view rules (US-RES-01 · AWS-84)
+- RES-01.02.01: Calendar reservation contracts — project committed equipment and actual departure groups with validated schedules and Costa Rica time formatting for US-RES-02 (AWS-85)
+- RES-01.02.02: Calendar reservation query — build validated SDK-typed calendar windows with one paginated parent query for booked or actual departures (US-RES-02 · AWS-85)
+- RES-01.02.03: Calendar reservation blocks — render static reservation blocks with complete customer, equipment and Costa Rica scheduled and actual times (US-RES-02 · AWS-85)
+- RES-01.02.04: Calendar reservation groups — prepare civil-date grouping and explicit coverage of supplied calendar reservation data (US-RES-02 · AWS-85)
+- RES-01.02.05: Calendar reservation integration — render supplied reservation information in the shared calendar views (US-RES-02 · AWS-85)
+- RES-01.03.01: Reservation detail data ? loads the reservation detail projection and charge status (US-RES-03 ? AWS-86)
+- RES-01.03.02: Reservation detail data tests — Add query, projection, charge, and authorization coverage for reservation detail (US-RES-03 · AWS-86)
+- RES-01.03.03: Reservation detail screen — Render read-only reservation details for equipment, dispatches, extras, guides, charges, and audit history (US-RES-03 · AWS-86)
+- RES-01.03.04: Reservation detail sections — Add dispatch, equipment, extras, guide, charge, and audit sections to the reservation detail (US-RES-03 · AWS-86)
+- RES-01.03.05: Reservation detail charges — Show the charge status and additional amounts in the reservation detail (US-RES-03 · AWS-86)
+- RES-01.03.06: Reservation detail end-to-end coverage — Verify and capture the responsive reservation detail flow (US-RES-03 · AWS-86)
+- RES-01.03.07: Reservation detail browser coverage — Verify operational detail states and capture the complete responsive reservation detail (US-RES-03 · AWS-86)
+- RES-02.04.01: Reservation data layer — Adds validated rental creation and atomic equipment allocation with Costa Rica scheduling (US-RES-04 · AWS-87)
+- RES-02.04.02: Reservation server layer � Adds access control and server action for creating rentals (US-RES-04 � AWS-87)
+- RES-02.04.03: Reservation form � Adds the mobile-first rental booking form with duration and equipment selection (US-RES-04 � AWS-87)
+- RES-02.04.04: Reservation form tests � Adds component and timezone test coverage (US-RES-04 � AWS-87)
+- RES-02.04.05: Reservation form refinement — responsive form flow and unit coverage (US-RES-04 · AWS-87)
+- RES-02.04.06: Reservation form E2E — responsive browser coverage and Playwright screenshots (US-RES-04 · AWS-87)
+- RES-02.07.01: Reservation equipment commitment data — persist category quantities and specific Lancha commitments atomically (US-RES-07 · AWS-90)
+- RES-02.07.02: Lancha availability by reservation interval — filter concrete-unit choices for the selected Costa Rica window (US-RES-07 · AWS-90)
+- RES-02.07.03: Lancha selection form — let Reservations commit a concrete Lancha unit or interchangeable equipment quantity (US-RES-07 · AWS-90)
+- RES-02.07.04: Reservation form E2E coverage — verify Lancha unit selection and responsive reservation flow (US-RES-07 · AWS-90)
+- RES-03.08.01: Reservation type data adds persisted rental, tour and combo types with guide-only equipment enforcement (US-RES-08 · AWS-91)
+- RES-03.08.02: Reservation type form — responsive reservation-type selection and guide-only equipment filtering (US-RES-08 · AWS-91)
+- RES-03.08.03: Reservation type E2E — add browser coverage and responsive captures for the US-RES-08 reservation-type form (US-RES-08 · AWS-91)
+- RES-03.09.02: Predefined combo persistence — atomic reservation creation with stored package pricing and component snapshots (US-RES-09 · AWS-92)
+- RES-03.09.03: Predefined combo reservation action — validates and persists reservations using a saved combo ID (US-RES-09 · AWS-92)
+- RES-03.09.04: Predefined combo selection state — loads saved combos and tracks the selected package for reservation (US-RES-09 · AWS-92)
+- RES-03.09.05.01: Predefined combo selection state — prepares saved package reservation state and submission by persisted combo ID (US-RES-09 · AWS-92)
+- RES-03.09.05.02: Predefined combo submission — submits the saved package selection by ID and clears stale submission status on changes (US-RES-09 · AWS-92)
+- RES-03.09.05.03: Predefined combo form UI — lets reservations select a saved package and review its equipment and price responsively (US-RES-09 · AWS-92)
+- RES-03.09.05.04: Predefined combo form tests — adds component coverage for predefined combo selection, package details, reservation category filtering, guide assignment, and submission (US-RES-09 · AWS-92)
+- RES-03.09.05.05: Predefined combo reservation E2E — verifies saved package selection and reservation submission on mobile and desktop, and captures local visual evidence (US-RES-09 · AWS-92)
+- RES-03.09: Predefined combo — Reservations can select active administration-defined combos at their fixed package prices (US-RES-09 · AWS-92)
+- RES-03.10.01: Custom combo data — individual tariff proposal support (US-RES-10 · AWS-93)
+- RES-03.10.02: Custom combo persistence — atomically stores custom combo equipment, availability commitments, tariff snapshot, agreed prices, and guide assignments (US-RES-10 · AWS-93)
+- RES-03.10.03: Custom combo server action — validates and persists custom combo reservations (US-RES-10 · AWS-93)
+- RES-03.10.04: Custom combo form state — manages combo selection, pricing, guide eligibility, and submission (US-RES-10 · AWS-93)
+- RES-03.10.05: Custom combo form UI — responsive equipment selection, independent currency totals, and optional guide assignment at /reservations/new (US-RES-10 · AWS-93)
+- RES-03.10.06: Custom combo form coverage — component behavior, responsive browser checks, and mobile/desktop captures (US-RES-10 · AWS-93)
+- RES-03.10.07: Custom combo form end-to-end coverage (US-RES-10 · AWS-93)
+- RES-03.11.01: Compatible reservation extras — Loads active extras compatible with the selected boat (US-RES-11 · AWS-94)
+- RES-03.11.02: Reservation extras pricing — Quotes boat duration tariffs and selected extras independently in USD and CRC (US-RES-11 · AWS-94)
+- RES-03.11.03: Extras persistence and inventory — Persist reservation extras, server-calculated totals, and inventory commitments (US-RES-11 · AWS-94)
+- RES-03.11.04.01: Compatible extras options — Loads compatible reservation extras with retryable availability state (US-RES-11 · AWS-94)
+- RES-03.11.04.02: Reservation extras pricing — Displays the server-authoritative reservation total for selected extras (US-RES-11 · AWS-94)
+- RES-03.11.04.03: Reservation extras form composition — Connects compatible extras and server-authoritative pricing to the reservation form (US-RES-11 · AWS-94)
+- RES-03.11.04.04: Reservation extras selection UI — Lets Reservations select compatible extras and view the server-authoritative total (US-RES-11 · AWS-94)
+- RES-03.11.04: Reservation extras UI — compatible extra selection and separate currency totals (US-RES-11 · AWS-94)
+- US-RES-12 · AWS-95 — Persist one or more marked guide assignments atomically with tour reservations.
+- RES-04.12.02: Guide assignment state — keeps multiple guide IDs in tour reservations and clears them for rentals (US-RES-12 · AWS-95)
+- RES-04.12.03: Guide assignment form — show marked guides on tour reservations with recoverable loading and assignment states (US-RES-12 · AWS-95)
+- RES-04.12.04: Guide loading recovery tests — cover guide directory loading, action failures and rejected retry states (US-RES-12 · AWS-95)
+- RES-04.13.01: External guide account data — secure external guide account creation, expiry enforcement and credential errors (US-RES-13 · AWS-96)
+- RES-04.13.02: External guide registration screen — add the authorized registration form and calendar entry (US-RES-13 · AWS-96)
+- RES-04.13.03: External guide registration E2E — cover authorized account creation, expiry access and responsive captures (US-RES-13 · AWS-96)
+- RES-05.15.01: Interval equipment availability — peak simultaneous equipment commitments for a selected Costa Rica interval (US-RES-15 · AWS-98)
+- RES-05.15.02: Authorized reservation availability query — Costa Rica interval conversion and category RPC access (US-RES-15 · AWS-98)
+- RES-05.15.03: Reservation availability refresh — Keep category capacity current during the selected interval (US-RES-15 · AWS-98)
+- RES-05.15.04: Interval availability form — Show category availability for the selected reservation interval (US-RES-15 · AWS-98)
+- RES-05.16.02: Availability conflict warning UI — show category reservation conflicts in the reservation form without preventing valid submission (US-RES-16 · AWS-99)
+- RES-05.16.03: Availability conflict E2E coverage — verify the warning on mobile and desktop while allowing the reservation to proceed (US-RES-16 · AWS-99)
+- RES-05.16: Availability conflict warning — reservation form identifies overlapping equipment reservations and allows booking to continue (US-RES-16 · AWS-99)
+- RES-05.17.01: Reservation equipment eligibility data — validate physical equipment eligibility before reservation commitments (US-RES-17 · AWS-100)
+- RES-05.17.02: Live reservation equipment eligibility — update reservation choices when equipment status changes (US-RES-17 · AWS-100)
+- RES-05.17.03: Live equipment eligibility test coverage — verifies reservation availability updates after equipment status changes (US-RES-17 · AWS-100)
+- RES-06.18.01: Update reservation RPC — update_reservation changes people, time, duration and equipment of a scheduled reservation and stamps who did it (US-RES-18 · AWS-101)
+- RES-06.18.02: Reservation edit server — reads a reservation for editing and saves its changes through a server action, with availability that ignores the reservation itself (US-RES-18 · AWS-101)
+- RES-06.18.03: Reservation edit form state — view model that loads a scheduled reservation into the form and keeps its unit across schedule changes (US-RES-18 · AWS-101)
+- RES-06.18.04: Reservation edit screen — /reservations/<id>/edit changes people, time, duration and equipment and shows who touched the reservation last (US-RES-18 · AWS-101)
+- RES-06.18.05: Reservation edit entry — scheduled blocks of the Reservas calendar link to the edit screen, combos show their equipment locked and other reservations a non-editable state (US-RES-18 · AWS-101)
+- RES-06.19.01: Split reservation guards — database guards that keep the charge and the deposit on the original reservation and validate a split (US-RES-19 · AWS-102)
+- RES-06.19.02: Split reservation RPC — split_reservation writes the new departures and moves or divides their equipment in one transaction (US-RES-19 · AWS-102)
+- RES-06.19.03: Reservation split server — read of a reservation for the split screen and the server action that sends the split (US-RES-19 · AWS-102)
+- RES-06.19.04: Reservation split action — input rules and the server action that sends a split and maps its failures (US-RES-19 · AWS-102)
+- RES-06.19.05: Reservation split form — client state of the split: departure drafts, what stays on the original, validation and submission (US-RES-19 · AWS-102)
+- RES-06.19.06: Reservation split view model — submission of the split form and the view model the screen renders (US-RES-19 · AWS-102)
+- RES-06.19.07: Reservation split original card — the card of the split screen that shows what stays on the original reservation (US-RES-19 · AWS-102)
+- RES-06.19.08: Reservation split departure card — the card of each new departure and the choice of where each unit goes (US-RES-19 · AWS-102)
+- RES-06.19.09: Reservation split route — the screen at /reservations/<id>/split where a reservation is split into departures (US-RES-19 · AWS-102)
+- RES-06.19.10: Reservation split entry — route of the split screen, "Dividir" link on Reservas calendar blocks and the origin of each departure on the calendar (US-RES-19 · AWS-102)
+- RES-06.19.11: Reservation split E2E — end-to-end coverage and captures of splitting a reservation (US-RES-19 · AWS-102)
+- RES-06.20.01: Postponement data — postponement cause, readings table and guards that let a reservation be postponed, a dispatched one only for weather (US-RES-20 · AWS-103)
+- RES-06.20.02: Release dispatched reservation — closes the dispatch groups of a postponed reservation, records the fuel and hours or kilometres each unit came back with and frees its items for the next dispatch (US-RES-20 · AWS-103)
+- RES-06.20.03: Postpone reservation function — postpone_reservation moves a scheduled or weather-hit dispatched reservation to a new date and time, records who and why, and keeps its charge and deposit (US-RES-20 · AWS-103)
+- RES-06.20.04: Postponement read — server read of a reservation to postpone: its current date and time in Costa Rica, its equipment and the units still on the water with the readings they left with (US-RES-20 · AWS-103)
+- RES-06.20.05: Postponement screen shell — route /reservations/<id>/postpone that shows the reservation to postpone, or why it can no longer be postponed (US-RES-20 · AWS-103)
+- RES-06.20.06: Postponement service — server-side check of the postponement input and the call to postpone_reservation (US-RES-20 · AWS-103)
+- RES-06.20.07: Postponement action — server action that checks the postponement input, calls postpone_reservation and turns each refusal into a Spanish message for its field (US-RES-20 · AWS-103)
+- RES-06.20.08: Postponement draft — the postponement form's draft, the causes offered per status and the client checks, with each unit's usage floor matching the database (US-RES-20 · AWS-103)
+- RES-06.20.09: Postponement form state — hooks that hold the postponement draft, check it on submit, call the action and keep its errors, stale state and success (US-RES-20 · AWS-103)
+- RES-06.20.10: Postponement form — the postponement screen now lets a worker pick the new date and time and the cause, and confirms the reservation is scheduled again (US-RES-20 · AWS-103)
+- RES-06.20.11: Postponement readings — a dispatched reservation's postponement records the fuel level and the hours or kilometres each unit came back with (US-RES-20 · AWS-103)
+- RES-06.20.12: Postponement entry and E2E — a Posponer link on every scheduled or dispatched calendar block opens the postponement screen, with the whole flow covered end to end (US-RES-20 · AWS-103)
+- RES-06.21.01: Cancellation data — cancel_reservation cancels a scheduled reservation with a required reason, leaving its equipment, charge and deposit untouched (US-RES-21 · AWS-104)
+- RES-06.21.02: Cancellation server — server read of a reservation to cancel and the action that cancels it, turning each refusal into a Spanish message (US-RES-21 · AWS-104)
+- RES-06.21.03: Cancellation screen shell — route /reservations/<id>/cancel that shows the reservation to cancel, or why it cannot be cancelled here (US-RES-21 · AWS-104)
+- RES-06.21.04: Cancellation form — the worker writes the required reason and cancels the reservation, which leaves the calendar and operations and moves to the history (US-RES-21 · AWS-104)
+- RES-06.21.05: Cancellation entry and E2E — a Cancelar link on every scheduled calendar block opens the cancellation screen, with the whole flow covered end to end (US-RES-21 · AWS-104)
+- RES-06.22.01: Cancellation cause data — a dispatched reservation can be cancelled with a weather or trip problem cause (US-RES-22 · AWS-105)
+- RES-06.22.02: Open dispatch keeps equipment committed — a cancelled reservation's equipment stays busy until operations records its return (US-RES-22 · AWS-105)
+- RES-06.22.03: Cancellation cause in the action — the cancellation action reads a dispatched reservation and sends its cause (US-RES-22 · AWS-105)
+- RES-06.22.04: Cause selector for a dispatched cancellation — the cancellation screen accepts a reservation already on the water and asks for the cause (US-RES-22 · AWS-105)
+- RES-06.22.05: Cancel link on dispatched blocks — a reservation already on the water can be cancelled from the calendar (US-RES-22 · AWS-105)
+- RES-06.22.06: Dispatched cancellation E2E — end-to-end proof that the office cancels a reservation on the water and operations records its return (US-RES-22 · AWS-105)
+- RES-07.23.01: Charge proposal query — the catalog tariff times the trip duration, per currency, as the proposed charge of a reservation (US-RES-23 · AWS-106)
+- RES-07.23.02: Record charge function — records a tariff charge of a reservation under the worker who made it and keeps its agreed price (US-RES-23 · AWS-106)
+- RES-07.23.03: Charge screen data — reads a reservation and its proposed charge for the charge screen and decides when a reservation can be charged (US-RES-23 · AWS-106)
+- RES-07.23.04: Charge input validation — validates the currency, amount and payment method of a reservation charge before it is recorded (US-RES-23 · AWS-106)
+- RES-07.23.05: Record charge action — the server action that validates and records a reservation charge and reports who recorded it (US-RES-23 · AWS-106)
+- RES-07.23.06: Charge screen — the /reservations/<id>/charge route with the reservation summary and the states for a reservation that cannot be charged (US-RES-23 · AWS-106)
+- RES-07.23.07: Charge form state — the client values of the charge form: currency choice, proposed amount and payment method (US-RES-23 · AWS-106)
+- RES-07.23.08: Charge form submission — validates and submits the charge form, keeps the recorded charge and focuses the first error (US-RES-23 · AWS-106)
+- RES-07.23.09: Charge form — the currency, amount and payment method fields, the submit button and the confirmation with who recorded the charge (US-RES-23 · AWS-106)
+- RES-07.23.10: Charge link in reservation detail — a "Registrar cobro" link in the charges section of a reservation that can be charged (US-RES-23 · AWS-106)
+- RES-07.23.11: Charge E2E — end-to-end proof that Reservas charges a reservation from its detail, with the catalog proposal, an adjusted price and who recorded it (US-RES-23 · AWS-106)
+- RES-07.32.02: Daily income read — today's income in Costa Rica time and the Reservas or Administración access check (US-RES-32 · AWS-115)
+- RES-07.32.03: Daily income components — per-currency income cards with payment method bars, and the empty, error and loading states (US-RES-32 · AWS-115)
+- RES-07.32.04: Daily income states — page header with the Costa Rica date, the per-currency content, and the empty, error and loading states (US-RES-32 · AWS-115)
+- RES-07.32.05: Daily income screen — /reservations/income for Reservas and Administración with today's income per currency, Operaciones redirected home (US-RES-32 · AWS-115)
+- RES-07.32.01: Daily income data — Costa Rica day range, charges read for a time range, and income per currency and payment method (US-RES-32 · AWS-115)
+- RES-07.33.02: Pending deposits screen — read-only list of held deposits at /reservations/deposits (US-RES-33 · AWS-116)
+- RES-07.33.01: Pending deposits data — pending deposits service, money formatting, plain list variant and screen copy (US-RES-33 · AWS-116)
+- TAB-01.01.01: Board data layer — board constants, models and the category summary view that counts free and in-use units (US-TAB-01 · AWS-41)
+- TAB-01.01.02: Board reader — the server read of the board view and the grouping of categories into cards with summed totals (US-TAB-01 · AWS-41)
+- TAB-01.01.03: Board states — the loading, empty and error views of the equipment board (US-TAB-01 · AWS-41)
+- TAB-01.01.04: Board cards — one card per reservable category with free and in-use counts, grouped categories as a single card, and the occupancy bar (US-TAB-01 · AWS-41)
+- TAB-01.01.05: Board route — the equipment board at /board as the entry screen, with / redirecting to it (US-TAB-01 · AWS-41)
+- TAB-01.01.06: Board E2E URLs — the end-to-end specs that wait for the home URL after signing in now wait for the board (US-TAB-01 · AWS-41)
+- TAB-01.01.07: Board E2E — Playwright coverage and phone and desktop screenshots of the equipment board (US-TAB-01 · AWS-41)
+- TAB-01.01.08: Board card design — product image, status chips, free share bar and a wider grid for the equipment board cards, following the reference of the product owner (US-TAB-01 · AWS-41)
+- TAB-01.01.09: Category image on the board card — the board card shows the uploaded category image, falling back to the static image or a placeholder (US-TAB-01 · AWS-41)
+- TAB-01.02.01: Category units data — the board_category_units view and the readers of one category and its paginated units (US-TAB-02 · AWS-42)
+- TAB-01.02.02: Unit row — the row of a unit with its status, return time and reservation reference for the category units screen (US-TAB-02 · AWS-42)
+- TAB-01.02.03: Category units screen — the page of one category with its paginated units, their status, return time and reservation, and its loading, empty, error and not-found states (US-TAB-02 · AWS-42)
+- TAB-01.02.04: Board links — each board card opens the units screen of its category and the screen lets a grouped category switch between its members (US-TAB-02 · AWS-42)
+- TAB-01.02.05: Units screen design — compact available units, a bolder return time, full width group tabs and a numbered pagination for the category units screen (US-TAB-02 · AWS-42)
+- TAB-01.03: Board realtime — the equipment board refreshes by itself when a unit is dispatched or returned, without reloading the screen (US-TAB-03 · AWS-43)
+- TAB-02.04.02: Administration bottom navigation — Add five mode-aware Administration links (US-TAB-04 · AWS-44)
+- TAB-02.04: Fixed bottom navigation — Added role- and mode-aware links to the board, calendar, inventory, and history (US-TAB-04 · AWS-44)
+- TAB-02.05: One-handed use — improve touch targets and Spanish feedback for field operation (US-TAB-05)
+- TAB-02.06: Fast startup with irregular signal (US-TAB-06 · AWS-46)
+- TAB-03.07.01: Mode access enforcement — verify direct RLS and history RPC restrictions for workers active in operations mode (US-TAB-07 · AWS-47)
+- TAB-03.07.02: Operations inventory and condition photo access — restrict history reads and photo writes (US-TAB-07 · AWS-47)
+- TAB-03.07.03: Enforce active work-area access at direct server route reads — keep board and operations data behind server-side mode checks (US-TAB-07 · AWS-47)
+- TAB-03.08: Inventory table — the inventory list is a table with a search by category, a filter by mode and server-side pagination (US-TAB-08 · AWS-48)
+- TAB-04.09.01: Reservation history data — server-paginated read of closed and cancelled reservations with their worker signatures (US-TAB-09 · AWS-49)
+- TAB-04.09.02: Reservation history contracts — constants, models, active work mode check and row mappers for the history (US-TAB-09 · AWS-49)
+- TAB-04.09.03: Reservation history readers — server reads of the history list, record and category options for every worker with an active mode (US-TAB-09 · AWS-49)
+- TAB-04.09.04: Reservation history query rules — URL filter parsing and links that keep the filters (US-TAB-09 · AWS-49)
+- TAB-04.09.05: Reservation history list — history screen at /history with the name, date, equipment, guide and attending worker of each record (US-TAB-09 · AWS-49)
+- TAB-04.09.06: Reservation history pagination and states — server pagination, loading and error states of the history (US-TAB-09 · AWS-49)
+- TAB-04.09.07: Reservation history filters — filter the history by date range, reservation type and equipment category (US-TAB-09 · AWS-49)
+- TAB-04.09.08: Reservation history detail — detail of a history record at /history/[reservationId] with who created it and who last modified it (US-TAB-09 · AWS-49)
+- TAB-04.09.09: Reservation history E2E — end-to-end coverage and captures of the history and its detail (US-TAB-09 · AWS-49)
+- TAB-04.09.10: Reservation history detail E2E — end-to-end coverage of the history pagination, detail and access, with the captures of every state (US-TAB-09 · AWS-49)
+- TAB-06.11: Light theme — device-local theme control for outdoor readability (US-TAB-11 · AWS-51)
+- chore - Calendar visual quality and interactions — Improves responsive calendar layouts, selected-period agendas, and accessible daily reservation load indicators.
 - chore - Feature folder structure — the login moves to app/features/access with its route under app/access at /access/login, the access layout renders the shared access screen, and ESLint blocks imports of a feature from shared folders or from another feature
 - chore - Route type helpers — pages and layouts are typed with the PageProps and LayoutProps types Next.js generates from the routes, and typecheck generates them first so they exist in CI
 - ACC-01.01.02: Login form logic — the sign-in error copy, sign-in Server Action, error-to-field mapping and view model (US-ACC-01 · AWS-30)
@@ -16,4 +839,10 @@
 
 ## Bugfix
 
+- chore: Prettier formatting of the reservation form files
+- chore - Postponement edge test — the expected counts include the unit of another reservation that keeps an open dispatch, as the open dispatch commitment now says
+- ACC-01.01: fix - Autofilled fields turn white — a field the browser fills with a saved account keeps the theme background and text colour (US-ACC-01 · AWS-30)
+- RES-01.01: fix - Place reservation create button above calendar — move the action above the bottom navigation and center its plus icon
+- RES-01.03: Reservation detail navigation and access — Calendar reservation cards open their details and enforce the active work mode
+- RES-02.07: fix - Select reservation equipment from image cards (US-RES-07 · AWS-90)
 - chore - Supabase CLI and first-run fixes — the Supabase CLI installs with the project, the guide reads the local keys by name and installs the test browser, and the home end-to-end test matches the current page
