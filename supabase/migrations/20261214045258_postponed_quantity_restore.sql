@@ -1,7 +1,7 @@
 create function private.restore_released_quantity_items(
   p_reservation_id uuid
 ) returns void
-language plpgsql security definer set search_path = public
+language plpgsql security definer set search_path = public, pg_temp
 as $$
 declare
   v_booking record;
