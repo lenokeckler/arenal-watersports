@@ -1,3 +1,16 @@
+# 1.1.1
+
+## Bugfix
+
+- ACC-02.11: fix - Current mode moves into the menu — the mode strip above every screen is gone; the menu shows the current mode under "Cambiar modo" (US-ACC-11 · AWS-40)
+- ADM-06.29: fix - Reservations by worker has a main region — the report is wrapped in the page main landmark with the same margins as the other reports (US-ADM-29 · AWS-81)
+- RES-06.19: fix - Split rejection no longer reads as offline — an unexpected rejection is logged on the server and shows the split error instead of the connection message (US-RES-19 · AWS-102)
+- RES-06.20: fix - Postponing a dispatched reservation keeps quantity bookings — equipment booked by quantity returns to its booked quantity when a dispatched reservation is postponed (US-RES-20 · AWS-103)
+
+## Feature
+
+- chore - Outdated browser tests — income, split, combo, maintenance and postponement tests follow the current screens and prepare only data the app can create
+
 # 1.1.0
 
 ## Bugfix
