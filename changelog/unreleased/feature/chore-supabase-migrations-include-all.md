@@ -1,0 +1,1 @@
+chore - Manual include-all for production migrations — the manual run of the Supabase migrations workflow can apply migrations dated before the latest one in the cloud, off by default, and the CLI is pinned to the version the release was rehearsed with
