@@ -1,13 +1,14 @@
 import { RESERVATION_SPLIT_ERROR } from "../constants/ReservationSplitError.constants";
 import { RESERVATION_SPLIT_FEEDBACK_COPY } from "../constants/ReservationSplitFeedbackCopy.constants";
 import type { ReservationSplitActionResult } from "../models/ReservationSplitActionResult.type";
+import type { Nullable } from "@/app/types";
 
 export const mapReservationSplitError = (
   error: unknown,
   departureCount: number
-): ReservationSplitActionResult => {
+): Nullable<ReservationSplitActionResult> => {
   if (!(error instanceof Error)) {
-    throw error;
+    return null;
   }
 
   if (
@@ -34,7 +35,7 @@ export const mapReservationSplitError = (
     );
 
   if (!match) {
-    throw error;
+    return null;
   }
 
   return {

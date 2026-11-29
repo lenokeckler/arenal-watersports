@@ -46,6 +46,22 @@ describe("ReservationsByWorkerView", () => {
     );
   });
 
+  it("places the report inside the main region", () => {
+    render(
+      <ReservationsByWorkerView
+        reservationsPage={RESERVATIONS_BY_WORKER_TEST_PAGE}
+      />
+    );
+    const reservationsPage =
+      createReservationsByWorkerViewPage();
+
+    expect(reservationsPage.getMain()).toContainElement(
+      reservationsPage.getCustomer(
+        RESERVATIONS_BY_WORKER_TEST_RECORD.customerName
+      )
+    );
+  });
+
   it("shows an explicit empty state", () => {
     render(
       <ReservationsByWorkerView

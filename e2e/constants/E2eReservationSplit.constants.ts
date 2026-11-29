@@ -57,7 +57,7 @@ export const E2E_RESERVATION_SPLIT_SEED = {
   currency: CURRENCY_CODE.CRC,
   deposit_status: DEPOSIT_STATUS.HELD,
   status: "scheduled",
-  type: "rental",
+  type: "tour",
 } as const;
 
 export const E2E_RESERVATION_SPLIT_SQL = {

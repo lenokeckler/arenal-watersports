@@ -20,7 +20,10 @@ export const createMaintenanceLocators = (page: Page) => {
         .getByRole(ARIA_ROLE.LINK, {
           name: new RegExp(`^${unitCode}`),
         }),
-    getDay: (): Locator => page.getByRole(ARIA_ROLE.DIALOG),
+    getDay: (): Locator =>
+      page
+        .getByRole(ARIA_ROLE.DIALOG)
+        .or(page.getByRole(ARIA_ROLE.COMPLEMENTARY)),
     getCalendar: (): Locator =>
       main.getByRole(ARIA_ROLE.REGION, {
         name: MAINTENANCE_COPY.CALENDAR_LABEL,

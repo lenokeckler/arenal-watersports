@@ -12,6 +12,7 @@ import { splitReservationAction } from "../actions/splitReservationAction";
 import { RESERVATION_SPLIT_ERROR } from "../constants/ReservationSplitError.constants";
 import { RESERVATION_SPLIT_FEEDBACK_COPY } from "../constants/ReservationSplitFeedbackCopy.constants";
 import { splitReservation } from "../services/splitReservation";
+import { reportServerError } from "@/app/services/observability";
 import {
   SPLIT_DEPARTURE_ID,
   VALID_DEPARTURE_INPUT,
@@ -30,6 +31,9 @@ vi.mock(
 );
 vi.mock("../services/splitReservation", () => ({
   splitReservation: vi.fn(),
+}));
+vi.mock("@/app/services/observability", () => ({
+  reportServerError: vi.fn(),
 }));
 
 describe("splitReservationAction", () => {
@@ -108,14 +112,24 @@ describe("splitReservationAction", () => {
     }
   );
 
-  it("rethrows an unexpected failure for server logging", async () => {
+  it("logs an unexpected failure and returns the split error", async () => {
     vi.mocked(splitReservation).mockRejectedValue(
       SPLIT_UNEXPECTED_ERROR
     );
 
     await expect(
       splitReservationAction(VALID_SPLIT_INPUT)
-    ).rejects.toBe(SPLIT_UNEXPECTED_ERROR);
+    ).resolves.toEqual({
+      ok: false,
+      errors: { departures: [] },
+      formError:
+        RESERVATION_SPLIT_FEEDBACK_COPY.SUBMIT_ERROR,
+    });
+    expect(reportServerError).toHaveBeenCalledWith(
+      RESERVATION_SPLIT_ERROR.OPERATION.SPLIT,
+      SPLIT_UNEXPECTED_ERROR
+    );
+    expect(revalidatePath).not.toHaveBeenCalled();
   });
 
   it("lets an access redirect through without splitting", async () => {

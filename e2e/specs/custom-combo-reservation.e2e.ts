@@ -1,4 +1,3 @@
-import { expect, test } from "@playwright/test";
 import { RESERVATION_TYPE_COPY } from "@/app/features/reservations/reservation-form/constants/ReservationTypeCopy.constants";
 import {
   E2E_CUSTOM_COMBO,
@@ -6,11 +5,12 @@ import {
 } from "../constants/E2eCustomCombo.constants";
 import { E2E_RESERVATION_DURATION_PRESET } from "../constants/E2eReservationForm.constants";
 import { createCustomComboReservationPage } from "../pages/CustomComboReservation.page";
-import { signInAsSeededWorker } from "../support/signInAsSeededWorker";
+import { expect, test } from "../support/activeWorkerTest";
+import { signInToReservationsMode } from "../support/signInToReservationsMode";
 
 test.describe("Custom combo reservation form", () => {
-  test.beforeEach(async ({ page }) => {
-    await signInAsSeededWorker(page);
+  test.beforeEach(async ({ activeWorker, page }) => {
+    await signInToReservationsMode(page, activeWorker);
     await createCustomComboReservationPage(page).goTo();
   });
 

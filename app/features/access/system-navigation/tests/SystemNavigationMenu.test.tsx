@@ -7,7 +7,11 @@ import {
   it,
   vi,
 } from "vitest";
-import { ARIA_CURRENT, PATHS } from "@/app/constants";
+import {
+  ARIA_CURRENT,
+  PATHS,
+  WORK_AREA_LABEL,
+} from "@/app/constants";
 import SystemNavigation from "../SystemNavigation";
 import { SYSTEM_NAVIGATION_COPY } from "../constants/SystemNavigationCopy.constants";
 import { SYSTEM_NAVIGATION_MENU_ID } from "../constants/SystemNavigationMenu.constants";
@@ -71,9 +75,17 @@ describe("SystemNavigation menu", () => {
     expect(
       page.getMenuLink(SYSTEM_NAVIGATION_COPY.PROFILE)
     ).toHaveAttribute("href", PATHS.PROFILE.ROOT);
-    expect(
-      page.getMenuLink(SYSTEM_NAVIGATION_COPY.CHANGE_MODE)
-    ).toHaveAttribute("href", PATHS.MODE);
+    expect(page.getChangeModeLink()).toHaveAttribute(
+      "href",
+      PATHS.MODE
+    );
+    expect(page.getChangeModeLink()).toHaveTextContent(
+      SYSTEM_NAVIGATION_COPY.CURRENT_MODE(
+        WORK_AREA_LABEL[
+          SYSTEM_NAVIGATION_TEST_OVERVIEW.MULTI_AREA.current
+        ]
+      )
+    );
     await page.followMenuLink(
       SYSTEM_NAVIGATION_COPY.PROFILE
     );
@@ -161,9 +173,7 @@ describe("SystemNavigation menu", () => {
 
     await page.openMenu();
 
-    expect(
-      page.queryMenuLink(SYSTEM_NAVIGATION_COPY.CHANGE_MODE)
-    ).toBeNull();
+    expect(page.queryChangeModeLink()).toBeNull();
     expect(
       page.getMenuLink(SYSTEM_NAVIGATION_COPY.PROFILE)
     ).toHaveAttribute("href", PATHS.PROFILE.ROOT);

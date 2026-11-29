@@ -7,7 +7,10 @@ import {
 import { INCOME_COPY } from "@/app/features/administration/income/constants/IncomeCopy.constants";
 import { INCOME_SIGN_GLYPH } from "@/app/features/administration/income/constants/Income.constants";
 import { expectCurrencyFigures } from "../support/expectCurrencyFigures";
-import { E2E_COUNT } from "../constants/E2eRuntime.constants";
+import {
+  E2E_COUNT,
+  E2E_SIGNED_OUT_STORAGE_STATE,
+} from "../constants/E2eRuntime.constants";
 import { createIncomePage } from "../pages/Income.page";
 import { test as workerTest } from "../support/activeWorkerTest";
 import { createServiceRoleClient } from "../support/createServiceRoleClient";
@@ -78,7 +81,7 @@ workerTest.describe("Daily income report access", () => {
       const incomePage = createIncomePage(page);
       await incomePage.goTo();
 
-      await expect(page).toHaveURL(PATHS.BOARD);
+      await expect(page).toHaveURL(PATHS.HOME);
       await expect(incomePage.getPageTitle()).toHaveCount(
         E2E_COUNT.NONE
       );
@@ -92,7 +95,7 @@ workerTest.describe("Daily income report access", () => {
       const incomePage = createIncomePage(page);
       await incomePage.goTo();
 
-      await expect(page).toHaveURL(PATHS.BOARD);
+      await expect(page).toHaveURL(PATHS.HOME);
       await expect(incomePage.getPageTitle()).toHaveCount(
         E2E_COUNT.NONE
       );
@@ -101,6 +104,10 @@ workerTest.describe("Daily income report access", () => {
 });
 
 baseTest.describe("Daily income report signed out", () => {
+  baseTest.use({
+    storageState: E2E_SIGNED_OUT_STORAGE_STATE,
+  });
+
   baseTest(
     "sends a signed-out visitor to the login",
     async ({ page }) => {

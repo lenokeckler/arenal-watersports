@@ -1,7 +1,7 @@
 import { LINK_ACTION_CLASS } from "@/app/components/link/styles/Link.styles";
 
-export const RESERVATIONS_BY_WORKER_STACK_CLASS =
-  "flex flex-col gap-md";
+export const RESERVATIONS_BY_WORKER_PAGE_CLASS =
+  "mx-auto flex w-full max-w-3xl flex-col gap-md px-4 py-6";
 
 export const RESERVATIONS_BY_WORKER_LIST_CLASS =
   "flex flex-col gap-sm";
