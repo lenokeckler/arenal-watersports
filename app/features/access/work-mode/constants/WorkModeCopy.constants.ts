@@ -9,12 +9,8 @@ export const WORK_MODE_COPY = {
   CURRENT: "Modo actual",
   HEADING: "¿Con qué área va a trabajar?",
   INSTRUCTION:
-    "Su cuenta tiene más de un área. Elija una; puede cambiarla cuando quiera desde la barra de arriba, sin cerrar sesión.",
+    "Su cuenta tiene más de un área. Elija una; puede cambiarla cuando quiera desde el menú, sin cerrar sesión.",
   METADATA_TITLE: "Modo de trabajo — Arenal Water Sports",
-  SWITCH: "Cambiar",
-  SWITCH_NAVIGATION: "Modo de trabajo",
-  SWITCH_LABEL: (areaLabel: string): string =>
-    `Modo: ${areaLabel}`,
 } as const;
 
 export const WORK_MODE_AREA_DESCRIPTION: Record<

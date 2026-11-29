@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { SUPABASE_WORK_AREA } from "@/app/constants";
+import {
+  SUPABASE_WORK_AREA,
+  WORK_AREA_LABEL,
+} from "@/app/constants";
 import { SYSTEM_NAVIGATION_COPY } from "../constants/SystemNavigationCopy.constants";
 import {
   SYSTEM_NAVIGATION_CHANGE_MODE_DESTINATION,
@@ -12,7 +15,12 @@ const ACCOUNT_WITH_MODE = {
   label: SYSTEM_NAVIGATION_COPY.ACCOUNT_SECTION,
   destinations: [
     SYSTEM_NAVIGATION_PROFILE_DESTINATION,
-    SYSTEM_NAVIGATION_CHANGE_MODE_DESTINATION,
+    {
+      ...SYSTEM_NAVIGATION_CHANGE_MODE_DESTINATION,
+      description: SYSTEM_NAVIGATION_COPY.CURRENT_MODE(
+        WORK_AREA_LABEL[SUPABASE_WORK_AREA.ADMINISTRATION]
+      ),
+    },
   ],
 };
 

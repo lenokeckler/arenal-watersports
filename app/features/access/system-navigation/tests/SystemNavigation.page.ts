@@ -49,6 +49,19 @@ const getMenuLink = (label: string) =>
 const queryMenuLink = (label: string) =>
   screen.queryByRole(ARIA_ROLE.LINK, { name: label });
 
+const getChangeModeName = (): RegExp =>
+  new RegExp(`^${SYSTEM_NAVIGATION_COPY.CHANGE_MODE}`);
+
+const getChangeModeLink = () =>
+  screen.getByRole(ARIA_ROLE.LINK, {
+    name: getChangeModeName(),
+  });
+
+const queryChangeModeLink = () =>
+  screen.queryByRole(ARIA_ROLE.LINK, {
+    name: getChangeModeName(),
+  });
+
 export const createSystemNavigationPage = () => {
   const user = userEvent.setup();
 
@@ -63,6 +76,8 @@ export const createSystemNavigationPage = () => {
     getMenuRegion,
     getMenuLink,
     queryMenuLink,
+    getChangeModeLink,
+    queryChangeModeLink,
     openMenu: () => user.click(getMenuButton()),
     pressEscape: () => user.keyboard("{Escape}"),
     clickOutsideNavigation: () => user.click(document.body),

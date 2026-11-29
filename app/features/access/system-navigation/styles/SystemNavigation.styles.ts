@@ -66,8 +66,14 @@ const SYSTEM_NAVIGATION_MENU_LINK_CURRENT_CLASS =
 export const SYSTEM_NAVIGATION_MENU_LINK_ICON_CLASS =
   "shrink-0 text-2xl";
 
+export const SYSTEM_NAVIGATION_MENU_LINK_TEXT_CLASS =
+  "flex min-w-0 flex-1 flex-col";
+
 export const SYSTEM_NAVIGATION_MENU_LINK_LABEL_CLASS =
-  "min-w-0 flex-1 truncate";
+  "truncate";
+
+export const SYSTEM_NAVIGATION_MENU_LINK_DESCRIPTION_CLASS =
+  "truncate text-sm font-normal text-on-surface-variant";
 
 export const SYSTEM_NAVIGATION_MENU_LINK_CHEVRON_CLASS =
   "shrink-0 text-on-surface-variant group-aria-[current=page]:text-primary";

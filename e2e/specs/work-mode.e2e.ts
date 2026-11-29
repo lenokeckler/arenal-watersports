@@ -25,28 +25,38 @@ test.describe("Work mode", () => {
       .getCard(E2E_RESERVATIONS_AREA_LABEL)
       .click();
     await expect(page).toHaveURL(PATHS.HOME);
+    await modePage.openMenu();
     await expect(
-      modePage.getSwitch(E2E_RESERVATIONS_AREA_LABEL)
+      modePage.getCurrentModeInMenu(
+        E2E_RESERVATIONS_AREA_LABEL
+      )
     ).toBeVisible();
     expect(await readLastWorkMode(activeWorker.id)).toBe(
       SUPABASE_WORK_AREA.RESERVATIONS
     );
 
-    await modePage.getSwitchLink().click();
+    await modePage.getChangeModeLink().click();
     await expect(page).toHaveURL(PATHS.MODE);
     await expect(modePage.getCurrentBadge()).toBeVisible();
     await modePage
       .getCard(E2E_OPERATIONS_AREA_LABEL)
       .click();
+    await expect(page).toHaveURL(PATHS.HOME);
+    await modePage.openMenu();
     await expect(
-      modePage.getSwitch(E2E_OPERATIONS_AREA_LABEL)
+      modePage.getCurrentModeInMenu(
+        E2E_OPERATIONS_AREA_LABEL
+      )
     ).toBeVisible();
 
     await context.clearCookies();
     await submitActiveWorkerSignIn(page, activeWorker);
     await expect(page).toHaveURL(PATHS.HOME);
+    await modePage.openMenu();
     await expect(
-      modePage.getSwitch(E2E_OPERATIONS_AREA_LABEL)
+      modePage.getCurrentModeInMenu(
+        E2E_OPERATIONS_AREA_LABEL
+      )
     ).toBeVisible();
   });
 
@@ -56,7 +66,10 @@ test.describe("Work mode", () => {
     const modePage = createWorkModePage(page);
 
     await expect(page).toHaveURL(PATHS.HOME);
-    await expect(modePage.getSwitchLink()).toHaveCount(0);
+    await modePage.openMenu();
+    await expect(modePage.getChangeModeLink()).toHaveCount(
+      0
+    );
     await modePage.goTo();
     await expect(page).toHaveURL(PATHS.HOME);
     await expect(

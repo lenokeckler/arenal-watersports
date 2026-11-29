@@ -5,6 +5,8 @@ export const SYSTEM_NAVIGATION_COPY = {
   CHANGE_MODE: "Cambiar modo",
   CLOSE_MENU: "Cerrar menú",
   COMBOS: "Combos",
+  CURRENT_MODE: (areaLabel: string): string =>
+    `Modo actual: ${areaLabel}`,
   EXTRAS: "Extras",
   HISTORY: "Historial",
   INCOME: "Ingresos",

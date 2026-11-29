@@ -31,6 +31,6 @@ export const E2E_WORK_MODE_SQL = {
 
 export const E2E_WORK_MODE_SCREENSHOT_BASENAME = {
   SELECTOR: "01-work-mode-selector",
-  HOME_WITH_SWITCH: "02-work-mode-home-with-switch",
+  MENU_WITH_MODE: "02-work-mode-menu-with-mode",
   SELECTOR_WITH_CURRENT: "03-work-mode-selector-current",
 } as const;
